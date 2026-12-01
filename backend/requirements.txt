@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+geopandas
+pyarrow
+shapely
+pydantic>=2
+httpx
+pytest
+openpyxl

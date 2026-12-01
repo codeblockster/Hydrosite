@@ -1,0 +1,295 @@
+{
+  "selection": {
+    "selection_metric": "Equal-weight basin performance on out-of-fold predictions",
+    "candidates": {
+      "copernicus_gross_head_proxy_m": "RF8",
+      "theoretical_power_proxy_kw": "RF8",
+      "weak_suitability_label": "GB8"
+    },
+    "features_4": [
+      "length_m",
+      "drainage_area_km2",
+      "discharge_mean_m3s",
+      "ORD_STRA"
+    ],
+    "features_8": [
+      "length_m",
+      "drainage_area_km2",
+      "discharge_mean_m3s",
+      "ORD_STRA",
+      "terrain_min_m",
+      "terrain_max_m",
+      "terrain_mean_m",
+      "terrain_std_m"
+    ],
+    "preprocessing": "Training-fold median imputation and standardization",
+    "classification": "Archived estimator class prediction; no threshold tuning",
+    "no_terrain_power": "RF4_head_times_flow"
+  },
+  "development": {
+    "copernicus_gross_head_proxy_m": {
+      "GB8": {
+        "pooled": 23.011585239601914,
+        "equal_basin": 7.195084336008007,
+        "without_Koshi": 23.011585239601914,
+        "contributing_basins": 113,
+        "better_than_RF4": 112,
+        "worse_than_RF4": 1,
+        "tied_with_RF4": 0
+      },
+      "RF4": {
+        "pooled": 193.86350807416173,
+        "equal_basin": 329.0090905090547,
+        "without_Koshi": 193.86350807416173,
+        "contributing_basins": 113,
+        "better_than_RF4": 0,
+        "worse_than_RF4": 0,
+        "tied_with_RF4": 113
+      },
+      "RF8": {
+        "pooled": 24.04552816262299,
+        "equal_basin": 5.8922110412897535,
+        "without_Koshi": 24.04552816262299,
+        "contributing_basins": 113,
+        "better_than_RF4": 112,
+        "worse_than_RF4": 1,
+        "tied_with_RF4": 0
+      },
+      "direct_proxy": {
+        "pooled": 0.0,
+        "equal_basin": 0.0,
+        "without_Koshi": 0.0,
+        "contributing_basins": 113,
+        "better_than_RF4": 113,
+        "worse_than_RF4": 0,
+        "tied_with_RF4": 0
+      }
+    },
+    "theoretical_power_proxy_kw": {
+      "GB8": {
+        "pooled": 3981.4531509900094,
+        "equal_basin": 610.0429656334688,
+        "without_Koshi": 3981.4531509900094,
+        "contributing_basins": 113,
+        "better_than_RF4": 103,
+        "worse_than_RF4": 10,
+        "tied_with_RF4": 0
+      },
+      "RF4": {
+        "pooled": 16433.685993083458,
+        "equal_basin": 3969.1845110426534,
+        "without_Koshi": 16433.685993083458,
+        "contributing_basins": 113,
+        "better_than_RF4": 0,
+        "worse_than_RF4": 0,
+        "tied_with_RF4": 113
+      },
+      "RF4_head_times_flow": {
+        "pooled": 15852.051908419293,
+        "equal_basin": 3873.319927921654,
+        "without_Koshi": 15852.051908419293,
+        "contributing_basins": 113,
+        "better_than_RF4": 65,
+        "worse_than_RF4": 48,
+        "tied_with_RF4": 0
+      },
+      "RF8": {
+        "pooled": 3707.5150076541995,
+        "equal_basin": 178.09061434218623,
+        "without_Koshi": 3707.5150076541995,
+        "contributing_basins": 113,
+        "better_than_RF4": 112,
+        "worse_than_RF4": 1,
+        "tied_with_RF4": 0
+      },
+      "direct_proxy": {
+        "pooled": 0.0,
+        "equal_basin": 0.0,
+        "without_Koshi": 0.0,
+        "contributing_basins": 113,
+        "better_than_RF4": 113,
+        "worse_than_RF4": 0,
+        "tied_with_RF4": 0
+      }
+    },
+    "weak_suitability_label": {
+      "GB8": {
+        "pooled": 0.7958966076900014,
+        "equal_basin": 0.7675015922267958,
+        "without_Koshi": 0.7958966076900014,
+        "contributing_basins": 41,
+        "better_than_RF4": 24,
+        "worse_than_RF4": 15,
+        "tied_with_RF4": 2
+      },
+      "RF4": {
+        "pooled": 0.6656008272430072,
+        "equal_basin": 0.7261350763987017,
+        "without_Koshi": 0.6656008272430072,
+        "contributing_basins": 41,
+        "better_than_RF4": 0,
+        "worse_than_RF4": 0,
+        "tied_with_RF4": 41
+      },
+      "RF8": {
+        "pooled": 0.7853242574216337,
+        "equal_basin": 0.7376341457685408,
+        "without_Koshi": 0.7853242574216337,
+        "contributing_basins": 41,
+        "better_than_RF4": 24,
+        "worse_than_RF4": 16,
+        "tied_with_RF4": 1
+      }
+    }
+  },
+  "test": {
+    "copernicus_gross_head_proxy_m": {
+      "GB8": {
+        "pooled": 21.534061252775803,
+        "equal_basin": 5.905264384751307,
+        "without_Koshi": 8.20015344230798,
+        "contributing_basins": 56,
+        "better_than_RF4": 54,
+        "worse_than_RF4": 2,
+        "tied_with_RF4": 0
+      },
+      "RF4": {
+        "pooled": 163.89588288167525,
+        "equal_basin": 299.29138230602456,
+        "without_Koshi": 223.1935078838805,
+        "contributing_basins": 56,
+        "better_than_RF4": 0,
+        "worse_than_RF4": 0,
+        "tied_with_RF4": 56
+      },
+      "RF8": {
+        "pooled": 22.533951548965423,
+        "equal_basin": 5.551710049311728,
+        "without_Koshi": 8.064162092461482,
+        "contributing_basins": 56,
+        "better_than_RF4": 54,
+        "worse_than_RF4": 2,
+        "tied_with_RF4": 0
+      },
+      "direct_proxy": {
+        "pooled": 0.0,
+        "equal_basin": 0.0,
+        "without_Koshi": 0.0,
+        "contributing_basins": 56,
+        "better_than_RF4": 56,
+        "worse_than_RF4": 0,
+        "tied_with_RF4": 0
+      },
+      "frozen_GNN": {
+        "pooled": 364.5672444408229,
+        "equal_basin": 596.6160806310766,
+        "without_Koshi": 542.9956090432721,
+        "contributing_basins": 56,
+        "better_than_RF4": 4,
+        "worse_than_RF4": 52,
+        "tied_with_RF4": 0
+      }
+    },
+    "theoretical_power_proxy_kw": {
+      "GB8": {
+        "pooled": 3913.6086484980856,
+        "equal_basin": 483.6401262248149,
+        "without_Koshi": 702.3142258672383,
+        "contributing_basins": 56,
+        "better_than_RF4": 51,
+        "worse_than_RF4": 5,
+        "tied_with_RF4": 0
+      },
+      "RF4": {
+        "pooled": 16514.89868742497,
+        "equal_basin": 3299.7896779543175,
+        "without_Koshi": 7300.6552549432545,
+        "contributing_basins": 56,
+        "better_than_RF4": 0,
+        "worse_than_RF4": 0,
+        "tied_with_RF4": 56
+      },
+      "RF4_head_times_flow": {
+        "pooled": 15276.85151585322,
+        "equal_basin": 3332.8953483027694,
+        "without_Koshi": 6929.697217551994,
+        "contributing_basins": 56,
+        "better_than_RF4": 29,
+        "worse_than_RF4": 27,
+        "tied_with_RF4": 0
+      },
+      "RF8": {
+        "pooled": 3734.7021599829277,
+        "equal_basin": 130.4985313598425,
+        "without_Koshi": 210.3377957995244,
+        "contributing_basins": 56,
+        "better_than_RF4": 54,
+        "worse_than_RF4": 2,
+        "tied_with_RF4": 0
+      },
+      "direct_proxy": {
+        "pooled": 0.0,
+        "equal_basin": 0.0,
+        "without_Koshi": 0.0,
+        "contributing_basins": 56,
+        "better_than_RF4": 56,
+        "worse_than_RF4": 0,
+        "tied_with_RF4": 0
+      },
+      "frozen_GNN": {
+        "pooled": 220520.9792006178,
+        "equal_basin": 286320.4958036929,
+        "without_Koshi": 277624.1821815536,
+        "contributing_basins": 56,
+        "better_than_RF4": 0,
+        "worse_than_RF4": 56,
+        "tied_with_RF4": 0
+      }
+    },
+    "weak_suitability_label": {
+      "GB8": {
+        "pooled": 0.824946013464877,
+        "equal_basin": 0.8535634538495452,
+        "without_Koshi": 0.8225213765811603,
+        "contributing_basins": 20,
+        "better_than_RF4": 17,
+        "worse_than_RF4": 3,
+        "tied_with_RF4": 0
+      },
+      "RF4": {
+        "pooled": 0.6155629419485964,
+        "equal_basin": 0.7578445333434913,
+        "without_Koshi": 0.7269038701622972,
+        "contributing_basins": 20,
+        "better_than_RF4": 0,
+        "worse_than_RF4": 0,
+        "tied_with_RF4": 20
+      },
+      "RF8": {
+        "pooled": 0.8222149299233603,
+        "equal_basin": 0.8352410227292895,
+        "without_Koshi": 0.8175511742397474,
+        "contributing_basins": 20,
+        "better_than_RF4": 15,
+        "worse_than_RF4": 4,
+        "tied_with_RF4": 1
+      },
+      "frozen_GNN": {
+        "pooled": 0.5,
+        "equal_basin": 0.5,
+        "without_Koshi": 0.5,
+        "contributing_basins": 20,
+        "better_than_RF4": 0,
+        "worse_than_RF4": 20,
+        "tied_with_RF4": 0
+      }
+    }
+  },
+  "evaluation_scope": "Previously inspected 56-basin test set; exploratory proxy agreement only.",
+  "decision": "Calculate head and power directly where their defining inputs exist. Use selected tabular classifiers only for exploratory rule reproduction. Four-feature results quantify simulated missing terrain.",
+  "missing_targets": [
+    "net_head_m",
+    "installed_capacity_kw"
+  ],
+  "predictions": "data/nepal/processed/benchmark/final"
+}

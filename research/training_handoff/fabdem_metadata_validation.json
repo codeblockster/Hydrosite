@@ -1,0 +1,241 @@
+{
+  "source": "https://data.bris.ac.uk/data/dataset/s5hqmjcdj8yo2ibzi9b4ew3sn",
+  "doi": "https://doi.org/10.5523/bris.s5hqmjcdj8yo2ibzi9b4ew3sn",
+  "version": "FABDEM V1-2",
+  "license": "CC BY-NC-SA 4.0",
+  "validation_date": "2026-11-30T06:14:24.118075Z",
+  "tiles": [
+    {
+      "path": "nepal\\raw\\fabdem\\N27E085_FABDEM_V1-2.tif",
+      "name": "N27E085_FABDEM_V1-2.tif",
+      "sha256": "933e3e5024403ef80accb0c5d82d4daa78d6906773826285e551720e263cfc6e",
+      "checksum_valid": true,
+      "crs": "EPSG:4326",
+      "transform": [
+        0.0002777777777777778,
+        0.0,
+        84.99986111111112,
+        0.0,
+        -0.0002777777777777778,
+        28.000138888888888
+      ],
+      "resolution_deg": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ],
+      "width": 3600,
+      "height": 3600,
+      "bounds": [
+        84.99986111111112,
+        27.000138888888888,
+        85.99986111111112,
+        28.000138888888888
+      ],
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "count": 1,
+      "vertical_reference": "EGM96 geoid (derived from Copernicus)",
+      "horizontal_datum": "WGS84",
+      "resolution_m": 27.428311485415367,
+      "expected_resolution_m": "~30",
+      "valid_pixel_count": 12960000,
+      "total_pixels": 12960000,
+      "valid_fraction": 1.0,
+      "block_errors": null,
+      "min_m": 86.5,
+      "max_m": 4461.43017578125,
+      "mean_m": 1090.724424691358,
+      "std_m": 746.9988448013694,
+      "readable": true,
+      "error": null
+    },
+    {
+      "path": "nepal\\raw\\fabdem\\N27E086_FABDEM_V1-2.tif",
+      "name": "N27E086_FABDEM_V1-2.tif",
+      "sha256": "9b8f44ba2da9873e536a9c97e6f976c275c123a5266caa71d84c936f5071c01f",
+      "checksum_valid": true,
+      "crs": "EPSG:4326",
+      "transform": [
+        0.0002777777777777778,
+        0.0,
+        85.99986111111112,
+        0.0,
+        -0.0002777777777777778,
+        28.000138888888888
+      ],
+      "resolution_deg": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ],
+      "width": 3600,
+      "height": 3600,
+      "bounds": [
+        85.99986111111112,
+        27.000138888888888,
+        86.99986111111112,
+        28.000138888888888
+      ],
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "count": 1,
+      "vertical_reference": "EGM96 geoid (derived from Copernicus)",
+      "horizontal_datum": "WGS84",
+      "resolution_m": 27.428311485415367,
+      "expected_resolution_m": "~30",
+      "valid_pixel_count": 12960000,
+      "total_pixels": 12960000,
+      "valid_fraction": 1.0,
+      "block_errors": null,
+      "min_m": 187.5,
+      "max_m": 8736.740234375,
+      "mean_m": 2566.226172839506,
+      "std_m": 1605.72115027259,
+      "readable": true,
+      "error": null
+    },
+    {
+      "path": "nepal\\raw\\fabdem\\N27E087_FABDEM_V1-2.tif",
+      "name": "N27E087_FABDEM_V1-2.tif",
+      "sha256": "2e1d47ac7bda857c758ebe9fd34b8ec41049e2c4d1d53868be527e8dfcd0802e",
+      "checksum_valid": true,
+      "crs": "EPSG:4326",
+      "transform": [
+        0.0002777777777777778,
+        0.0,
+        86.99986111111112,
+        0.0,
+        -0.0002777777777777778,
+        28.000138888888888
+      ],
+      "resolution_deg": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ],
+      "width": 3600,
+      "height": 3600,
+      "bounds": [
+        86.99986111111112,
+        27.000138888888888,
+        87.99986111111112,
+        28.000138888888888
+      ],
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "count": 1,
+      "vertical_reference": "EGM96 geoid (derived from Copernicus)",
+      "horizontal_datum": "WGS84",
+      "resolution_m": 27.428311485415367,
+      "expected_resolution_m": "~30",
+      "valid_pixel_count": 12960000,
+      "total_pixels": 12960000,
+      "valid_fraction": 1.0,
+      "block_errors": null,
+      "min_m": 173.67999267578125,
+      "max_m": 8241.8896484375,
+      "mean_m": 2822.9647802469135,
+      "std_m": 1586.5554001234182,
+      "readable": true,
+      "error": null
+    },
+    {
+      "path": "nepal\\raw\\fabdem\\N28E085_FABDEM_V1-2.tif",
+      "name": "N28E085_FABDEM_V1-2.tif",
+      "sha256": "252e0db57e2c4cfd6413336c8c69eae209b8fe76726901ce333fd5c04fc02acb",
+      "checksum_valid": true,
+      "crs": "EPSG:4326",
+      "transform": [
+        0.0002777777777777778,
+        0.0,
+        84.99986111111112,
+        0.0,
+        -0.0002777777777777778,
+        29.000138888888888
+      ],
+      "resolution_deg": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ],
+      "width": 3600,
+      "height": 3600,
+      "bounds": [
+        84.99986111111112,
+        28.000138888888888,
+        85.99986111111112,
+        29.000138888888888
+      ],
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "count": 1,
+      "vertical_reference": "EGM96 geoid (derived from Copernicus)",
+      "horizontal_datum": "WGS84",
+      "resolution_m": 27.174942283678295,
+      "expected_resolution_m": "~30",
+      "valid_pixel_count": 12960000,
+      "total_pixels": 12960000,
+      "valid_fraction": 1.0,
+      "block_errors": null,
+      "min_m": 658.3300170898438,
+      "max_m": 7919.2099609375,
+      "mean_m": 4592.743664197531,
+      "std_m": 1016.6175906803797,
+      "readable": true,
+      "error": null
+    },
+    {
+      "path": "nepal\\raw\\fabdem\\N28E086_FABDEM_V1-2.tif",
+      "name": "N28E086_FABDEM_V1-2.tif",
+      "sha256": "31a6f7307a504b24c3b754611ea38fc3ab82f7c74a977ec81edca3fb0666f1d8",
+      "checksum_valid": true,
+      "crs": "EPSG:4326",
+      "transform": [
+        0.0002777777777777778,
+        0.0,
+        85.99986111111112,
+        0.0,
+        -0.0002777777777777778,
+        29.000138888888888
+      ],
+      "resolution_deg": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ],
+      "width": 3600,
+      "height": 3600,
+      "bounds": [
+        85.99986111111112,
+        28.000138888888888,
+        86.99986111111112,
+        29.000138888888888
+      ],
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "count": 1,
+      "vertical_reference": "EGM96 geoid (derived from Copernicus)",
+      "horizontal_datum": "WGS84",
+      "resolution_m": 27.174942283678295,
+      "expected_resolution_m": "~30",
+      "valid_pixel_count": 12960000,
+      "total_pixels": 12960000,
+      "valid_fraction": 1.0,
+      "block_errors": null,
+      "min_m": 2565.14990234375,
+      "max_m": 8300.3603515625,
+      "mean_m": 5064.160395061728,
+      "std_m": 544.3069425245479,
+      "readable": true,
+      "error": null
+    }
+  ],
+  "all_readable": true,
+  "all_checksums_valid": true,
+  "coverage_bounds": [
+    84.99986111111112,
+    27.000138888888888,
+    87.99986111111112,
+    29.000138888888888
+  ],
+  "tile_alignment_check": {
+    "consistent_resolution": true,
+    "edge_gaps": []
+  }
+}

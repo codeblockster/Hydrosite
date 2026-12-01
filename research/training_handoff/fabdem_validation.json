@@ -1,0 +1,111 @@
+{
+  "source": "https://data.bris.ac.uk/data/dataset/s5hqmjcdj8yo2ibzi9b4ew3sn",
+  "doi": "10.5523/bris.s5hqmjcdj8yo2ibzi9b4ew3sn",
+  "version": "FABDEM V1-2",
+  "license": "CC BY-NC-SA 4.0; verify commercial-use terms",
+  "comparison_role": "Bare-earth comparison terrain source; no replacement of Copernicus-derived labels yet",
+  "tiles": [
+    {
+      "path": "data\\nepal\\raw\\fabdem\\N27E085_FABDEM_V1-2.tif",
+      "shape": [
+        3600,
+        3600
+      ],
+      "crs": "EPSG:4326",
+      "bounds": [
+        84.99986111111112,
+        27.000138888888888,
+        85.99986111111112,
+        28.000138888888888
+      ],
+      "resolution": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ],
+      "valid_fraction": 1.0,
+      "sha256": "933e3e5024403ef80accb0c5d82d4daa78d6906773826285e551720e263cfc6e"
+    },
+    {
+      "path": "data\\nepal\\raw\\fabdem\\N27E086_FABDEM_V1-2.tif",
+      "shape": [
+        3600,
+        3600
+      ],
+      "crs": "EPSG:4326",
+      "bounds": [
+        85.99986111111112,
+        27.000138888888888,
+        86.99986111111112,
+        28.000138888888888
+      ],
+      "resolution": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ],
+      "valid_fraction": 1.0,
+      "sha256": "9b8f44ba2da9873e536a9c97e6f976c275c123a5266caa71d84c936f5071c01f"
+    },
+    {
+      "path": "data\\nepal\\raw\\fabdem\\N27E087_FABDEM_V1-2.tif",
+      "shape": [
+        3600,
+        3600
+      ],
+      "crs": "EPSG:4326",
+      "bounds": [
+        86.99986111111112,
+        27.000138888888888,
+        87.99986111111112,
+        28.000138888888888
+      ],
+      "resolution": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ],
+      "valid_fraction": 1.0,
+      "sha256": "2e1d47ac7bda857c758ebe9fd34b8ec41049e2c4d1d53868be527e8dfcd0802e"
+    },
+    {
+      "path": "data\\nepal\\raw\\fabdem\\N28E085_FABDEM_V1-2.tif",
+      "shape": [
+        3600,
+        3600
+      ],
+      "crs": "EPSG:4326",
+      "bounds": [
+        84.99986111111112,
+        28.000138888888888,
+        85.99986111111112,
+        29.000138888888888
+      ],
+      "resolution": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ],
+      "valid_fraction": 1.0,
+      "sha256": "252e0db57e2c4cfd6413336c8c69eae209b8fe76726901ce333fd5c04fc02acb"
+    },
+    {
+      "path": "data\\nepal\\raw\\fabdem\\N28E086_FABDEM_V1-2.tif",
+      "shape": [
+        3600,
+        3600
+      ],
+      "crs": "EPSG:4326",
+      "bounds": [
+        85.99986111111112,
+        28.000138888888888,
+        86.99986111111112,
+        29.000138888888888
+      ],
+      "resolution": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ],
+      "valid_fraction": 1.0,
+      "sha256": "31a6f7307a504b24c3b754611ea38fc3ab82f7c74a977ec81edca3fb0666f1d8"
+    }
+  ],
+  "training_approved": false,
+  "limitation": "Only selected 1-degree tiles are downloaded. FABDEM is modeled bare-earth terrain derived from Copernicus, not surveyed hydraulic head; compare against independent references before using endpoint drops."
+}

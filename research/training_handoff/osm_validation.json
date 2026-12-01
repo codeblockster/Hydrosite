@@ -1,0 +1,25 @@
+{
+  "source": "data\\nepal\\raw\\infrastructure\\nepal-261101.osm.pbf",
+  "license": "ODbL; OpenStreetMap contributors",
+  "limitations": "Crowdsourced coverage; no verified grid capacity or exclusion rules",
+  "layers": {
+    "osm_roads": {
+      "rows": 617628,
+      "crs": "EPSG:4326",
+      "invalid_geometries": 0,
+      "path": "data\\nepal\\processed\\osm_roads.parquet"
+    },
+    "osm_power_lines": {
+      "rows": 626,
+      "crs": "EPSG:4326",
+      "invalid_geometries": 0,
+      "path": "data\\nepal\\processed\\osm_power_lines.parquet"
+    },
+    "osm_places": {
+      "rows": 21686,
+      "crs": "EPSG:4326",
+      "invalid_geometries": 0,
+      "path": "data\\nepal\\processed\\osm_places.parquet"
+    }
+  }
+}

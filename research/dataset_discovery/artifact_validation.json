@@ -1,0 +1,13 @@
+{
+  "required_artifacts": 8,
+  "candidate_rows": 19,
+  "weighted_totals": "PASS",
+  "evidence_statuses": "PASS",
+  "script_syntax": "PASS",
+  "original_text_hashes_unchanged": 14,
+  "original_file_sizes_unchanged": 28,
+  "nepal_numeric_coordinate_check": "12 rows PASS",
+  "head_values_numeric": 11,
+  "seven_day_modeled_flow_parse": "PASS",
+  "limitations": "No application runtime, GIS pixel decoding, model accuracy or end-to-end integration tests performed."
+}

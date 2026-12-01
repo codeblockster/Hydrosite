@@ -1,0 +1,127 @@
+{
+  "metadata": {
+    "created": "2026-11-30T10:43:45.064827Z",
+    "dataset_type": "exploratory_proxy",
+    "validation_status": "NOT_VALIDATED",
+    "production_ready": false,
+    "scientific_claims_supported": [
+      "relative terrain suitability screening",
+      "modeled hydrology correlation",
+      "published capacity reference"
+    ],
+    "scientific_claims_unsupported": [
+      "absolute suitability prediction",
+      "measured discharge validation",
+      "engineering feasibility certification",
+      "bankable power estimates"
+    ]
+  },
+  "targets": [
+    {
+      "name": "copernicus_gross_head_proxy_m",
+      "type": "regression",
+      "unit": "meters",
+      "source": "Copernicus GLO-30 DEM",
+      "source_url": "https://spacedata.copernicus.eu/",
+      "original_variable": "Digital Surface Model elevation",
+      "transformation": "terrain_max_m - terrain_min_m over the sampled reach",
+      "status": "DEM_DERIVED",
+      "confidence": "MEDIUM",
+      "uncertainty": "5-15m typical vertical accuracy, includes vegetation/buildings",
+      "limitation": "Surface relief depends on sampling, canopy and buildings; intake-to-tailrace head is unknown",
+      "training_suitable": true,
+      "validation_suitable": false,
+      "independent_validation_required": "Surveyed benchmark elevations or engineering drawings"
+    },
+    {
+      "name": "fabdem_gross_head_proxy_m",
+      "type": "regression",
+      "unit": "meters",
+      "source": "FABDEM V1-2",
+      "source_url": "https://doi.org/10.5523/bris.s5hqmjcdj8yo2ibzi9b4ew3sn",
+      "original_variable": "Modeled bare-earth elevation",
+      "transformation": "Upstream - downstream endpoint elevation (bare-earth corrected)",
+      "status": "DEM_DERIVED_MODELED",
+      "confidence": "LOW_TO_MEDIUM",
+      "uncertainty": "Unknown without independent validation, derived from Copernicus",
+      "limitation": "Limited coverage (5 tiles), ML-modeled correction, NOT independent of Copernicus, CC BY-NC-SA license",
+      "training_suitable": false,
+      "validation_suitable": false,
+      "independent_validation_required": "Independent survey data, not Copernicus-derived"
+    },
+    {
+      "name": "modeled_discharge_proxy_m3s",
+      "type": "regression",
+      "unit": "cubic meters per second",
+      "source": "GloFAS v4.0 or existing modeled flow",
+      "source_url": "https://www.globalfloods.eu/",
+      "original_variable": "Modeled river discharge from hydrological model",
+      "transformation": "Grid point matched to reach, mean or Q40 computed from daily series",
+      "status": "MODELED",
+      "confidence": "LOW_TO_MEDIUM",
+      "uncertainty": "Model error unknown without gauge validation",
+      "limitation": "Hydrological model output not observations, coarse resolution, no local calibration",
+      "training_suitable": true,
+      "validation_suitable": false,
+      "independent_validation_required": "Daily gauge observations for Q40 validation"
+    },
+    {
+      "name": "published_capacity_kw",
+      "type": "regression",
+      "unit": "kilowatts",
+      "source": "DoED operating plants, GloHydroRes",
+      "source_url": "https://doed.gov.np/, https://zenodo.org/records/14526360",
+      "original_variable": "Installed capacity (administrative records)",
+      "transformation": "MW to kW conversion",
+      "status": "PUBLISHED_REFERENCE",
+      "confidence": "MEDIUM_TO_HIGH",
+      "uncertainty": "Administrative records may not reflect as-built capacity",
+      "limitation": "No coordinates (cannot snap to reaches), sparse coverage (211 plants), nameplate capacity not generation",
+      "training_suitable": false,
+      "validation_suitable": true,
+      "independent_validation_required": "Verified intake/tailrace coordinates"
+    },
+    {
+      "name": "physical_screening_baseline",
+      "type": "classification",
+      "unit": "unitless score 0-1",
+      "source": "Rule-based physical screening",
+      "source_url": "Internal HydroSite AI baseline",
+      "original_variable": "Five-component screening (head, discharge, slope, access, constraints)",
+      "transformation": "Weighted combination of terrain and flow features",
+      "status": "RULE_DERIVED",
+      "confidence": "BASELINE",
+      "uncertainty": "Rule thresholds not calibrated to actual projects",
+      "limitation": "Not ML-trained, not validated against real outcomes",
+      "training_suitable": true,
+      "validation_suitable": false,
+      "independent_validation_required": "Verified suitability labels from reviewed projects"
+    },
+    {
+      "name": "weak_suitability_label",
+      "type": "classification",
+      "unit": "binary 0/1",
+      "source": "HydroSite physical screening baseline",
+      "source_url": "Internal baseline_screening.parquet",
+      "original_variable": "screening_score",
+      "transformation": "screening_score >= 0.5, missing remains unlabeled",
+      "status": "WEAK_LABEL",
+      "confidence": "LOW",
+      "uncertainty": "Threshold has no independent calibration against site feasibility",
+      "limitation": "Replicates a screening rule using related input variables",
+      "training_suitable": true,
+      "validation_suitable": false,
+      "independent_validation_required": "Reviewed positive/negative/reference examples with coordinates"
+    },
+    {
+      "name": "theoretical_power_proxy_kw",
+      "unit": "kW",
+      "source": "RiverATLAS modeled discharge and Copernicus sampled relief",
+      "transformation": "9.81 * modeled_discharge_proxy_m3s * copernicus_gross_head_proxy_m",
+      "confidence": "LOW",
+      "limitation": "Ideal hydraulic power at modeled flow; losses, availability and design flow unknown",
+      "training_suitable": true,
+      "validation_suitable": false
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "item": "S2C_MSIL2A_20251122T045131_R076_T45RVM_20251122T083010",
+  "scope": "One pilot scene; not nationwide training coverage",
+  "assets": [
+    {
+      "band": "B03",
+      "path": "data\\nepal\\raw\\sentinel2_pilot\\S2C_MSIL2A_20251122T045131_R076_T45RVM_20251122T083010_B03.tif",
+      "crs": "EPSG:32645",
+      "shape": [
+        10980,
+        10980
+      ],
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "sample_valid_fraction": 0.9996490478515625,
+      "source_band_metadata": []
+    },
+    {
+      "band": "B04",
+      "path": "data\\nepal\\raw\\sentinel2_pilot\\S2C_MSIL2A_20251122T045131_R076_T45RVM_20251122T083010_B04.tif",
+      "crs": "EPSG:32645",
+      "shape": [
+        10980,
+        10980
+      ],
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "sample_valid_fraction": 0.999786376953125,
+      "source_band_metadata": []
+    },
+    {
+      "band": "B08",
+      "path": "data\\nepal\\raw\\sentinel2_pilot\\S2C_MSIL2A_20251122T045131_R076_T45RVM_20251122T083010_B08.tif",
+      "crs": "EPSG:32645",
+      "shape": [
+        10980,
+        10980
+      ],
+      "resolution": [
+        10.0,
+        10.0
+      ],
+      "sample_valid_fraction": 0.9998321533203125,
+      "source_band_metadata": []
+    },
+    {
+      "band": "SCL",
+      "path": "data\\nepal\\raw\\sentinel2_pilot\\S2C_MSIL2A_20251122T045131_R076_T45RVM_20251122T083010_SCL.tif",
+      "crs": "EPSG:32645",
+      "shape": [
+        5490,
+        5490
+      ],
+      "resolution": [
+        20.0,
+        20.0
+      ],
+      "sample_valid_fraction": 0.998046875,
+      "source_band_metadata": []
+    }
+  ]
+}

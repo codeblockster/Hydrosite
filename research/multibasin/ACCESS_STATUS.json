@@ -1,0 +1,39 @@
+{
+  "DHM_observed_discharge": {
+    "status": "NOT_ACQUIRED_PROCUREMENT_REQUIRED",
+    "evidence": "data/nepal/raw/dhm/procurement.pdf",
+    "acquired_instead": "Official station locations and published-period metadata",
+    "records_acquired": 0,
+    "next_step": "Obtain authorized station series, usage terms, units, rating-curve history and QC; no request or payment sent"
+  },
+  "GloFAS_primary_EWDS_archive": {
+    "status": "NOT_ACQUIRED_AUTHENTICATED_ACCESS",
+    "source": "https://ewds.climate.copernicus.eu/datasets/cems-glofas-historical?tab=overview",
+    "alternative": "Nine authentic GloFAS v4 model-grid samples via Open-Meteo; all remain spatially unvalidated",
+    "prediction_use": false
+  },
+  "flow_initial_invalid_model_parameter": {
+    "status": "RESOLVED",
+    "manifest_failed_attempts": "models=glofas_v4_consolidated returned HTTP 400",
+    "resolution": "Official API schema specifies models=consolidated_v4; all nine corrected requests succeeded"
+  },
+  "old_DHM_station_webpage": {
+    "status": "CONNECTION_TIMEOUT_SUPERSEDED",
+    "source": "https://old.dhm.gov.np/hydrological-station/",
+    "resolution": "Used downloaded official 2024 station-location PDF instead"
+  },
+  "current_protected_area_boundaries_transmission_water_rights_site_hazards": {
+    "status": "NOT_INTEGRATED",
+    "acquired_instead": "RiverATLAS compiled environmental and infrastructure summaries with native units and vintage",
+    "limitation": "Insufficient for legal exclusions, grid connection or site engineering decisions"
+  },
+  "WorldCover": {
+    "status": "INVESTIGATED_NOT_DOWNLOADED",
+    "source": "https://esa-worldcover.org/en/data-access",
+    "reason": "RiverATLAS acquired environmental attributes supply initial national screening context; contemporary high-resolution raster is a supplementary enhancement"
+  },
+  "higher_resolution_measured_DEM": {
+    "status": "NOT_ACQUIRED",
+    "limitation": "GLO-30 DSM is the actual acquired terrain; no surveyed hydraulic head or super-resolution output claimed"
+  }
+}

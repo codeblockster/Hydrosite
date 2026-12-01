@@ -1,0 +1,89 @@
+{
+  "rasters": [
+    {
+      "path": "data\\nepal\\raw\\sentinel2_pilot\\S2C_MSIL2A_20251122T045131_R076_T45RVM_20251122T083010_B03.tif",
+      "pixels": 120560400,
+      "valid_by_raster_mask": 120560321,
+      "classes": {},
+      "crs": "EPSG:32645",
+      "all_blocks_read": true,
+      "note": "Raster validity is not cloud/snow-free usability"
+    },
+    {
+      "path": "data\\nepal\\raw\\sentinel2_pilot\\S2C_MSIL2A_20251122T045131_R076_T45RVM_20251122T083010_B04.tif",
+      "pixels": 120560400,
+      "valid_by_raster_mask": 120560354,
+      "classes": {},
+      "crs": "EPSG:32645",
+      "all_blocks_read": true,
+      "note": "Raster validity is not cloud/snow-free usability"
+    },
+    {
+      "path": "data\\nepal\\raw\\sentinel2_pilot\\S2C_MSIL2A_20251122T045131_R076_T45RVM_20251122T083010_B08.tif",
+      "pixels": 120560400,
+      "valid_by_raster_mask": 120560346,
+      "classes": {},
+      "crs": "EPSG:32645",
+      "all_blocks_read": true,
+      "note": "Raster validity is not cloud/snow-free usability"
+    },
+    {
+      "path": "data\\nepal\\raw\\sentinel2_pilot\\S2C_MSIL2A_20251122T045131_R076_T45RVM_20251122T083010_SCL.tif",
+      "pixels": 30140100,
+      "valid_by_raster_mask": 30140096,
+      "classes": {
+        "2": 1282643,
+        "5": 16286668,
+        "6": 71916,
+        "11": 12183715,
+        "3": 682,
+        "7": 367,
+        "9": 159,
+        "4": 311247,
+        "8": 2699
+      },
+      "crs": "EPSG:32645",
+      "all_blocks_read": true,
+      "note": "Raster validity is not cloud/snow-free usability"
+    },
+    {
+      "path": "data\\nepal\\raw\\landcover\\ESA_WorldCover_10m_2021_v200_N27E087_Map.tif",
+      "pixels": 1296000000,
+      "valid_by_raster_mask": 1296000000,
+      "classes": {
+        "30": 526689290,
+        "60": 417288456,
+        "70": 43480357,
+        "80": 10523868,
+        "100": 32426440,
+        "10": 250821621,
+        "20": 89707,
+        "40": 12642890,
+        "90": 192977,
+        "50": 1844394
+      },
+      "crs": "EPSG:4326",
+      "all_blocks_read": true,
+      "note": "Raster validity is not cloud/snow-free usability"
+    }
+  ],
+  "training_ready": false,
+  "karnali_reference": {
+    "rows": 51888,
+    "nonmissing": {
+      "year": 51888,
+      "month": 51888,
+      "day": 51888,
+      "hour": 51888,
+      "minute": 51888,
+      "second": 51888,
+      "Chisapani": 38135,
+      "Observed": 30990,
+      "Dipayal": 36737,
+      "Asaraghat": 34488
+    },
+    "use": "Water-level/rainfall reference; NOT discharge m3/s; do not ingest as observed discharge",
+    "license": "CC BY-NC-ND 4.0; review permitted use before derivatives/training",
+    "paper": "https://doi.org/10.5194/nhess-17-423-2017"
+  }
+}

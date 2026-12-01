@@ -1,0 +1,57 @@
+{
+  "schema": "hydrosite-reach-v2",
+  "node_semantics": "one source river reach per node",
+  "x_features": [
+    "log1p_length_m",
+    "log1p_drainage_km2",
+    "log1p_modeled_mean_m3s",
+    "strahler_order_div10",
+    "missing_log1p_length_m",
+    "missing_log1p_drainage_km2",
+    "missing_log1p_modeled_mean_m3s",
+    "missing_strahler_order_div10"
+  ],
+  "terrain_features": [
+    "terrain_min_m",
+    "terrain_max_m",
+    "terrain_mean_m",
+    "terrain_std_m",
+    "missing_terrain_min_m",
+    "missing_terrain_max_m",
+    "missing_terrain_mean_m",
+    "missing_terrain_std_m"
+  ],
+  "terrain_scale": 1000,
+  "edge_features": [
+    "log1p_source_length_m",
+    "signed_source_drop_div_length",
+    "slope_missing"
+  ],
+  "targets": {
+    "names": [
+      "gross_head_m",
+      "net_head_m",
+      "installed_capacity_kw",
+      "theoretical_power_kw",
+      "suitability"
+    ],
+    "types": [
+      "regression",
+      "regression",
+      "regression",
+      "regression",
+      "classification"
+    ],
+    "units": [
+      "m",
+      "m",
+      "kW",
+      "kW",
+      "unitless"
+    ],
+    "count": 5
+  },
+  "labels": 0,
+  "trained": false,
+  "legacy_weights_compatible": false
+}
