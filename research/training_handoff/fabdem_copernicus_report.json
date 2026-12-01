@@ -1,0 +1,461 @@
+{
+  "comparison_date": "2026-11-30T06:14:38.755709Z",
+  "tile_comparisons": [
+    {
+      "fabdem_tile": "N27E085_FABDEM_V1-2.tif",
+      "copernicus_tile": "Copernicus_DSM_COG_10_N27_00_E085_00_DEM.tif",
+      "comparison_date": "2026-11-30T06:14:26.468640Z",
+      "same_crs": true,
+      "same_resolution": true,
+      "same_bounds": true,
+      "resampling_method": "none",
+      "valid_pixel_count": 12960000,
+      "mean_difference_m": -5.61019938271605,
+      "median_difference_m": -4.807861328125,
+      "std_difference_m": 5.546757577089244,
+      "mae_m": 5.744667283950617,
+      "rmse_m": 7.889287610163365,
+      "percentile_5_m": -15.5965576171875,
+      "percentile_50_m": -4.807861328125,
+      "percentile_95_m": 0.35980224609375,
+      "min_difference_m": -114.60595703125,
+      "max_difference_m": 63.9989013671875,
+      "by_elevation_band": [
+        {
+          "range_m": "0-1000",
+          "count": 6240091,
+          "mean_diff_m": -4.905611793161349,
+          "median_diff_m": -4.37469482421875,
+          "std_diff_m": 4.941574879431547,
+          "percentile_5_m": -13.08709716796875,
+          "percentile_95_m": 0.41657257080078125
+        },
+        {
+          "range_m": "1000-2000",
+          "count": 5157903,
+          "mean_diff_m": -5.020526365075109,
+          "median_diff_m": -4.178466796875,
+          "std_diff_m": 4.921211085363113,
+          "percentile_5_m": -13.716552734375,
+          "percentile_95_m": 0.3310546875
+        },
+        {
+          "range_m": "2000-3000",
+          "count": 1379454,
+          "mean_diff_m": -10.448139626257925,
+          "median_diff_m": -9.90203857421875,
+          "std_diff_m": 7.061092446501908,
+          "percentile_5_m": -21.692224502563477,
+          "percentile_95_m": 0.020751953125
+        },
+        {
+          "range_m": "3000-4000",
+          "count": 174735,
+          "mean_diff_m": -10.231025552980228,
+          "median_diff_m": -8.890380859375,
+          "std_diff_m": 8.115397884238556,
+          "percentile_5_m": -23.318187713623047,
+          "percentile_95_m": 0.236083984375
+        },
+        {
+          "range_m": "4000-10000",
+          "count": 7817,
+          "mean_diff_m": -0.11357829765055329,
+          "median_diff_m": -0.025146484375,
+          "std_diff_m": 1.0638844361688418,
+          "percentile_5_m": -0.80859375,
+          "percentile_95_m": 0.6800781488418579
+        }
+      ],
+      "by_slope_band": [
+        {
+          "range_deg": "0-5",
+          "count": 95840,
+          "mean_diff_m": -0.12910571981949082,
+          "std_diff_m": 1.2147100478989987
+        },
+        {
+          "range_deg": "5-15",
+          "count": 398077,
+          "mean_diff_m": -0.3055437060543563,
+          "std_diff_m": 1.6885999838845234
+        },
+        {
+          "range_deg": "15-30",
+          "count": 524707,
+          "mean_diff_m": -0.9881909689598195,
+          "std_diff_m": 2.7270755851992017
+        },
+        {
+          "range_deg": "30-90",
+          "count": 11941376,
+          "mean_diff_m": -6.03411801119067,
+          "std_diff_m": 5.537122086411741
+        }
+      ],
+      "error": null
+    },
+    {
+      "fabdem_tile": "N27E086_FABDEM_V1-2.tif",
+      "copernicus_tile": "Copernicus_DSM_COG_10_N27_00_E086_00_DEM.tif",
+      "comparison_date": "2026-11-30T06:14:28.943340Z",
+      "same_crs": true,
+      "same_resolution": true,
+      "same_bounds": true,
+      "resampling_method": "none",
+      "valid_pixel_count": 12960000,
+      "mean_difference_m": -4.303649382716049,
+      "median_difference_m": -1.831787109375,
+      "std_difference_m": 5.802411752200645,
+      "mae_m": 4.499158024691358,
+      "rmse_m": 7.224221702059838,
+      "percentile_5_m": -15.91259765625,
+      "percentile_50_m": -1.831787109375,
+      "percentile_95_m": 0.52459716796875,
+      "min_difference_m": -120.111083984375,
+      "max_difference_m": 71.2947998046875,
+      "by_elevation_band": [
+        {
+          "range_m": "0-1000",
+          "count": 2143877,
+          "mean_diff_m": -3.3866761012875273,
+          "median_diff_m": -1.31964111328125,
+          "std_diff_m": 4.566266256826156,
+          "percentile_5_m": -11.517675399780273,
+          "percentile_95_m": 0.55816650390625
+        },
+        {
+          "range_m": "1000-2000",
+          "count": 3814162,
+          "mean_diff_m": -4.3133034202532565,
+          "median_diff_m": -3.53466796875,
+          "std_diff_m": 4.6092435549512345,
+          "percentile_5_m": -12.2373046875,
+          "percentile_95_m": 0.4078369140625
+        },
+        {
+          "range_m": "2000-3000",
+          "count": 2675346,
+          "mean_diff_m": -7.9114649095855265,
+          "median_diff_m": -7.024658203125,
+          "std_diff_m": 6.691372644415899,
+          "percentile_5_m": -20.497802734375,
+          "percentile_95_m": 0.22802734375
+        },
+        {
+          "range_m": "3000-4000",
+          "count": 1421395,
+          "mean_diff_m": -7.557004210652211,
+          "median_diff_m": -5.748046875,
+          "std_diff_m": 7.670368155482247,
+          "percentile_5_m": -22.170654296875,
+          "percentile_95_m": 0.406494140625
+        },
+        {
+          "range_m": "4000-10000",
+          "count": 2905220,
+          "mean_diff_m": -0.05357449801564081,
+          "median_diff_m": -0.009765625,
+          "std_diff_m": 1.0230602040129586,
+          "percentile_5_m": -0.7646484375,
+          "percentile_95_m": 0.7080078125
+        }
+      ],
+      "by_slope_band": [
+        {
+          "range_deg": "0-5",
+          "count": 18702,
+          "mean_diff_m": -0.004985230451675038,
+          "std_diff_m": 0.40696683105044995
+        },
+        {
+          "range_deg": "5-15",
+          "count": 19691,
+          "mean_diff_m": -0.03315331366685605,
+          "std_diff_m": 1.1352964563836827
+        },
+        {
+          "range_deg": "15-30",
+          "count": 38761,
+          "mean_diff_m": -0.15612785725342485,
+          "std_diff_m": 1.6293372947594693
+        },
+        {
+          "range_deg": "30-90",
+          "count": 12882846,
+          "mean_diff_m": -4.328895649299852,
+          "std_diff_m": 5.809675105750563
+        }
+      ],
+      "error": null
+    },
+    {
+      "fabdem_tile": "N27E087_FABDEM_V1-2.tif",
+      "copernicus_tile": "Copernicus_DSM_COG_10_N27_00_E087_00_DEM.tif",
+      "comparison_date": "2026-11-30T06:14:31.405113Z",
+      "same_crs": true,
+      "same_resolution": true,
+      "same_bounds": true,
+      "resampling_method": "none",
+      "valid_pixel_count": 12960000,
+      "mean_difference_m": -4.381403703703704,
+      "median_difference_m": -2.98828125,
+      "std_difference_m": 5.248228477816981,
+      "mae_m": 4.550908641975308,
+      "rmse_m": 6.836709837534758,
+      "percentile_5_m": -13.7587890625,
+      "percentile_50_m": -2.98828125,
+      "percentile_95_m": 0.493408203125,
+      "min_difference_m": -143.052734375,
+      "max_difference_m": 75.18536376953125,
+      "by_elevation_band": [
+        {
+          "range_m": "0-1000",
+          "count": 1490399,
+          "mean_diff_m": -3.8317806171367534,
+          "median_diff_m": -3.055084228515625,
+          "std_diff_m": 4.466597885246677,
+          "percentile_5_m": -11.73736572265625,
+          "percentile_95_m": 0.4727783203125
+        },
+        {
+          "range_m": "1000-2000",
+          "count": 3595883,
+          "mean_diff_m": -5.557574592944209,
+          "median_diff_m": -5.0491943359375,
+          "std_diff_m": 4.743645754228901,
+          "percentile_5_m": -13.3089599609375,
+          "percentile_95_m": 0.2647705078125
+        },
+        {
+          "range_m": "2000-3000",
+          "count": 2549416,
+          "mean_diff_m": -8.130174126152813,
+          "median_diff_m": -7.77685546875,
+          "std_diff_m": 5.5831571980156385,
+          "percentile_5_m": -17.706787109375,
+          "percentile_95_m": 0.038330078125
+        },
+        {
+          "range_m": "3000-4000",
+          "count": 1616573,
+          "mean_diff_m": -5.897353846686787,
+          "median_diff_m": -5.427978515625,
+          "std_diff_m": 5.4637785837173825,
+          "percentile_5_m": -14.491455078125,
+          "percentile_95_m": 0.334228515625
+        },
+        {
+          "range_m": "4000-10000",
+          "count": 3707729,
+          "mean_diff_m": -0.22305385587781631,
+          "median_diff_m": -0.0302734375,
+          "std_diff_m": 1.6015134891931435,
+          "percentile_5_m": -1.123046875,
+          "percentile_95_m": 0.69091796875
+        }
+      ],
+      "by_slope_band": [
+        {
+          "range_deg": "0-5",
+          "count": 13925,
+          "mean_diff_m": -0.005708702539413151,
+          "std_diff_m": 0.3262198113085318
+        },
+        {
+          "range_deg": "5-15",
+          "count": 4088,
+          "mean_diff_m": -0.21830519584760275,
+          "std_diff_m": 1.9423926959630913
+        },
+        {
+          "range_deg": "15-30",
+          "count": 12549,
+          "mean_diff_m": -0.28935164000866603,
+          "std_diff_m": 2.0219505121028787
+        },
+        {
+          "range_deg": "30-90",
+          "count": 12929438,
+          "mean_diff_m": -4.391404483319383,
+          "std_diff_m": 5.249883869295676
+        }
+      ],
+      "error": null
+    },
+    {
+      "fabdem_tile": "N28E085_FABDEM_V1-2.tif",
+      "copernicus_tile": "Copernicus_DSM_COG_10_N28_00_E085_00_DEM.tif",
+      "comparison_date": "2026-11-30T06:14:33.794975Z",
+      "same_crs": true,
+      "same_resolution": true,
+      "same_bounds": true,
+      "resampling_method": "none",
+      "valid_pixel_count": 12960000,
+      "mean_difference_m": -1.3583412037037037,
+      "median_difference_m": -0.04931640625,
+      "std_difference_m": 4.245505009143051,
+      "mae_m": 1.6078391975308641,
+      "rmse_m": 4.457510927186689,
+      "percentile_5_m": -11.231206893920898,
+      "percentile_50_m": -0.04931640625,
+      "percentile_95_m": 0.599609375,
+      "min_difference_m": -131.419921875,
+      "max_difference_m": 104.244384765625,
+      "by_elevation_band": [
+        {
+          "range_m": "0-1000",
+          "count": 13901,
+          "mean_diff_m": -3.9090988283217034,
+          "median_diff_m": -3.24017333984375,
+          "std_diff_m": 5.224125152859875,
+          "percentile_5_m": -12.15435791015625,
+          "percentile_95_m": 0.626708984375
+        },
+        {
+          "range_m": "1000-2000",
+          "count": 336853,
+          "mean_diff_m": -5.433127358224508,
+          "median_diff_m": -4.1630859375,
+          "std_diff_m": 6.2033001166894834,
+          "percentile_5_m": -16.731103897094727,
+          "percentile_95_m": 0.46892088651657104
+        },
+        {
+          "range_m": "2000-3000",
+          "count": 886687,
+          "mean_diff_m": -9.429654996633536,
+          "median_diff_m": -8.839111328125,
+          "std_diff_m": 7.5293128308637645,
+          "percentile_5_m": -21.845947265625,
+          "percentile_95_m": 0.302978515625
+        },
+        {
+          "range_m": "3000-4000",
+          "count": 1469614,
+          "mean_diff_m": -4.95968295076122,
+          "median_diff_m": -0.95263671875,
+          "std_diff_m": 6.725981949557169,
+          "percentile_5_m": -18.727783203125,
+          "percentile_95_m": 0.5673828125
+        },
+        {
+          "range_m": "4000-10000",
+          "count": 10252945,
+          "mean_diff_m": -0.0067906868770387435,
+          "median_diff_m": 0.0,
+          "std_diff_m": 0.4701002067373275,
+          "percentile_5_m": -0.63134765625,
+          "percentile_95_m": 0.6171875
+        }
+      ],
+      "by_slope_band": [
+        {
+          "range_deg": "0-5",
+          "count": 373846,
+          "mean_diff_m": 0.002139101772155597,
+          "std_diff_m": 0.0764926787506339
+        },
+        {
+          "range_deg": "5-15",
+          "count": 138745,
+          "mean_diff_m": 0.03198132562209449,
+          "std_diff_m": 0.35373327474560706
+        },
+        {
+          "range_deg": "15-30",
+          "count": 372975,
+          "mean_diff_m": 0.019572685993950668,
+          "std_diff_m": 0.3606186780289931
+        },
+        {
+          "range_deg": "30-90",
+          "count": 12074434,
+          "mean_diff_m": -1.459003378543458,
+          "std_diff_m": 4.380903982863365
+        }
+      ],
+      "error": null
+    },
+    {
+      "fabdem_tile": "N28E086_FABDEM_V1-2.tif",
+      "copernicus_tile": "Copernicus_DSM_COG_10_N28_00_E086_00_DEM.tif",
+      "comparison_date": "2026-11-30T06:14:36.249673Z",
+      "same_crs": true,
+      "same_resolution": true,
+      "same_bounds": true,
+      "resampling_method": "none",
+      "valid_pixel_count": 12960000,
+      "mean_difference_m": -0.05431483892746913,
+      "median_difference_m": -0.0087890625,
+      "std_difference_m": 0.9396865202300297,
+      "mae_m": 0.3068076388888889,
+      "rmse_m": 0.9412549380786428,
+      "percentile_5_m": -0.61181640625,
+      "percentile_50_m": -0.0087890625,
+      "percentile_95_m": 0.5673828125,
+      "min_difference_m": -132.4794921875,
+      "max_difference_m": 64.1474609375,
+      "by_elevation_band": [
+        {
+          "range_m": "2000-3000",
+          "count": 4460,
+          "mean_diff_m": -5.253227035454036,
+          "median_diff_m": -4.4832763671875,
+          "std_diff_m": 6.746257580569745,
+          "percentile_5_m": -15.944055557250977,
+          "percentile_95_m": 0.655773937702179
+        },
+        {
+          "range_m": "3000-4000",
+          "count": 136032,
+          "mean_diff_m": -3.9871868383909668,
+          "median_diff_m": -0.603515625,
+          "std_diff_m": 6.548536140581232,
+          "percentile_5_m": -15.758557319641113,
+          "percentile_95_m": 0.603271484375
+        },
+        {
+          "range_m": "4000-10000",
+          "count": 12819508,
+          "mean_diff_m": -0.010773112353453814,
+          "median_diff_m": -0.00732421875,
+          "std_diff_m": 0.496361802610817,
+          "percentile_5_m": -0.5888671875,
+          "percentile_95_m": 0.5673828125
+        }
+      ],
+      "by_slope_band": [
+        {
+          "range_deg": "0-5",
+          "count": 58556,
+          "mean_diff_m": 0.023455382354338156,
+          "std_diff_m": 0.20804782748175438
+        },
+        {
+          "range_deg": "5-15",
+          "count": 240314,
+          "mean_diff_m": 0.03750702368827867,
+          "std_diff_m": 0.2518090597613951
+        },
+        {
+          "range_deg": "15-30",
+          "count": 382565,
+          "mean_diff_m": 0.03850235723831244,
+          "std_diff_m": 0.28786659673815485
+        },
+        {
+          "range_deg": "30-90",
+          "count": 12278565,
+          "mean_diff_m": -0.05937476712465992,
+          "std_diff_m": 0.9630674004468504
+        }
+      ],
+      "error": null
+    }
+  ],
+  "summary": {
+    "pairs_compared": 5,
+    "successful_comparisons": 5
+  }
+}

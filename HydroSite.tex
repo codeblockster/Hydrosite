@@ -1,0 +1,1196 @@
+% =======================================================
+%  HydroSite AI - Project Proposal
+%
+%  BUILD (citations show as [?] unless bibtex runs):
+%    latexmk -pdf -interaction=nonstopmode HydroSite
+%  or manually:
+%    pdflatex HydroSite
+%    bibtex   HydroSite
+%    pdflatex HydroSite
+%    pdflatex HydroSite
+%
+%  Bibliography source: references.bib (the \bibliography{references}
+%  command at the end of this file must match the .bib file name exactly,
+%  e.g. references.bib on Overleaf).
+% =======================================================
+\documentclass[12pt, a4paper]{report}
+
+% -------------------------------------------------------
+%  Packages
+% -------------------------------------------------------
+\usepackage[top=1in, bottom=1in, left=1.25in, right=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{tocloft}
+\newcommand*{\noaddvspace}{\renewcommand*{\addvspace}[1]{}}
+\addtocontents{lof}{\protect\noaddvspace}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{pgfgantt}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{times}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{float}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, backgrounds, calc, fit, positioning, shapes.geometric}
+
+% -------------------------------------------------------
+%  Shared diagram styles (used by all TikZ figures)
+% -------------------------------------------------------
+\definecolor{dgAccent}{HTML}{1F4E79}
+\definecolor{dgFill}{HTML}{EDF3F9}
+\definecolor{dgBand}{HTML}{F5F7F9}
+\definecolor{dgLine}{HTML}{8FA0B0}
+
+\tikzset{
+  dgbox/.style   = {draw=dgLine, line width=0.5pt, rounded corners=2.5pt,
+                    fill=dgFill, font=\scriptsize, align=center, inner sep=3pt},
+  dgband/.style  = {draw=dgLine!60, line width=0.5pt, rounded corners=4pt,
+                    fill=dgBand},
+  dgtitle/.style = {font=\scriptsize\bfseries, text=dgAccent, inner sep=0pt},
+  dgarrow/.style = {-{Stealth[length=2.2mm,width=1.7mm]}, draw=dgAccent!80,
+                    line width=0.7pt},
+  dgline/.style  = {draw=dgLine, line width=0.6pt},
+  dgnum/.style   = {circle, draw=dgAccent, fill=dgAccent, text=white,
+                    font=\tiny\bfseries, minimum size=0.5cm, inner sep=0pt},
+  dgusecase/.style = {ellipse, draw=dgLine, line width=0.5pt, fill=dgFill,
+                    font=\scriptsize, align=center, text width=4.2cm,
+                    minimum height=1cm},
+}
+% secondary caption line inside a diagram node
+\newcommand{\dgsub}[1]{\\[1pt]{\tiny\color{black!58}#1}}
+% suppress hyphenation inside diagrams (prevents "Web Dash-board")
+\newcommand{\dgnohyphen}{\hyphenpenalty=10000\exhyphenpenalty=10000\relax}
+
+% -------------------------------------------------------
+%  Formatting
+% -------------------------------------------------------
+\onehalfspacing
+
+% Top-align figures that end up alone on a float page, instead of
+% letting LaTeX centre them vertically in a sea of white space.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt plus 1fil}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+\titleformat{\chapter}[block]
+  {\normalfont\LARGE\bfseries}
+  {\thechapter.}{0.5em}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries}
+  {\thesection}{0.5em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}
+  {\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}
+  {\thesubsubsection}{0.5em}{}
+
+% TOC styling
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsubsecfont}{\normalfont}
+\setlength{\cftbeforesecskip}{2pt}
+\setlength{\cftbeforechapskip}{6pt}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black
+}
+
+% -------------------------------------------------------
+%  Title page
+% -------------------------------------------------------
+\begin{document}
+
+\begin{titlepage}
+    \begin{center}
+        \vspace*{1cm}
+        % {\includegraphics[height=1.5in]{images/ncelogo.jpg}}\\
+        \MakeUppercase{\large{
+            {Tribhuvan University}\\
+            {Institute of Engineering}\\
+            {National College of Engineering}\\
+            \vspace{.5cm}
+            {A \\Project Proposal\\On\\
+            \textbf{``A multimodal algorithm for GIS to determine hydropower feasibility"}\\
+            \vspace{.5cm}
+            {{Submitted By:}\\
+            BISHAL GYAWALI (NCE079BCT009)\\
+            KRITI UPADHYAY (NCE079BCT015)\\
+            KSHITIZ Adhikari(NCE079BCT016)\\
+            REKHA BHUSAL (NCE079BCT028)}\\
+            \vspace{.25cm}
+            {{Submitted To:}\\ Department of Electronics \& Computer engineering}\\
+        \vspace{1cm}
+        Lalitpur, Nepal\\
+        June, 2026\\}
+        }}
+    \end{center}
+\end{titlepage}
+
+% -------------------------------------------------------
+%  Acknowledgements
+% -------------------------------------------------------
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+\chapter*{ACKNOWLEDGMENTS}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+
+We thank the Department of Electronics and Computer Engineering, National College of Engineering, for the opportunity to undertake this project.\\
+Our supervisor and faculty members kept us grounded throughout. When our ideas were vague, their feedback made them sharper. When the work stalled, their input got it moving again.\\
+A large part of what we built depends on data that researchers and organizations have made freely available. The NASA SRTM elevation data, OpenStreetMap layers and Sentinel 2 imagery are not small contributions. We are genuinely grateful for that openness.\\\\
+To our families and friends who supported us through this, thank you. We hope the platform is useful to someone planning a hydropower project in a river basin and that it shows AI and GIS tools have a real place in that kind of work.\\\\
+Bishal Gyawali (NCE079BCT009)\\
+Kriti Upadhyay (NCE079BCT015)\\
+Kshitiz Adhikari (NCE079BCT016)\\
+Rekha Bhusal (NCE079BCT0028))
+\clearpage
+
+% -------------------------------------------------------
+%  Table of Contents
+% -------------------------------------------------------
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+% -------------------------------------------------------
+%  List of Abbreviations
+% -------------------------------------------------------
+\chapter*{LIST OF ABBREVIATIONS}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+
+\begin{tabbing}
+\hspace{2.8cm} \= \kill
+\textbf{AHP}       \> Analytic Hierarchy Process \\
+\textbf{AI}        \> Artificial Intelligence \\
+\textbf{ASTER}     \> Advanced Spaceborne Thermal Emission and Reflection Radiometer \\
+\textbf{CSV}       \> Comma-Separated Values \\
+\textbf{CV}        \> Computer Vision \\
+\textbf{DEM}       \> Digital Elevation Model \\
+\textbf{GIS}       \> Geographic Information System \\
+\textbf{HEC-HMS}   \> Hydrologic Engineering Center -- Hydrologic Modeling System \\
+\textbf{LSTM}      \> Long Short-Term Memory \\
+\textbf{MAVT}      \> Multi-Attribute Value Theory \\
+\textbf{MCDM}      \> Multi-Criteria Decision Making \\
+\textbf{ML}        \> Machine Learning \\
+\textbf{MW}        \> Megawatt \\
+\textbf{NSE}       \> Nash-Sutcliffe Efficiency \\
+\textbf{PDF}       \> Portable Document Format \\
+\textbf{PROMETHEE} \> Preference Ranking Organization Method for Enrichment Evaluations \\
+\textbf{RI}        \> Random Consistency Index \\
+\textbf{RoR}       \> Run-of-River \\
+\textbf{SRTM}      \> Shuttle Radar Topography Mission \\
+\textbf{TOPSIS}    \> Technique for Order Preference by Similarity to Ideal Solution \\
+\end{tabbing}
+
+% -------------------------------------------------------
+%  Main body
+% -------------------------------------------------------
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ========================
+%  CHAPTER 1: INTRODUCTION
+% ========================
+\chapter{INTRODUCTION}
+ 
+\section{Background}
+ 
+Nepal possesses an extra natural advantage for renewable energy generation. Its steep Himalayan river gradients and high monsoon precipitation create an estimated 83{,}000MW of technically feasible hydropower potential. Despite this quantity, only a small fraction has been developed. A primary obstacle is the slow and expensive nature of the preliminary screening process. Identifying a viable site currently requires hiring specialists to conduct field surveys and manually pull data from different sources, a workflow that can take weeks or months to produce a single preliminary report. This high entry barrier regularly delays projects before they reach the investment stage.
+ 
+The inefficiency of traditional site selection is compounded by a lack of standardization and a heavy reliance on individual judgement. Under current manual methods, two engineers evaluating the same river reach can reach substantially different conclusions depending on their experience, the data points they choose to prioritize or the limitations of manual topographic overlays. This inconsistency introduces real risk for investors and planners when millions of dollars in infrastructure are at stake. Small and micro
+hydropower projects suffer most under this regime because the cost of a full manual feasibility study is often disproportionate to the total project budget. As a result, many viable sites in remote areas are never evaluated and communities that could benefit from local generation remain without power.
+ 
+The necessary technological building blocks already exist. High resolution satellite imagery, digital terrain models, river flow records and population density maps are all publicly available, yet they currently reside in isolated systems with no shared analysis pipeline. There is a practical need for an integrated end-to-end platform capable of ingesting these fragmented data layers
+and running a cohesive assessment. The convergence of GIS, CV, ML and multimodal deep learning offers a data driven approach to address this gap. Even the most widely used elevation product, the SRTM digital elevation model, carries measurable biases in steep and densely vegetated terrain, and Ouyang et al.\ have shown that ensemble machine learning can correct these errors using high accuracy reference elevations such as ICESat-2 samples \cite{ouyang2023}. By connecting these technologies into a single automated workflow, the proposed platform provides a reliable and objective starting point for engineers, making preliminary feasibility assessment efficient enough to apply systematically.
+ 
+The following sections review the bodies of prior work that inform the platform design, covering GIS based site selection frameworks, hydropower potential assessment in Nepal and the Himalayan region, machine learning for power production prediction and site classification and interactive dashboard tools for geospatial energy applications.
+
+ \clearpage
+\section{Problem Statement}
+
+Nepal holds an estimated 83,000 MW of technically feasible hydropower potential. Very little of it has been developed. A big part of the reason is how slow and expensive the early screening process still is. Finding a viable hydropower site today means hiring specialists, running field surveys, pulling data from multiple sources and then spending weeks interpreting it all by hand. The process is inconsistent. Two engineers looking at the same river stretch can reach different conclusions depending on their experience and the data they happened to collect. That kind of subjectivity is hard to defend when large investments are on the line. The data itself is another problem. Terrain models, river flow records, satellite imagery, population maps and grid infrastructure layers all live in separate systems. There is no single tool that pulls them together, runs the analysis and tells a planner what they are actually looking at. So teams do it manually, which takes time most projects do not have. Small and micro hydropower sites suffer the most from this. Because the economic case for a full feasibility study is harder to make at smaller scales, many viable sites never get evaluated at all. Communities that could benefit from local power generation simply get skipped.
+The result is a clear gap. The satellite data exists. The machine learning methods exist. The GIS tools exist. What is missing is a platform that connects all of it into one automated workflow, gives engineers a reliable starting point and makes preliminary feasibility assessment fast enough and cheap enough to actually be used.
+
+\section{Objectives}
+Objectives for this project are explained below:
+
+
+    \begin{itemize}
+        \item To develop an AI powered decision support platform that automatically identifies and evaluates potential hydropower development sites.
+        
+        \item To implement ML and Computer Vision techniques for extracting site characteristics and recommending the most suitable hydropower plant type.
+
+        
+        \item To estimate hydropower generation potential and overall feasibility through data driven predictive models and geospatial analysis.
+
+        \item To provide an interactive visualization and reporting system that helps in making informed hydropower development decisions.
+    \end{itemize}
+
+\clearpage
+\section{Scope}
+ 
+The scope of this project is to develop an integrated, data driven platform designed for energy planners, investors and governmental bodies to identify and evaluate potential hydropower sites. By merging GIS spatial analysis, CV and ML, the system automates the traditionally manual process of site screening.
+
+
+\begin{itemize}
+    \item Automates site identification using GIS and Computer Vision to map terrain and infrastructure constraints
+    \item Predicts energy output and classifies plant types such as Micro, Large etc. using optimized Machine Learning models
+    \item Calculates feasibility scores by balancing technical potential with environmental risks and local energy demand
+    \item Provides an interactive geospatial dashboard for real-time site exploration and recommendation.
+\end{itemize}
+ 
+ 
+% ========================
+% CHAPTER 2: LITERATURE REVIEW
+% ========================
+\chapter{LITERATURE REVIEW}
+ 
+\section{Related Works}
+ 
+This chapter covers existing research on GIS based hydropower site selection, hydrological modelling for basin-level potential assessment, machine learning for power production forecasting and site classification, multi criteria decision analysis for feasibility scoring and interactive dashboard visualisation for geospatial energy applications. The aim is to understand what
+has been built, what works and where the gaps remain.
+ 
+Jafari et al.\ developed a structured GIS based framework specifically for RoR hydropower site selection, grounding their methodology in a sustainable development approach \cite{jafari2021}. Applied to a river basin in Iran, the framework evaluated slope, flow rate, environmental sensitivity zones,
+and socioeconomic accessibility layers within a single spatial analysis pipeline. A key finding was that incorporating sustainability sub-criteria such as distance from protected areas and proximity to population centres that could benefit from local generation changes site rankings substantially compared with
+assessments driven purely by hydraulic potential. The early but influential framework of Larentis et al.\ for hydropower assessment in Brazil reached a similar conclusion, identifying technical, economic, and environmental criteria as the three pillars of small hydropower feasibility \cite{larentis2010}. Their framework treated river slope, mean annual flow, distance from existing
+transmission infrastructure, and proximity to environmentally protected areas as primary spatial filters applied sequentially to narrow the candidate site pool. This layered filtering logic has since become a widely adopted design pattern
+and closely mirrors the automated location analysis module envisaged for the Arun River Basin platform. Mochani et al.\ extended these ideas by combining spatial multi-criteria decision models with investment prioritization, using weighted spatial overlays of technical feasibility, economic viability, and
+environmental constraints derived entirely from GIS layers to produce a ranked candidate list ready for capital allocation \cite{mochani2025}. They showed that spatial screening substantially reduces the number of sites requiring expensive field validation by filtering out candidates that fail minimum hydraulic or environmental thresholds at the map stage.
+ 
+Kayastha et al.\ demonstrated a GIS approach for rapidly identifying RoR hydropower potential sites in the Bhote Koshi watershed of Nepal, delineating 97 sub-basins from a threshold catchment area of 1{,}000 to 10{,}000 hectares derived from freely available SRTM DEM data \cite{kayastha2018}. Their study showed that automated watershed delineation can reliably prioritize river
+reaches for further assessment even in data-scarce Himalayan environments where gauging station coverage is sparse. Gautam and Dulal assessed the ROR hydropower potential of the Karnali Basin using GIS and the HEC-HMS continuous semi-distributed hydrological model, achieving Nash efficiency scores from 61.7\% to 82.0\% across calibration and validation periods and estimating a total theoretical power potential of 14{,}150.80~MW across the basin
+\cite{gautam2019}. Together these studies establish that GIS-based hydropower screening has been validated in Himalayan conditions comparable to those of the Arun River Basin and that freely available elevation data combined with precipitation records can generate basin-wide power potential maps without exhaustive field surveys.
+
+The reliability of the elevation data itself deserves attention, because every terrain dependent calculation in the pipeline rests on it. Ouyang et al.\ tackled the known weaknesses of the SRTM product with the Stacking Fusion Correction Model (SFCM), an ensemble machine learning framework that trains random forest, XGBoost, LightGBM and an artificial neural network as base learners and then fuses their outputs through a linear regression meta model \cite{ouyang2023}. Tested across four regions of Hunan Province, the SFCM reduced the bias of the original SRTM DEM by roughly 99.7\% and lowered its variance by about 45.5\%, while also keeping the root-mean-square error below both a parametric linear regression baseline and a single ANN. Their results show that ensemble learning can meaningfully improve the vertical accuracy of freely available elevation data, which directly supports the head estimation and watershed delineation stages that the proposed platform depends on.
+
+Zolfaghari and Golabi proposed an ensemble model combining Adaptive Wavelet Transform, LSTM networks and Random Forest to predict electricity production from hydropower plants \cite{zolfaghari2021}. The wavelet decomposition stage separated high frequency noise from trend components in hydrological time series, improving the quality of features supplied to the
+downstream models, and the ensemble consistently outperformed any individual constituent model across multiple evaluation metrics. Tikhamarine et al.\ compared four ML models for predicting hydroelectric energy production from a multi-purpose reservoir and found that Random Forest, when supplied with the previous month's energy production, evaporation, and outflow, achieved the highest predictive performance across all metrics \cite{tikhamarine2023}.
+Gonz\'{a}lez-Sope\~{n}a et al.\ conducted a systematic review of ML approaches to predicting electricity production from renewable energy sources and identified ensemble methods as the most frequently applied techniques, with Random Forest, XGBoost, and LSTM models achieving competitive accuracy for hydropower generation
+tasks \cite{gonzalez2022}. They also noted a shortage of publicly available benchmark datasets specifically for hydropower ML research, which motivates constructing a labelled site dataset from the Arun Basin as a contribution of the proposed platform.
+ 
+Mosaffa et al.\ investigated the integration of GIS based hydrological analysis with deep learning and adaptive boosting for hydroelectric power prediction, using hydrometeorological feature sets that included precipitation, temperature, and runoff indices alongside site-level spatial attributes \cite{gis_ai2025}.
+The study found that merging GIS-derived spatial features with AI-based prediction models substantially improved evaluation accuracy compared with either spatial analysis or ML modelling used in isolation. The authors noted that GIS approaches provide spatially explicit input features that carry physical meaning beyond what tabular time-series data alone can supply, making the combination
+consistently stronger than either component on its own. This finding directly supports the design decision to couple the proposed platform's spatial analysis pipeline with its ML classification and estimation modules rather than treating
+them as independent components.
+ 
+Vassoney et al.\ reviewed MCDM methods applied to hydropower planning across the Alpine region, cataloguing the use of AHP,
+TOPSIS, Multi-Attribute Value Theory and Bayesian Network approaches in site selection and policy comparison \cite{frontiers2021}. Their survey confirmed that AHP is the most frequently applied method in hydropower feasibility studies, valued for its ability to accommodate heterogeneous criteria through a structured pairwise comparison process, and noted that combining GIS analysis with MCDM weighting consistently produced more robust
+site rankings than either approach applied independently. Radovic et al.\ applied a combined AHP and PROMETHEE multi-criteria model to rank 24 small hydropower construction sites on the Vrbas River and found that the combined approach produced more interpretable and stable rankings than either method alone, because PROMETHEE's preference function structure reduces sensitivity to minor weight perturbations that can invert rankings in simple weighted-sum
+approaches \cite{radovic2021}.
+ 
+Streamlit Inc.\ describe Streamlit as an open-source Python framework that enables deployment of interactive data applications in only a few lines of code without requiring front-end web development skills, with integration for mapping libraries including Folium, GeoPandas, and deck.gl making it well suited to
+GIS-intensive applications \cite{streamlit2024}. Neumann, in course materials developed for energy system modelling at TU Berlin, demonstrated that Plotly and Streamlit can be combined to produce interactive choropleth maps, site level popup summaries, and realtime parameter adjustment widgets for geospatial energy datasets, and established that Streamlit's caching mechanisms enable
+efficient reuse of expensive GIS computations when users adjust visualisation parameters without changing the underlying analysis inputs \cite{esm2023}. These findings confirm that the Streamlit ecosystem provides sufficient capability to implement the interactive map, feasibility report and  visualisation modules of the proposed platform within a single deployable Python application.
+  
+Each of these techniques has been validated in isolation. What has not been built is a single platform that integrates GIS based spatial analysis, DEM derived terrain and head estimation, discharge modelling, multiclass ML classification, MCDM based feasibility scoring, population and transmission layer analysis, and an interactive Streamlit dashboard, all focused on a single
+Himalayan river basin. That is the gap this project addresses.
+ 
+\clearpage
+\section{Related Theory}
+ 
+\subsection{Hydropower Potential and the Power Equation}
+ 
+The theoretical power available at a hydropower site is governed by a fundamental relationship between hydraulic head and volumetric flow rate. For a run-of-river(ROR) site, the gross power potential $P$ in kilowatts is computed as:
+ 
+\begin{equation}
+    P = \eta \,\rho\, g\, Q\, H
+\end{equation}
+ 
+where $\eta$ is the overall plant efficiency (typically 0.80 to 0.90 for modern turbines), $\rho$ is the density of water (1{,}000~kg/m$^3$), $g$ is gravitational acceleration (9.81~m/s$^2$), $Q$ is the design discharge in m$^3$/s, and $H$ is the net hydraulic head in metres. The design discharge is commonly taken at the $Q_{40}$ flow exceedance probability, meaning the flow equalled or exceeded 40\% of the time. Hydraulic head $H$ is derived directly from DEM-derived elevation differences between the intake and powerhouse locations along a candidate
+river reach. This equation is the core computation in the platform's power estimation module and is applied to every candidate site identified by the GIS screening pipeline \cite{kayastha2018,gautam2019}.
+ 
+\subsection{GIS Based Watershed Delineation and Flow Accumulation}
+ 
+Watershed delineation from a DEM follows a standard sequence of operations.
+Given a filled DEM raster with elevation values $z_{i,j}$ at each cell, the
+flow direction at each cell is assigned to the steepest downhill neighbour
+using the D8 single-direction algorithm:
+ 
+\begin{equation}
+    d_{i,j} = \arg\max_{k \in \mathcal{N}(i,j)}
+    \frac{z_{i,j} - z_k}{\Delta s_k}
+\end{equation}
+ 
+where $\mathcal{N}(i,j)$ is the set of eight neighbours of cell $(i,j)$
+and $\Delta s_k$ is the distance to neighbour $k$ (equal to the cell
+resolution for cardinal directions and $\sqrt{2}$ times the resolution
+for diagonals). Flow accumulation $A_{i,j}$ at each cell is then the
+total number of upstream cells that drain through it:
+ 
+\begin{equation}
+    A_{i,j} = \sum_{(p,q)\,:\,d_{p,q}\to(i,j)} \bigl(1 + A_{p,q}\bigr)
+\end{equation}
+ 
+Cells where $A_{i,j}$ exceeds a user-defined threshold $\tau$ are
+classified as stream cells. River network extraction and sub-basin
+delineation follow directly from this stream raster. Kayastha et al.\
+used a threshold catchment area of 1{,}000 to 10{,}000 hectares
+translated into a corresponding cell-count threshold at SRTM resolution to delineate 97 sub basins in the Bhote Koshi watershed \cite{kayastha2018}.
+The proposed platform applies the same procedure to SRTM or ASTER DEM
+tiles covering the river basin. Because SRTM elevations carry known
+biases on steep slopes and under dense canopy, the platform first
+corrects the raw DEM with an ensemble machine learning model trained
+against high accuracy reference elevations such as ICESat-2 ATL08
+samples, following the Stacking Fusion Correction Model described by
+Ouyang et al.\ \cite{ouyang2023}.
+ 
+\subsection{Hydrological Modelling and Design Discharge Estimation}
+ 
+Where stream gauging records are sparse or absent, design discharge is
+estimated using a semi-distributed rainfall-runoff model. The HEC-HMS
+continuous simulation approach divides the basin into sub-catchments,
+each described by a soil moisture accounting model that partitions
+precipitation into infiltration, direct runoff, and baseflow components.
+The runoff volume from each sub-catchment is routed to the outlet using
+the Muskingum-Cunge channel routing method:
+ 
+\begin{equation}
+    Q_{t+1} = C_0\, I_{t+1} + C_1\, I_t + C_2\, Q_t
+\end{equation}
+ 
+where $I_t$ and $Q_t$ are inflow and outflow at time step $t$, and
+$C_0$, $C_1$, $C_2$ are routing coefficients derived from channel
+geometry and wave celerity. Model performance is evaluated using the
+Nash-Sutcliffe Efficiency (NSE):
+ 
+\begin{equation}
+    \text{NSE} = 1 - \frac{\sum_{t=1}^{T}(Q_\text{obs}^t - Q_\text{sim}^t)^2}
+                          {\sum_{t=1}^{T}(Q_\text{obs}^t - \bar{Q}_\text{obs})^2}
+\end{equation}
+ 
+where $Q_\text{obs}^t$ and $Q_\text{sim}^t$ are observed and simulated
+discharges at time $t$ and $\bar{Q}_\text{obs}$ is the mean observed
+discharge. NSE values above 0.50 are generally considered acceptable for
+basin-level hydropower assessment. Gautam and Dulal achieved NSE scores
+of 0.617 to 0.820 for the Karnali Basin using this approach
+\cite{gautam2019}. The proposed platform uses HEC-HMS outputs or flow
+duration curves derived from available gauge records to establish the
+$Q_{40}$ design discharge at each candidate site.
+ 
+\subsection{Multi Criteria Decision Analysis and AHP Weighting}
+ 
+The Analytic Hierarchy Process (AHP) derives a consistent weight vector
+from pairwise comparisons of criteria \cite{frontiers2021}. Given $n$
+criteria, a pairwise comparison matrix $A \in \mathbb{R}^{n \times n}$
+is constructed where each entry $a_{ij}$ represents the relative
+importance of criterion $i$ over criterion $j$ on a 1--9 scale. Criterion
+weights are approximated by normalizing the principal eigenvector of $A$:
+ 
+\begin{equation}
+    A\,\mathbf{w} = \lambda_\text{max}\,\mathbf{w},
+    \qquad w_i \geq 0,
+    \qquad \sum_{i=1}^{n} w_i = 1
+\end{equation}
+ 
+The consistency of the judgements is verified using the Consistency Ratio:
+ 
+\begin{equation}
+    CR = \frac{\lambda_\text{max} - n}{(n - 1)\cdot RI}
+\end{equation}
+ 
+where $RI$ is the average random consistency index for a matrix of order
+$n$. A $CR$ below 0.10 is considered acceptable. Once weights are
+established, each candidate site receives an overall feasibility score
+through a weighted linear combination:
+ 
+\begin{equation}
+    S_j = \sum_{i=1}^{n} w_i\, r_{ij}
+\end{equation}
+ 
+where $r_{ij}$ is the normalized score of site $j$ on criterion $i$.
+The platform computes $S_j$ for every candidate river reach across five
+criterion groups: hydraulic potential (head and discharge), terrain
+accessibility, environmental sensitivity, proximity to existing
+transmission infrastructure, and estimated local population demand.
+ 
+\subsection{Machine Learning for Site Classification}
+ 
+After computing the feasibility score and hydraulic potential for each
+candidate site, a multi-class classifier assigns the most appropriate
+development scale: Micro ($<$100~kW), Mini (100~kW to 1~MW), Small
+(1~MW to 25~MW), or Large ($>$25~MW). The classifier is trained on a
+labelled dataset where each sample is a feature vector:
+ 
+\begin{equation}
+    \mathbf{x} = [H,\; Q_{40},\; P_\text{est},\; d_\text{tx},\;
+                  \rho_\text{pop},\; S,\; \theta_\text{slope},\;
+                  A_\text{catchment}]^\top
+\end{equation}
+ 
+where $H$ is hydraulic head, $Q_{40}$ is design discharge, $P_\text{est}$
+is estimated power, $d_\text{tx}$ is distance to the nearest transmission
+line, $\rho_\text{pop}$ is nearby population density, $S$ is the MCDM
+feasibility score, $\theta_\text{slope}$ is mean river slope, and
+$A_\text{catchment}$ is sub-basin catchment area. A Random Forest
+ensemble of $T$ decision trees produces a class probability vector by
+majority vote:
+ 
+\begin{equation}
+    \hat{y} = \arg\max_{c} \frac{1}{T}\sum_{t=1}^{T}
+              \mathbf{1}\!\left[h_t(\mathbf{x}) = c\right]
+\end{equation}
+ 
+Random Forest was selected as the primary model because it consistently
+achieved the highest predictive performance in analogous hydropower
+estimation tasks \cite{zolfaghari2021,tikhamarine2023} and is robust to
+the feature scale differences present in the input vector above. The
+integration of GIS-derived spatial features as explicit model inputs
+follows the finding of Mosaffa et al.\ that this coupling consistently
+outperforms either spatial analysis or ML modelling used alone
+\cite{gis_ai2025}. Beyond this baseline, the production pipeline
+described in the methodology extends the approach with multimodal
+encoders and a fusion network, so that satellite imagery, terrain
+patches, physics features and river network structure all contribute to
+the final site classification.
+ 
+\subsection{Interactive Visualisation with Streamlit}
+ 
+The platform's user interface is built with Streamlit, which exposes
+Python data structures and Matplotlib or Plotly figures as interactive
+web components through a reactive execution model \cite{streamlit2024}.
+When a user changes a slider or filter widget, Streamlit re-executes only
+the affected portions of the script, using a caching decorator to skip
+expensive operations whose inputs have not changed:
+ 
+\begin{equation}
+    \text{Output} = \begin{cases}
+        \text{cached result} & \text{if inputs unchanged} \\
+        f(\text{inputs})     & \text{otherwise}
+    \end{cases}
+\end{equation}
+ 
+Spatial outputs are rendered using Folium or PyDeck within the Streamlit
+canvas, allowing engineers to pan and zoom an interactive map of candidate
+sites, click individual reaches to view their feasibility scores and
+classification results, and export site-level reports as PDF or CSV
+files. Neumann demonstrated that this combination of Plotly and Streamlit
+is sufficient for production geospatial energy dashboards serving
+concurrent users \cite{esm2023}.
+% ========================
+%  CHAPTER 3: METHODOLOGY
+% ========================
+\chapter{PROPOSED METHODOLOGY}
+
+\section{System Architecture}
+\begin{figure}[htbp]
+\centering
+\dgnohyphen
+\begin{tikzpicture}[x=1cm, y=1cm]
+% Layout grid (content spans x = 0.00 .. 14.16, bands span -0.20 .. 14.36)
+%   4 columns : width 3.30, centres 1.65   5.27   8.89  12.51
+%   3 columns : width 4.50, centres 2.25   7.08  11.91
+%   2 columns : width 6.90, centres 3.45  10.71
+%   full width: 14.16, centre 7.08
+% Each band carries its title inside the top strip, so nothing collides.
+
+  % ===== Layer 1 : Data Acquisition =====================================
+  \draw[dgband] (-0.20, 1.05) rectangle (14.36, -0.68);
+  \node[dgtitle, anchor=north west] at (0.00, 0.91) {Data Acquisition Layer};
+  \node[dgbox, minimum width=4.5cm, text width=4.15cm, minimum height=1cm] (d1) at (2.25,0)
+        {GEE Interface\dgsub{authentication, caching, retry}};
+  \node[dgbox, minimum width=4.5cm, text width=4.15cm, minimum height=1cm] (d2) at (7.08,0)
+        {Data Downloaders\dgsub{Sentinel-2, DEM, HydroSHEDS}};
+  \node[dgbox, minimum width=4.5cm, text width=4.15cm, minimum height=1cm] (d3) at (11.91,0)
+        {Preprocessing\dgsub{masking, correction, compositing}};
+
+  % ===== Layer 2 : Feature Extraction ===================================
+  \draw[dgband] (-0.20, -1.08) rectangle (14.36, -2.81);
+  \node[dgtitle, anchor=north west] at (0.00, -1.22) {Feature Extraction Layer};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (f1) at (1.65,-2.13)
+        {Spectral\\Indices\dgsub{NDVI, NDWI, texture}};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (f2) at (5.27,-2.13)
+        {Terrain\\Analysis\dgsub{slope, flow, watershed}};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (f3) at (8.89,-2.13)
+        {Hydrological\\Calculator\dgsub{head, discharge, power}};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (f4) at (12.51,-2.13)
+        {Infrastructure\\Detector\dgsub{roads, grid, settlements}};
+
+  % ===== Layer 3 : Model Inference ======================================
+  \draw[dgband] (-0.20, -3.21) rectangle (14.36, -6.90);
+  \node[dgtitle, anchor=north west] at (0.00, -3.35) {Model Inference Layer};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (e1) at (1.65,-4.26)
+        {Satellite\\Encoder\dgsub{CNN}};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (e2) at (5.27,-4.26)
+        {Terrain\\Encoder\dgsub{CNN}};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (e3) at (8.89,-4.26)
+        {Physics\\Encoder\dgsub{MLP}};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (e4) at (12.51,-4.26)
+        {River Network\\Encoder\dgsub{GNN}};
+  \node[dgbox, minimum width=14.16cm, text width=13.6cm, minimum height=0.72cm] (fn) at (7.08,-5.38)
+        {Fusion Network \textemdash{} cross-modal attention, feature gating, residual connections};
+  \node[dgbox, minimum width=14.16cm, text width=13.6cm, minimum height=0.72cm] (hd) at (7.08,-6.36)
+        {Prediction Heads \textemdash{} suitability, power potential, confidence, environmental risk};
+
+  % ===== Layer 4 : Post-processing and Decision =========================
+  \draw[dgband] (-0.20, -7.30) rectangle (14.36, -9.03);
+  \node[dgtitle, anchor=north west] at (0.00, -7.44) {Post-processing and Decision Layer};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (p1) at (1.65,-8.35)
+        {Calibration\dgsub{Platt, isotonic}};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (p2) at (5.27,-8.35)
+        {Uncertainty\dgsub{MC dropout, ensembles}};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (p3) at (8.89,-8.35)
+        {Decision Engine\dgsub{constraints, MCDA}};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (p4) at (12.51,-8.35)
+        {Report Generator\dgsub{PDF, CSV, charts}};
+
+  % ===== Layer 5 : Service ==============================================
+  \draw[dgband] (-0.20, -9.43) rectangle (14.36, -11.16);
+  \node[dgtitle, anchor=north west] at (0.00, -9.57) {Service Layer};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (s1) at (1.65,-10.48)
+        {REST API\dgsub{CRUD, batch, health}};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (s2) at (5.27,-10.48)
+        {Message Queue\dgsub{long-running jobs}};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (s3) at (8.89,-10.48)
+        {WebSocket Service\dgsub{live progress}};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (s4) at (12.51,-10.48)
+        {Authentication\dgsub{JWT, RBAC, API keys}};
+
+  % ===== Layer 6 : Storage ==============================================
+  \draw[dgband] (-0.20, -11.56) rectangle (14.36, -13.29);
+  \node[dgtitle, anchor=north west] at (0.00, -11.70) {Storage Layer};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (t1) at (1.65,-12.61)
+        {Object Storage\dgsub{imagery, features, models}};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (t2) at (5.27,-12.61)
+        {PostgreSQL\\with PostGIS\dgsub{metadata, spatial}};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (t3) at (8.89,-12.61)
+        {Redis Cache\dgsub{hot predictions}};
+  \node[dgbox, minimum width=3.3cm, text width=2.95cm, minimum height=1cm] (t4) at (12.51,-12.61)
+        {Time-series DB\dgsub{training metrics}};
+
+  % ===== Layer 7 : Presentation =========================================
+  \draw[dgband] (-0.20, -13.69) rectangle (14.36, -15.42);
+  \node[dgtitle, anchor=north west] at (0.00, -13.83) {Presentation Layer};
+  \node[dgbox, minimum width=6.9cm, text width=6.5cm, minimum height=1cm] (v1) at (3.45,-14.74)
+        {Web Dashboard\dgsub{interactive map, site analysis, analytics}};
+  \node[dgbox, minimum width=6.9cm, text width=6.5cm, minimum height=1cm] (v2) at (10.71,-14.74)
+        {API Documentation Portal\dgsub{explorer, code samples, usage guide}};
+
+  % ===== Flow between layers (drawn on the band centre line) ============
+  \draw[dgarrow] (7.08,-0.68)  -- (7.08,-1.08);
+  \draw[dgarrow] (7.08,-2.81)  -- (7.08,-3.21);
+  \draw[dgarrow] (7.08,-6.90)  -- (7.08,-7.30);
+  \draw[dgarrow] (7.08,-9.03)  -- (7.08,-9.43);
+  \draw[dgarrow] (7.08,-11.16) -- (7.08,-11.56);
+  \draw[dgarrow] (7.08,-13.29) -- (7.08,-13.69);
+
+  % ===== Flow inside the inference layer ================================
+  % each encoder drops straight down into the fusion bar (no crossing fan)
+  \foreach \e in {e1,e2,e3,e4} { \draw[dgarrow] (\e.south) -- (\e.south |- fn.north); }
+  \draw[dgarrow] (fn.south) -- (hd.north);
+\end{tikzpicture}
+\caption{Block Diagram of HydroSite AI}
+\label{fig:Block Diagram}
+\end{figure}
+Figure 3.1 illustrates the overall structure of the hydropower site suitability assessment system. The platform is built as a modular, layered architecture with clearly defined boundaries between components, so that each layer can be developed, tested and scaled on its own. Raw geospatial and hydrological data enter through the acquisition layer, are converted into machine readable features, pass through a multimodal deep learning model, and finally reach the user through a web based dashboard. Each layer is described below, following the path that data takes from intake to decision support.\\ \\
+\textbf{Data Acquisition Layer}\\
+The Data Acquisition Layer collects raw geospatial and hydrological data from external sources. A Google Earth Engine interface handles authentication and API calls, applies caching to avoid repeated requests, and retries failed downloads with exponential backoff. Dedicated downloaders pull Sentinel-2 imagery, DEM tiles from ALOS PALSAR, SRTM and Copernicus products, and hydrographic layers from HydroSHEDS and BasinATLAS. Every download then passes through a preprocessing pipeline that masks clouds and shadows, applies atmospheric correction, reprojects the imagery and composites multi temporal scenes before anything moves forward.\\ \\
+\textbf{Feature Extraction Layer}\\
+The Feature Extraction Layer turns the processed raw data into features that machine learning models can actually use. A spectral feature extractor computes vegetation indices such as NDVI, EVI and SAVI, water indices such as NDWI, MNDWI and AWEI, and texture descriptors such as GLCM and LBP, together with a principal component analysis for dimensionality reduction. A terrain analysis module derives slope, aspect, curvature and hillshade, computes flow direction and accumulation with the D8 and Dinf algorithms, extracts stream networks and delineates watersheds. A hydrological calculator estimates discharge, hydraulic head, reservoir capacity and power potential, while an infrastructure detector identifies roads, building footprints, transmission lines and substations. The resulting features are written to a feature store where later stages can reuse them.\\ \\
+\textbf{Model Inference Layer}\\
+The Model Inference Layer holds the core multimodal deep learning models. Four parallel encoders process different data modalities, with a CNN based encoder for satellite imagery, a CNN based encoder for terrain patches, an MLP based encoder for physics derived features, and a GNN based encoder for river network structure. A fusion network combines these representations using cross-modal attention, feature gating and residual connections. Several prediction heads then read from the fused representation, one classifying site suitability, one regressing power potential, one estimating prediction confidence and one scoring environmental risk. An explainability module attached to this layer uses Grad-CAM and SHAP values so that the reasoning behind each prediction can be inspected.\\ \\
+
+\textbf{Post-processing and Decision Layer}\\
+The Post-processing and Decision Layer refines raw model outputs into guidance that planners can act on. Probabilities from the classification head are recalibrated with Platt scaling or isotonic regression, and uncertainty is quantified using Monte Carlo dropout and deep ensembles. A decision engine applies rule based filtering for hard constraints, runs multi-criteria decision analysis to score each site, and explores Pareto frontiers to expose the trade offs between technical, environmental and social objectives. A report generator completes the layer by producing PDF summaries, visualizations and executive overviews for every candidate site.\\ \\
+\textbf{Service Layer}\\
+The Service Layer exposes the system to external consumers. A RESTful API service handles CRUD operations on sites and predictions, provides batch processing endpoints and reports health and metrics, while an optional message queue takes on long running batch jobs and a WebSocket service streams live progress updates. Authentication and authorization are managed through JWT based tokens, role based access control and API keys, so each category of user sees only what they are permitted to access.\\ \\
+\textbf{Storage Layer}\\
+The Storage Layer keeps data, models and artifacts organized. Raw satellite imagery, processed feature maps and model checkpoints are stored in S3 compatible object storage, while site metadata, prediction results and user accounts live in a PostgreSQL database extended with PostGIS for spatial queries. A Redis cache holds frequently accessed predictions and computationally expensive intermediate results, and an optional time series database records training and system performance metrics.\\ \\
+\textbf{Presentation Layer}\\
+The Presentation Layer contains the user facing interfaces. The web dashboard provides an interactive map, detailed site analysis views and an analytics and reporting area, all designed so that planners and engineers can explore results without learning the underlying GIS and ML tooling. A separate API documentation portal offers an interactive explorer, code samples and usage guidance for external consumers who want to integrate the platform programmatically.
+\section{System Workflow}
+\begin{figure}[!ht]
+\centering
+\dgnohyphen
+\begin{tikzpicture}[x=1cm, y=1cm,
+  dgstep/.style={dgbox, minimum width=13.31cm, text width=12.9cm, minimum height=0.72cm}
+]
+% 11 steps, pitch 1.12cm. Boxes span x = 0.85 .. 14.16 so every caption
+% sits on a single line; numbered spine runs down x = 0.35.
+  \draw[dgLine!35, line width=1pt] (0.35,0) -- (0.35,-11.20);
+
+  \foreach [count=\i from 1] \y/\txt in {
+      0/{User selects a location, by coordinates or by clicking the interactive map},
+     -1.12/{Data retrieval: satellite patch, DEM window, physics features and river subgraph},
+     -2.24/{Preprocessing and DEM correction using an ensemble machine learning model},
+     -3.36/{Feature extraction: terrain, spectral and infrastructure features},
+     -4.48/{Multimodal encoding: satellite CNN, terrain CNN, physics MLP and river GNN},
+     -5.60/{Fusion network with cross-modal attention},
+     -6.72/{Prediction heads: suitability, power potential, confidence and risk},
+     -7.84/{Post-processing: probability calibration and uncertainty quantification},
+     -8.96/{Decision engine: hard constraints, MCDA and Pareto frontier analysis},
+    -10.08/{Site ranking and classification into micro, mini, small and large},
+    -11.20/{Presentation: interactive map with PDF and CSV export}}
+  {
+    \node[dgnum] at (0.35,\y) {\i};
+    \node[dgstep, anchor=west] (s\i) at (0.85,\y) {\txt};
+  }
+
+  \foreach \i in {1,...,10} {
+    \pgfmathtruncatemacro{\j}{\i+1}
+    \draw[dgarrow] (s\i.south) -- (s\j.north);
+  }
+\end{tikzpicture}
+\caption{System Workflow Diagram of HydroSite AI}
+\label{fig:System Workflow}
+\end{figure}
+The workflow begins when the user selects a location they want to evaluate, either by entering coordinates or by clicking a point on the interactive map. This location can be a river section, a watershed or a whole basin. Once the selection is made, the system registers the site and starts the analysis pipeline automatically, so no further configuration is required from the user.\\
+
+The first internal step is data retrieval. The system gathers a satellite imagery patch for the area, extracts a DEM window around the location, collects physics based features from stored records and pulls the river network subgraph from the hydrographic layer. Because raw SRTM elevations carry known biases on steep slopes and under dense vegetation, the preprocessing stage corrects the DEM with an ensemble machine learning model trained against reference elevations such as ICESat-2 samples \cite{ouyang2023}. All datasets are then cleaned, reprojected and resampled onto a common grid so that later computations can compare them directly.\\
+
+The preprocessed data next moves into feature extraction. Terrain derivatives such as slope, aspect, flow direction and flow accumulation are computed from the corrected DEM, watersheds are delineated and river networks are extracted. Spectral indices are calculated from the optical imagery, and physics based values including hydraulic head, discharge and power potential are estimated for each candidate reach. An infrastructure detector simultaneously maps roads, transmission lines and settlements around the site, and the assembled features are stored for reuse in later analyses.\\
+
+The extracted features then pass through the model inference layer, where each data modality is handled separately at first. The satellite image patch runs through a CNN based encoder, the terrain patch through a terrain CNN, the physics features through an MLP, and the river network through a GNN. A fusion network then combines the four representations using cross-modal attention, allowing the model to relate what it observes in the imagery to what it knows about the terrain and the flow network.\\
+
+From the fused representation, several prediction heads produce the core outputs. One head classifies whether the site is suitable for development, one regresses the expected power potential, one estimates the confidence of those predictions, and one scores the environmental risk. These raw outputs are not used directly. They first pass through post-processing, where probabilities are recalibrated and uncertainty is quantified so that the numbers reaching the user are dependable.\\
+
+The decision engine then takes over. It applies hard constraints first, excluding sites that fall inside protected areas or that fail minimum technical thresholds, and then runs a multi-criteria analysis that weighs hydraulic potential, accessibility, environmental sensitivity, grid proximity and local demand. Pareto frontier analysis exposes the trade offs between these objectives, so a strong power output cannot hide a serious environmental concern.\\
+
+Based on the feasibility scores, the system ranks the candidate sites. The suitability class assigned by the classification head, combined with the estimated power, lets the system group sites as micro, mini, small or large hydropower projects. The result is a shortlist in which the strongest candidates can be examined further before any field work begins.\\
+
+Finally, the results are presented through the presentation layer. Users view the identified sites on an interactive map, click individual reaches to inspect feasibility scores and classification outputs, and compare locations side by side in analytical charts. Reports can be exported as PDF or CSV files, so the outputs travel easily into engineering review and project planning discussions.\\
+\section{Use Case Diagram}
+\begin{figure}[H]
+\centering
+\dgnohyphen
+\begin{tikzpicture}[x=1cm, y=1cm]
+% Single column of use cases, pitch 1.38cm against an ellipse height of 1.0cm,
+% so neighbouring ellipses keep a clear 0.38cm gap and no association line
+% has to cross another use case.
+
+  % ---- system boundary ------------------------------------------------
+  \draw[dgLine, line width=0.6pt, dashed, rounded corners=6pt]
+        (3.40, 1.45) rectangle (11.60, -13.37);
+  \node[dgtitle, anchor=north] at (7.50, 1.28) {HydroSite AI System};
+
+  % ---- use cases ------------------------------------------------------
+  \foreach [count=\i from 1] \y/\txt in {
+      0/{Select Location},
+     -1.38/{Data Acquisition},
+     -2.76/{Terrain Analysis},
+     -4.14/{Image Processing},
+     -5.52/{Hydrological Modelling},
+     -6.90/{Machine Learning Classification},
+     -8.28/{MCDM Feasibility Scoring},
+     -9.66/{View Results},
+    -11.04/{Visual Suitability Maps},
+    -12.42/{Decision Support}}
+  {
+    \node[dgusecase] (uc\i) at (7.50,\y) {\txt};
+  }
+
+  % ---- actor (UML stick figure) ---------------------------------------
+  \begin{scope}[shift={(0.95,-6.21)}, dgline]
+    \draw (0,0.46) circle (0.17);
+    \draw (0,0.29) -- (0,-0.20);
+    \draw (-0.28,0.10) -- (0.28,0.10);
+    \draw (0,-0.20) -- (-0.24,-0.58);
+    \draw (0,-0.20) -- (0.24,-0.58);
+  \end{scope}
+  \node[font=\scriptsize] at (0.95,-7.10) {User};
+  % invisible hull so association lines start clear of the stick figure
+  \node[circle, minimum size=1.30cm, inner sep=0pt] (actor) at (0.95,-6.21) {};
+
+  % ---- associations ---------------------------------------------------
+  \foreach \i in {1,...,10} { \draw[dgline] (actor) -- (uc\i.west); }
+\end{tikzpicture}
+\caption{Use Case Diagram of HydroSite AI System}
+\label{fig:Use Case Diagram}
+\end{figure}
+The use case diagram captures the functional requirements of the system and shows how users interact with the platform to carry out hydropower feasibility analysis. It identifies the primary user together with the major system functionalities involved in data acquisition, analysis, modelling, classification and final decision support, and gives a high level view of how these activities connect to produce suitability assessments for potential hydropower sites.\ \
+
+The User is the primary actor and interacts with every major functionality. Through the dashboard, the user submits a location, starts an analysis, follows its progress and reviews the outputs. Each workflow in the system begins with an action performed by the user.\ \
+
+Data Acquisition lets the system collect and integrate the geospatial and environmental datasets needed for analysis. It retrieves satellite imagery, DEM tiles and hydrographic layers from external repositories, applies the necessary preprocessing, and prepares the data for feature extraction. Reliable acquisition ensures that everything downstream rests on accurate and current information.\ \
+
+Through Terrain Analysis, the system evaluates the physical character of the region. It derives slope, aspect, flow direction and watershed structure from the corrected DEM, forming the topographic basis of the suitability assessment.\ \
+
+Image Processing analyses the satellite imagery covering the site. The system computes spectral indices and texture descriptors that describe land cover and surface conditions, and these features feed the multimodal model in later stages.\ \
+
+Hydrological Modelling estimates the water related characteristics of the region. It converts the terrain and environmental inputs into discharge and hydraulic head estimates, which determine how much energy a site can realistically produce.\ \
+
+The Machine Learning Classification use case covers the model inference layer. Here the multimodal encoders, fusion network and prediction heads assign a suitability class, a power estimate, a confidence score and a risk rating to each candidate site.\ \
+
+The MCDM Feasibility Scoring functionality performs the final evaluation of candidate sites. The decision engine combines the model outputs with technical, environmental and social criteria to produce a single feasibility score, which lets decision makers compare alternatives and focus on the most promising locations.\ \
+
+View Results lets the user access the outputs. The platform presents classification results, feasibility scores and analytical summaries in a clear format, so that users can base their decisions on the generated assessments.\ \
+
+Visual Suitability Maps highlight potential development locations by combining the outputs of terrain analysis, hydrological modelling, classification and feasibility scoring into an intuitive spatial representation of site potential.\ \
+
+Decision Support represents the final stage of the workflow. It provides ranked site recommendations together with supporting analytical insights, helping planners, researchers and decision makers select the most appropriate locations for hydropower projects.
+\clearpage
+\section{Data Flow Diagram}
+The Data Flow Diagram shows how data moves through the system from the moment a user makes a request until the final results are delivered. At the context level, the user interacts with the platform through the dashboard, initiating requests for analysis and feasibility assessment. The system draws geospatial and environmental data from external sources, moves it through acquisition, feature extraction, model inference, post-processing and the decision engine, and returns suitability scores and assessment results to the user. The flow shows how raw spatial data is transformed into decision support information for hydropower planning.\ \
+\subsection{Level 0 DFD (Context Diagram)}
+\begin{figure}[htbp]
+\centering
+\dgnohyphen
+\begin{tikzpicture}[x=1cm, y=1cm,
+  entity/.style={dgbox, fill=dgBand, minimum width=3.2cm, text width=2.85cm,
+                 minimum height=1.6cm},
+  proc/.style={circle, draw=dgLine, line width=0.5pt, fill=dgFill,
+               font=\scriptsize, align=center, text width=2.6cm,
+               minimum size=3.4cm},
+  flowlbl/.style={font=\tiny, align=center, text width=2.2cm,
+                  fill=white, inner sep=1.5pt}
+]
+% Each direction gets its own horizontal line (offset +-0.58cm from the axis)
+% so the two flow labels no longer stack on top of one another. Label boxes are
+% kept narrower than the 2.38cm gap so their white fill never clips a border.
+  \node[proc]   (sys)  at (7.08, 0)  {\textbf{0.0}\\Hydropower Site\\Suitability\\System};
+  \node[entity] (user) at (1.50, 0)  {User};
+  \node[entity] (ext)  at (12.66, 0) {External Geospatial Data Sources};
+
+  % ---- user  ->  system ----
+  \draw[dgarrow] (user.east |- 0,0.58) -- (sys.160)
+        node[flowlbl, midway, above=1pt] {location / query};
+  % ---- system  ->  user ----
+  \draw[dgarrow] (sys.200) -- (user.east |- 0,-0.58)
+        node[flowlbl, midway, below=1pt] {suitability scores,\\maps and reports};
+
+  % ---- system  ->  external ----
+  \draw[dgarrow] (sys.20) -- (ext.west |- 0,0.58)
+        node[flowlbl, midway, above=1pt] {data requests};
+  % ---- external  ->  system ----
+  \draw[dgarrow] (ext.west |- 0,-0.58) -- (sys.340)
+        node[flowlbl, midway, below=1pt] {satellite, DEM and\\hydrographic data};
+\end{tikzpicture}
+\caption{Level 0 DFD}
+\label{fig:Level 0 DFD}
+\end{figure}
+Figure 3.4 shows the hydropower site suitability system as a single process at the centre, capturing the interaction between the system, the user and the external geospatial data sources without exposing the internal processing details. It concentrates on the data entering and leaving the system, which keeps the high level picture clear while the details remain inside the process.\\
+The user is the primary external entity in the diagram. The interaction begins when the user submits a location or query specifying the region to be evaluated. That input prompts the system to gather the relevant geospatial and environmental data from external repositories and to run the analysis, and the resulting feasibility and suitability outputs then flow back to the user.\\
+
+\section{Data Collection}
+\textbf{Source:} Google Earth Engine (GEE) and Global Geospatial Repositories\\ \\
+All satellite and remote sensing data will be extracted via GEE using automated Python query scripts. The table below summarizes the key datasets used to analyze terrain, land cover, and hydrological potential.
+\renewcommand{\arraystretch}{1.5}
+\begin{longtable}{|>{\bfseries}p{1cm}|p{2.5cm}|p{3.5cm}|p{2.5cm}|p{3.2cm}|}
+\caption{Satellite and Geospatial Datasets with Data Layers and Resolution}
+\label{tab:satellite_datasets} \\
+\hline
+\rowcolor{gray!20}
+\textbf{S.N.} & \textbf{Dataset} & \textbf{Data Layers} & \textbf{Satellite or Source} & \textbf{Format and Resolution} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{gray!20}
+\textbf{S.N.} & \textbf{Dataset} & \textbf{Data Layers} & \textbf{Satellite or Source} & \textbf{Resolution} \\
+\hline
+\endhead
+
+1 & 
+Sentinel 2 & 
+Bands: B2, B3, B4, B8, B11, B12 & 
+Sentinel 2A 2B & 
+Raster (10m) \\
+\hline
+
+2 & 
+SRTM & 
+Elevation, Slope, Flow Direction & 
+NASA Shuttle & 
+Raster (30m) \\
+\hline
+
+3 & 
+Landsat 8 9 & 
+Bands: B2 to B7, B10 (Thermal) & 
+Landsat 8 9 & 
+Raster (30m) \\
+\hline
+
+4 & 
+CHIRPS & 
+Daily Precipitation (Rainfall) & 
+Climate Group & 
+Raster (5km) \\
+\hline
+
+5 & 
+ERA5 Land & 
+Runoff, Temperature, Snowmelt & 
+ECMWF & 
+Raster (9km) \\
+\hline
+
+6 & 
+VIIRS DNB & 
+Nighttime Radiance (Energy demand) & 
+Suomi NPP & 
+Raster (500m) \\
+\hline
+
+7 & 
+OSM Layers & 
+Roads, Power lines, Settlements & 
+OpenStreetMap & 
+Vector (.shp) \\
+\hline
+
+8 & 
+WorldPop & 
+Population Density Grids & 
+Uni Southampton & 
+Raster (100m) \\
+\hline
+
+9 & 
+ALOS AW3D30 & 
+Elevation, Slope & 
+JAXA ALOS & 
+Raster (30m) \\
+\hline
+
+10 & 
+Copernicus DEM & 
+Elevation, Terrain derivatives & 
+Copernicus Programme & 
+Raster (30m) \\
+\hline
+
+11 & 
+HydroSHEDS & 
+River networks, Flow direction & 
+WWF, NASA & 
+Raster (90m) \\
+\hline
+
+12 & 
+BasinATLAS & 
+Basin attributes, Climate and hydrology & 
+HydroSHEDS derived & 
+Vector / Raster \\
+\hline
+
+13 & 
+ICESat-2 ATL08 & 
+Reference elevation for DEM correction & 
+NASA ICESat-2 & 
+Points \\
+\hline
+
+\end{longtable}
+\renewcommand{\arraystretch}{1}
+ 
+
+The dataset combines high resolution satellite imagery from Sentinel 2 and Landsat with terrain models from SRTM, ALOS AW3D30 and Copernicus DEM to support Computer Vision land cover mapping and GIS hydraulic head calculations. Because the raw SRTM elevations carry systematic errors on steep slopes and under dense vegetation, the preprocessing stage corrects them with an ensemble machine learning model trained against ICESat-2 reference elevations before any terrain derivative is computed \cite{ouyang2023}. HydroSHEDS and BasinATLAS supply the river network and basin attributes that anchor the watershed analysis, and together these layers allow the system to identify technically viable river reaches while avoiding environmentally sensitive zones.\\ \\
+Additionally, climate data from ERA5 and CHIRPS is integrated with socioeconomic indicators from WorldPop and OpenStreetMap. These inputs allow the machine learning models to forecast seasonal water flow and to prioritize site recommendations based on local energy demand and proximity to existing transmission grids.
+ 
+
+
+
+\section{Feasibility Study}
+
+\subsection{Technical Feasibility}
+
+The project is technically feasible because the primary technologies required like Python, Google Earth Engine API, and Machine Learning libraries are well established and open source. High resolution satellite imagery and digital elevation models are readily accessible through global repositories. The existing computational power in modern workstations is sufficient to handle the geospatial processing and model training required for analysis.
+
+\subsection{Economic Feasibility}
+
+The system offers a high return on investment by significantly reducing the costs associated with preliminary hydropower screening. Traditional manual surveys for the river basin require expensive site visits and specialist consultants, whereas this automated platform provides a low cost digital alternative. By using free open source datasets and tools, the development expenses are minimized while providing high value to stakeholders like energy planners and private investors.
+
+\subsection{Legal Feasibility}
+
+The project complies with all relevant data privacy and intellectual property laws. Data pulled from Google Earth Engine and OpenStreetMap follows open access licensing terms. Furthermore, the results are designed to support the regulatory framework of the Department of Electricity Development in Nepal, ensuring that recommendations meet the official standards for initial project evaluation and land use regulations.
+
+\subsection{Schedule Feasibility}
+
+The project is designed to be completed within a structured timeline of six months. The development phases are divided into data acquisition, module development, and system integration. By using an agile development approach, the team can address technical challenges in parallel, ensuring that the final recommendation system and interactive dashboard are delivered according to the project deadline.
+
+
+\subsection{Operational Feasibility}
+
+Operationally, the system is designed with a focus on ease of use for end users such as energy planners and government engineers. The Streamlit based dashboard simplifies complex GIS and ML outputs into intuitive visualizations, requiring minimal technical training. The automation of the preliminary assessment process ensures that the platform remains a valuable long term tool for sustainable energy development in Nepal.
+
+
+\subsection{Environmental Feasibility}
+The platform is environmentally feasible as it prioritizes the identification of green energy sources while protecting natural ecosystems. By integrating satellite imagery, the system automatically detects and avoids protected forests and biodiversity hotspots. This ensures that all recommended hydropower sites align with international environmental sustainability standards and minimize the ecological footprint.
+
+\section{System Requirements}
+
+\subsection{Functional Requirements}
+
+\begin{itemize}
+    \item \textbf{R.1: Location Input and Site Selection} \\
+    \textbf{Description:}  This function allows users to specify a candidate hydropower site by entering coordinates or selecting a point directly on an interactive map. The system accepts the input and triggers the full analysis pipeline for that location.
+    \begin{itemize}
+        \item \textbf{R.1.1:}  Coordinate Input\\
+        Input:  Latitude and longitude values entered manually \\
+        Processing: Input validated for range and format, location passed to data fetching module\\
+        Output:Site registered in the session, analysis pipeline initiated\\
+
+        \item \textbf{R.1.2:}Map Based Selection \\
+        Input: User click on the Folium interactive map\\
+        Processing: Click coordinates extracted and passed to the analysis pipeline \\
+        Output: Selected location marked on map, analysis begins automatically
+    \end{itemize}
+
+    \item \textbf{R.2: Automated Data Retrieval} \\
+    \textbf{Description:} This function fetches all geospatial and hydrological data required for site analysis without any manual download or configuration from the user. Data is pulled from NASA SRTM, OpenStreetMap, Sentinel 2 and population raster sources based on the selected coordinates.
+    \begin{itemize}
+        \item \textbf{R.2.1:} DEM and Terrain Data Fetch\\
+        Input: Site coordinates and buffer radius\\
+        Processing: SRTM tiles clipped to area of interest, void filling and hydrological conditioning applied \\
+        Output:Preprocessed DEM ready for slope, head and watershed computation
+
+        \item \textbf{R.2.2:} River Network and Satellite Imagery Fetch \\
+        Input: Site coordinates\\
+        Processing:OSM river vectors extracted for the basin, Sentinel 2 imagery retrieved and atmospherically corrected \\
+        Output: River centerlines and multispectral image stack available for feature extraction
+    \end{itemize}
+
+    \item \textbf{R.3:  Feature Extraction} \\
+    \textbf{Description:} This module computes all hydropower relevant parameters from the fetched data. It derives terrain metrics from the DEM, estimates river width from satellite imagery using NDWI thresholding and assembles the complete feature vector used by the ML classifier.
+    \begin{itemize}
+        \item \textbf{R.3.1:} Terrain and Hydrological Parameter Extraction \\
+        Input: Preprocessed DEM, river network layer
+ \\
+        Processing: Slope, head, watershed area and flow accumulation computed using GIS operations \\
+        Output:  Head value, slope severity index and contributing watershed area extracted per site\\
+
+        \item \textbf{R.3.2:}  River Width Estimation \\
+        Input: Sentinel 2 multispectral image, river centerline\\
+        Processing: NDWI computed from green and NIR bands, water mask thresholded at 0.3, perpendicular transects measured along centerline, median width returned \\
+        Output: Estimated river width in metres added to feature vector\\
+
+        \item \textbf{R.3.2:} Feature Vector Assembly \\
+        Input: All extracted terrain, hydrological and infrastructure parameters\\
+        Processing:  Flow rate, head, estimated power, river width, slope, population density, grid distance, environmental risk score, NDWI mean and watershed area combined into a single vector \\
+        Output: Complete feature vector passed to the classification model\\
+        
+    \end{itemize}
+
+    \item \textbf{R.4: Machine Learning Classification and Power Estimation} \\
+    \textbf{Description:}This module runs the trained Random Forest classifier on the extracted feature vector to assign a hydropower plant category to the candidate site. It also computes estimated power generation capacity using the standard hydropower equation.
+    \begin{itemize}
+         \item \textbf{R.4.1:}  Hydropower Site Classification \\
+        Input:  Normalised feature vector for the candidate site\\
+        Processing: StandardScaler applied, Random Forest classifier predicts category label \\
+        Output: Site classified as Micro, Mini, Small or Large hydropower plant\\
+
+        \item \textbf{R.4.2:} Power Generation Estimation \\
+        Input: Flow rate and net head values \\
+        Processing: Power computed using 
+        \begin{equation}
+           P = \eta \,\rho\, g\, Q\, H
+         \end{equation}
+        with efficiency factor of 0.85 \\
+        Output: Estimated power output in kW or MW displayed on dashboard
+    \end{itemize}
+
+    \item \textbf{R.5: Feasibility Scoring} \\
+    \textbf{Description:} This module generates a composite feasibility scorez for each candidate site. The feasibility score combines five weighted sub-scores covering technical, geographical, demand, environmental and accessibility factors.
+    \begin{itemize}
+        \item \textbf{R.5.1:} Feasibility Score Computation\\
+        Input:  Sub-scores for technical potential, terrain suitability, population demand, environmental risk and grid proximity \\
+        Processing: Weighted linear combination applied with weights summing to 1.0 \\
+        Output: Composite feasibility score between 0 and 100 displayed on dashboard\\
+
+        
+    \end{itemize}
+
+    \item \textbf{R.6:  Terrain Classification using Computer Vision} \\
+    \textbf{Description:} This module uses a fine-tuned ResNet 18 CNN to classify terrain type from satellite image patches around the candidate site. Terrain type feeds into the geographical sub-score and helps the system distinguish valleys, gorges, flat plains and hillslopes.
+    \begin{itemize}
+        \item \textbf{R.6.1:} Satellite Image Patch Classification \\
+        Input: 128 by 128 pixel Sentinel 2 image patch centred on tPatch preprocessed and passed through CNN, softmax output identifies terrain class \\
+        Output:Terrain type label assigned to the site, used in feasibility scoring\\
+    \end{itemize}
+
+    \item \textbf{R.7:  Interactive Dashboard and Report Export} \\
+    \textbf{Description:} This module presents all analysis outputs through dashboard. Users see site classification, power estimate, cost estimate and feasibility score in metric cards, with the candidate site marked on an interactive Folium map. A summary report can be exported for offline use.
+    \begin{itemize}
+        \item \textbf{R.7.1:} Dashboard Visualization \\
+        Input:Classification result, power estimate, cost estimate, feasibility score, site coordinates \\
+        Processing:  Renders metric cards, Folium map updated with site marker and analysis overlay\\
+        Output: Interactive dashboard displaying all outputs in a single view\\
+
+         \item \textbf{R.7.2:} Report Export \\
+        Input: All computed outputs for the analyzed site\\
+        Processing: Summary compiled into a structured report format \\
+        Output:  Downloadable feasibility report available for engineering review
+    \end{itemize}
+\end{itemize}
+
+\subsection{Non-Functional Requirements}
+
+\begin{itemize}
+    \item \textbf{R.1: Performance Requirements}
+    \begin{itemize}
+        \item \textbf{R.1.1:}  Full site analysis including data fetching, feature extraction, classification and scoring shall complete within 60 seconds under normal network conditions..\\
+        \item \textbf{R.1.2:} ML model inference for site classification shall return a result within 1 second once the feature vector is assembled.\\
+        \item \textbf{R.1.3:}  Dashboard rendering including map display and metric cards shall load within 3 seconds after analysis completes.
+    \end{itemize}
+    \clearpage
+    \item \textbf{R.2: Scalability}
+    \begin{itemize}
+        \item \textbf{R.2.1:}The platform architecture shall support extension to additional river basins by retraining the classifier on new labeled site data without changes to the core pipeline.\\
+        \item \textbf{R.2.2:} The system shall handle analysis of multiple candidate sites in sequence without requiring a restart or manual cache clearing.
+    \end{itemize}
+
+    \item \textbf{R.3: Availability}
+    \begin{itemize}
+        \item \textbf{R.3.1:}  The platform shall function correctly when external data APIs are temporarily unavailable by returning a clear error message and allowing the user to retry without losing their selected location.\\
+        \item \textbf{R.3.2:}  Missing or incomplete data for a candidate site shall not crash the pipeline. The system shall compute outputs from available data and flag which parameters were estimated or unavailable.
+    \end{itemize}
+
+    \item \textbf{R.4: Accuracy}
+    \begin{itemize}
+        \item \textbf{R.4.1:} The Random Forest classifier shall maintain a minimum macro average F1 score of 0.88 on the held out test set.\\
+        \item \textbf{R.4.2:}  River width estimation from satellite imagery shall fall within 15 percent of field measured values for rivers wider than 10 metres.\\
+        \item \textbf{R.4.3:}Power estimates shall use validated hydrological parameters and clearly state the efficiency assumptions applied.
+    \end{itemize}
+
+    \item \textbf{R.5: Usability}
+    \begin{itemize}
+        \item \textbf{R.5.1:} The dashboard shall be usable without prior GIS or machine learning knowledge. All outputs shall be presented as plain numbers, categories and maps rather than raw model outputs.\\
+        \item \textbf{R.5.2:} AI and GIS processing steps shall run in the background. The user shall not be required to configure parameters manually unless they choose to use advanced settings.
+    \end{itemize}
+
+    \item \textbf{R.6: Portability}
+    \begin{itemize}
+        \item \textbf{R.6.1:} The platform shall run on any standard desktop environment with Python 3.10 or above installed, without requiring specialist GIS software or commercial licences.\\
+        \item \textbf{R.6.2:} The dashboard shall be accessible through any modern web browser without additional plugins or configuration.
+    \end{itemize}
+
+   
+\end{itemize}
+
+
+\section{Testing}
+
+\subsection{Unit Testing}
+Each module is tested independently before the full pipeline is assembled. The Random Forest classifier is evaluated against a held out test set of labeled sites to measure precision, recall and F1 score across all four plant categories. The feature extraction module is tested with DEM and river network data from locations where ground truth parameters are available, confirming that head, slope and watershed area calculations stay within acceptable margins. The NDWI based river width estimator is checked against sites with measured widths and the CNN terrain classifier is validated on a separate image patch set before integration.
+
+\subsection{System Testing}
+
+End to end tests cover the full pipeline from coordinate input through to dashboard output. Tests run on three representative Arun Basin sites where expected categories and approximate power outputs are known, and results are compared against reference values. Edge case tests confirm the system handles missing data and unavailable APIs without crashing. Cross platform tests confirm the dashboard works correctly across Chrome, Firefox and Edge.
+
+\subsection{Model Validation Testing}
+
+The Random Forest classifier is validated using five fold cross validation to confirm that reported accuracy holds across different data splits. A confusion matrix is generated to identify where the model is least confident. Results are compared against Gradient Boosting, SVM and Logistic Regression to confirm the classifier choice. Feature importance plots are reviewed to confirm the model relies on physically meaningful parameters like head and flow rate.
+
+\subsection{Accuracy and Performance Testing}
+
+Power estimates for case study sites are compared against existing feasibility report figures. Feasibility scores are reviewed against the development status of documented Arun Basin sites to check whether the scoring ranks viable sites correctly. Cost estimates are checked against published per kilowatt installation cost ranges for small hydropower projects in Nepal. Response time is measured across ten consecutive analyses to confirm the 60 second requirement holds consistently.
+
+% ========================
+%  CHAPTER 4: TIME SCHEDULE
+% ========================
+\chapter{TIME SCHEDULE}
+
+\subsection*{Schedule Report}
+
+% ---- colour definitions for each task phase ----
+\definecolor{clrFeasibility}{HTML}{E67E22}
+\definecolor{clrRequirements}{HTML}{F1C40F}
+\definecolor{clrDesign}{HTML}{2ECC71}
+\definecolor{clrReview}{HTML}{E74C3C}
+\definecolor{clrProgramming}{HTML}{3498DB}
+\definecolor{clrTesting}{HTML}{9B59B6}
+\definecolor{clrImplementation}{HTML}{1ABC9C}
+\definecolor{clrDocumentation}{HTML}{7F8C8D}
+
+\begin{figure}[H]
+\centering
+\begin{ganttchart}[
+    x unit=1.35cm,
+    y unit title=0.6cm,
+    y unit chart=0.7cm,
+    vgrid={*1{dotted}},
+    hgrid,
+    title label font=\bfseries\footnotesize,
+    title height=1,
+    bar height=0.6,
+    bar top shift=0.2,
+    bar label font=\footnotesize,
+    bar/.append style={rounded corners=2pt},
+    include title in canvas=false
+]{1}{10}
+    % ---- title row: month labels ----
+    \gantttitle{Jun}{1}
+    \gantttitle{Jul}{1}
+    \gantttitle{Aug}{1}
+    \gantttitle{Sep}{1}
+    \gantttitle{Oct}{1}
+    \gantttitle{Nov}{1}
+    \gantttitle{Dec}{1}
+    \gantttitle{Jan}{1}
+    \gantttitle{Feb}{1}
+    \gantttitle{Mar}{1} \\
+
+    % ---- task bars (no labels) ----
+    \ganttbar[bar/.append style={fill=clrFeasibility}]{}{1}{1} \\
+    \ganttbar[bar/.append style={fill=clrRequirements}]{}{1}{2} \\
+    \ganttbar[bar/.append style={fill=clrDesign}]{}{2}{3} \\
+    \ganttbar[bar/.append style={fill=clrReview}]{}{3}{5} \\
+    \ganttbar[bar/.append style={fill=clrProgramming}]{}{3}{6} \\
+    \ganttbar[bar/.append style={fill=clrTesting}]{}{5}{7} \\
+    \ganttbar[bar/.append style={fill=clrImplementation}]{}{7}{10} \\
+    \ganttbar[bar/.append style={fill=clrDocumentation}]{}{1}{10}
+
+    % ---- dependency links ----
+    \ganttlink{elem1}{elem2}
+    \ganttlink{elem2}{elem3}
+    \ganttlink{elem3}{elem4}
+    \ganttlink{elem5}{elem6}
+\end{ganttchart}
+
+\vspace{10pt}
+
+% ---- legend as a clean numbered table ----
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{c l c l}
+\colorbox{clrFeasibility}{\makebox[1em]{\strut}} & 1.~Feasibility Study
+  & \colorbox{clrProgramming}{\makebox[1em]{\strut}} & 5.~Programming \\
+\colorbox{clrRequirements}{\makebox[1em]{\strut}} & 2.~Requirements Gathering
+  & \colorbox{clrTesting}{\makebox[1em]{\strut}} & 6.~Testing \\
+\colorbox{clrDesign}{\makebox[1em]{\strut}} & 3.~System Design
+  & \colorbox{clrImplementation}{\makebox[1em]{\strut}} & 7.~Implementation \\
+\colorbox{clrReview}{\makebox[1em]{\strut}} & 4.~Review \& Update
+  & \colorbox{clrDocumentation}{\makebox[1em]{\strut}} & 8.~Documentation \\
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+\caption{Project Time Schedule}
+\label{fig:gantt}
+\end{figure}
+
+
+% ========================
+%  CHAPTER 5: EXPECTED OUTPUT
+% ========================
+\chapter{EXPECTED OUTPUT}
+The platform takes a latitude and longitude input and returns a complete preliminary feasibility assessment within 60 seconds. No manual data collection, GIS configuration or specialist software is needed from the user. Everything from data fetching to classification runs automatically in the background.
+For each candidate site the platform produces a hydropower plant category label identifying whether the location suits Micro, Mini, Small or Large scale development. This classification is backed by terrain, flow and hydrological parameters extracted directly from NASA SRTM elevation data, Sentinel 2 satellite imagery and OpenStreetMap river networks. Alongside the category, the platform estimates power generation capacity in kilowatts or megawatts using net head and design flow rate, giving engineers a concrete starting figure before any field work begins.\\ \\
+A composite feasibility score between 0 and 100 combines technical potential, terrain suitability, population demand, environmental risk and grid accessibility into a single number that planners can use to compare and rank candidate sites. A preliminary in USD accompanies the score, derived from installed capacity and site specific terrain and accessibility correction factors. Every site assessment also includes an environmental risk evaluation based on land cover, slope severity and proximity to ecologically sensitive zones. Sites with high environmental risk receive lower feasibility scores regardless of their hydrological potential, pushing planners toward development options that are both technically viable and environmentally responsible. All outputs are presented through an interactive  dashboard showing classification results, power and feasibility scores and an annotated map of the analyzed site in one view. A downloadable feasibility report is also generated for each site, formatted for use in engineering review and project planning discussions.
+% ========================
+% REFERENCES
+% ========================
+\clearpage
+\addcontentsline{toc}{chapter}{References}
+\renewcommand{\bibname}{References}
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,782 @@
+{
+  "data\\nepal\\processed\\basins.gpkg": {
+    "bytes": 548864,
+    "sha256": "f6aeefd2440c0ccec636460f165422e1ff00a0bb0b6b22f5bd741dc68ad6c220"
+  },
+  "data\\nepal\\processed\\basin_anchors.csv": {
+    "bytes": 1789,
+    "sha256": "b30a78e613fa639a4bce3342c50afcf888f2c3a3a227a68362f22a0c0728ce6e"
+  },
+  "data\\nepal\\processed\\basin_catchment_relationships.csv": {
+    "bytes": 39832,
+    "sha256": "6b1f3efab018cb9c4b0c4814b38c043393f6a580892f1d0c9b31d34d0c728aa2"
+  },
+  "data\\nepal\\processed\\basin_inventory.csv": {
+    "bytes": 80129,
+    "sha256": "3b139df9cce7d22649d90910198457cf5e9ed8f23857dbb5755a53eab5e30581"
+  },
+  "data\\nepal\\processed\\catchments_assigned.parquet": {
+    "bytes": 1083886,
+    "sha256": "2fb859196af06f982a9045ef359601f0b51463f9356941b74eaeeacc77e042a8"
+  },
+  "data\\nepal\\processed\\dem_tiles.json": {
+    "bytes": 280,
+    "sha256": "1576eed532fa38ede27bec97bfc72ace13e387165c5d44e926b1293f6887ccae"
+  },
+  "data\\nepal\\processed\\dem_validation.json": {
+    "bytes": 10755,
+    "sha256": "4d77e6048bc16dcb78e48d0d95b39b782bf445b620827d45b9c93d90440108c1"
+  },
+  "data\\nepal\\processed\\dhm_station_metadata.csv": {
+    "bytes": 51248,
+    "sha256": "c62f67b030909424c470ff791e2643bb88abd28f6dd105ba0ebf5f5afadb96c1"
+  },
+  "data\\nepal\\processed\\doed_basin_relationships.csv": {
+    "bytes": 9439,
+    "sha256": "9ab16466e6b07e28ebf1f85d902931302c33286f1021238b3adee06865c34100"
+  },
+  "data\\nepal\\processed\\doed_generation_license_applications_source_tables.json": {
+    "bytes": 19850,
+    "sha256": "810797a9e53a923a9855ed7c9c1bc13b5bdb385871fe5b392acfa856dd6a7863"
+  },
+  "data\\nepal\\processed\\doed_government_studied_source_tables.json": {
+    "bytes": 8232,
+    "sha256": "cb8c26514ab2d39f39acb7bdd244b861276bf9c3f6464fe6b5af8bfce784c619"
+  },
+  "data\\nepal\\processed\\doed_operating_references.parquet": {
+    "bytes": 54102,
+    "sha256": "944566b72a2394f913f75d9254735513875dbbb2584daeb825b0a76ae4c98bd6"
+  },
+  "data\\nepal\\processed\\doed_parse_audit.json": {
+    "bytes": 127,
+    "sha256": "389a2f9e5f928a05b939f0fce281a444f08910ce034a4f2a0546ed6e3110f6f3"
+  },
+  "data\\nepal\\processed\\hydrobasins_l06.parquet": {
+    "bytes": 685576,
+    "sha256": "b9f159c1fbde3d1d2c61558089ab5f36c38c4aa2b649b3f908d5d8b16b29408a"
+  },
+  "data\\nepal\\processed\\hydrobasins_l08.parquet": {
+    "bytes": 1291563,
+    "sha256": "f50d67841ca528599ff9a0ebd977980d5439abb8b7c78a57ddc94818b5df1d76"
+  },
+  "data\\nepal\\processed\\hydrobasins_l12.parquet": {
+    "bytes": 1066342,
+    "sha256": "cd66e84cb674af01959eb5b95df524472d09163feb67d8ab004c73623d57c2fc"
+  },
+  "data\\nepal\\processed\\hydropower_references.parquet": {
+    "bytes": 26846,
+    "sha256": "8b2dd3f911b2ad61c633e9eed3aba4215bbcc293b4eb288eaafe772c1752df25"
+  },
+  "data\\nepal\\processed\\modeled_daily_flow.parquet": {
+    "bytes": 254613,
+    "sha256": "afa7ac4d47381ff563554e3ae7277211c5e6d96886cf4b3e0ec77c0097dda35e"
+  },
+  "data\\nepal\\processed\\modeled_flow_summary.csv": {
+    "bytes": 2219,
+    "sha256": "c474bafacde64220e2f3b7dafd9646ffc46306f0c4e88c4b8b6597dd3a917510"
+  },
+  "data\\nepal\\processed\\nepal_reaches.gpkg": {
+    "bytes": 22745088,
+    "sha256": "d1d6cf696adc0cad36d34002c659a50892460cff77a3ea479a199f2275f78816"
+  },
+  "data\\nepal\\processed\\reaches.parquet": {
+    "bytes": 8637520,
+    "sha256": "255733a6a9729f496659ff8790cb3d933b0a705af4f8f61c3bc6a69342bfdcae"
+  },
+  "data\\nepal\\processed\\reaches_base.parquet": {
+    "bytes": 1778007,
+    "sha256": "98bcf3ebfbca89d7720abc32ea0a843ce0d44a2886a4f557dc277e01aa409d8f"
+  },
+  "data\\nepal\\processed\\riveratlas_attributes.parquet": {
+    "bytes": 6778196,
+    "sha256": "3334ced0278dafe1c4c9318f3a1caba333bf884c8173a57cea9d5b50458412e7"
+  },
+  "data\\nepal\\processed\\routing.parquet": {
+    "bytes": 229543,
+    "sha256": "14eee84b8ea6648dc8d45ec32cd7b53e377353d099ab1218343f4d793ee40174"
+  },
+  "data\\nepal\\processed\\stations.parquet": {
+    "bytes": 30064,
+    "sha256": "8b2afd5c6bd6c341cd4cd864d3e58f0ab604481c0fed8a936063fae67a0fa5d6"
+  },
+  "data\\nepal\\processed\\graphs\\HS-BABAI.npz": {
+    "bytes": 12918,
+    "sha256": "5a4ce24e86cbc98a40ea10ef6dcc77108f518cffbb4eb7d9b52ee3329b7c7eb5"
+  },
+  "data\\nepal\\processed\\graphs\\HS-BAGMATI.npz": {
+    "bytes": 18244,
+    "sha256": "8938ea7cd1e0bd40ea776159824e9d5a076751dda5df836a44c4f950c37d190a"
+  },
+  "data\\nepal\\processed\\graphs\\HS-GANDAKI_NARAYANI.npz": {
+    "bytes": 198507,
+    "sha256": "f0f3efcd700f8e7388ab20067e2859fcba027c099dede1ea89c34edd3cf0c6a0"
+  },
+  "data\\nepal\\processed\\graphs\\HS-KAMALA.npz": {
+    "bytes": 10184,
+    "sha256": "d1ba9b6c0d3917c93fe55e9d9876768846ecd7363b795d74b780cec072af6afa"
+  },
+  "data\\nepal\\processed\\graphs\\HS-KANKAI.npz": {
+    "bytes": 9880,
+    "sha256": "e855c0b08fecf18abb3b4cd00ed9d3c486485aa150b005f8222ad0ea76862fdc"
+  },
+  "data\\nepal\\processed\\graphs\\HS-KARNALI.npz": {
+    "bytes": 169881,
+    "sha256": "c6081486727e4f644317353c84fe641d6c87be5a2f69c806bb1233be1b1fb16f"
+  },
+  "data\\nepal\\processed\\graphs\\HS-KOSHI.npz": {
+    "bytes": 188336,
+    "sha256": "d28aed972f92114369898bc6acd6648dfff0ca16e098e94484c94ecd25dfcbe6"
+  },
+  "data\\nepal\\processed\\graphs\\HS-MAHAKALI.npz": {
+    "bytes": 62135,
+    "sha256": "36efe65bf78146548fa9406160244c4bbd9cc9cdb31bb53c8a8aa1f85ddef4b0"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40739911.npz": {
+    "bytes": 2657,
+    "sha256": "29de152743db2c0ca75a9de2682b017217198920c9dada35070f3c51a98ef01a"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40740551.npz": {
+    "bytes": 1971,
+    "sha256": "98f95f943f94e2f7afdda6b473695dc6401e27588b809dbde0349f1c15e82373"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40744691.npz": {
+    "bytes": 3460,
+    "sha256": "b082a82fc569b7b61f140622068ebee36fafebf3a48ac4a18147996bcf04b628"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40744693.npz": {
+    "bytes": 1972,
+    "sha256": "2d02732aa559137c64cbf7f8f9d1bfeab51ae5165e753a131e0fdcaec9e54492"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40746991.npz": {
+    "bytes": 2357,
+    "sha256": "d6d775789e33f6136a8af4bd47393e8196e43863ca6dd217f5b615483d554c0c"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40748698.npz": {
+    "bytes": 1971,
+    "sha256": "a77531df606bb12d3d147f2a62c772244c6bf815e3b8c6f05b88df57a202f027"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40748699.npz": {
+    "bytes": 1973,
+    "sha256": "c3529fc21b807f081d52483e870d8db5766986be3ac78e84bfe727cb0354f93c"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40749730.npz": {
+    "bytes": 4743,
+    "sha256": "085c3668e39bb18c8a940888e87d5649f0da203cb5295ce70441a5687d795e93"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40752131.npz": {
+    "bytes": 1972,
+    "sha256": "01690515dcf880df10835c870902190d96937da1c16cce876c69559413e9a586"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40754521.npz": {
+    "bytes": 1973,
+    "sha256": "b6c89dee9fc5d9b889c6cc4ceb0be266074b50628fa43dace824111c038bce79"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40754522.npz": {
+    "bytes": 2749,
+    "sha256": "b27b9ee81d81660287c50c09ba27e0ee43cd0177cf781bb9c9b470bcbf557fa5"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40764494.npz": {
+    "bytes": 12769,
+    "sha256": "d23ddad76a3fad1d5b26de55dcd2a8bd5a0f9d77f13194a961e547c25aa54203"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40764495.npz": {
+    "bytes": 2255,
+    "sha256": "c5d0c14c3b0e9b2a1b34b81bedb89d16a8fc566f7b37cff5b75c5086b764265f"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40766102.npz": {
+    "bytes": 1972,
+    "sha256": "e7f225d898f6292197db44782c625a89d008995413ae1b772293fb44c03b1110"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40779579.npz": {
+    "bytes": 2547,
+    "sha256": "0efd069070298e95d5550dc1adbb08218c4db6db355509541ecf4fda82951ec2"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40780434.npz": {
+    "bytes": 1973,
+    "sha256": "3dbbe6d057a66101ef9f8226c7776dbe19a04bd50b397e1ee8f37a44d11ac621"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40781805.npz": {
+    "bytes": 2356,
+    "sha256": "1e5a687e5ccb9eb2109e4f4e32ef54668f176fba508ba2cfb703540a8fd66f75"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40782311.npz": {
+    "bytes": 1972,
+    "sha256": "24bdb2955652ac3ced40bd3e2505d7f290411a51f5e836142597a02a189db6ce"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40785184.npz": {
+    "bytes": 1971,
+    "sha256": "3d95f9f92c67a3599a32deef989b10cc79a0d9048d47f71daaa0eb4de62967b3"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40785185.npz": {
+    "bytes": 4135,
+    "sha256": "e23f67f6013db659614c3d6fffad031df15f8798cb9ca3cda21c4b9e0d6a4826"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40789741.npz": {
+    "bytes": 1971,
+    "sha256": "d6ab7d03a24efa406335d14b60f147d1f3278305110ff1dd02759015d1c5479c"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40789742.npz": {
+    "bytes": 2176,
+    "sha256": "db1b6a0bc51bf8a451e7cc6c9e9df92e5706ad068815b4bb83bb8ea6d9a4594c"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40792401.npz": {
+    "bytes": 1971,
+    "sha256": "9472755c285021f79052095212cf00173ba221f36e58eeb52f1cb43f00b6a401"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40795054.npz": {
+    "bytes": 1971,
+    "sha256": "ddc5313e44e732699a4a2bf1a13c62ecfefed1b71ff2c3624c304564727d9bb4"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40795910.npz": {
+    "bytes": 1971,
+    "sha256": "0c5bf47447d657556b978dda4135901fe52e0e3e02ffb9676f01f0a5941f2665"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40798393.npz": {
+    "bytes": 2076,
+    "sha256": "9c18fa761e5b3fddb05ddf3ed31fe32733c637db7d67dd0db262e6b81dffca56"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40798396.npz": {
+    "bytes": 1971,
+    "sha256": "38355f6e54dfd5a0d3635153c71025504dbb7fbbbd44ed8e06d8fabd088cdae0"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40798894.npz": {
+    "bytes": 1972,
+    "sha256": "d898bc8ed16ce0020dbf6f68a85ae6a71bf20871237e1277155067f10ff03d03"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40801151.npz": {
+    "bytes": 2170,
+    "sha256": "ef248e89aff86ed0dfd265a394aff99622c9479945bded0b55fd2be82bcc09ef"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40801153.npz": {
+    "bytes": 1972,
+    "sha256": "37cf858c288286315087d3baa2dd768adf13a28cdf642734dba5ae2c0de7739d"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40801155.npz": {
+    "bytes": 1973,
+    "sha256": "7c5399e2d501e8083933543d139cc3b1b08f97f79683aaf50d95cb3b7e8b1e3d"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40802133.npz": {
+    "bytes": 1972,
+    "sha256": "9634a361b1965d666f997b839fa33e0c0c574cea2dc47f69a670356fa4afa0a4"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40803216.npz": {
+    "bytes": 1973,
+    "sha256": "b462520ef03440fa0ecbce015ddbe45995abe6a2fef073fda066b6c32e8d08fd"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40803766.npz": {
+    "bytes": 1972,
+    "sha256": "9ed388b5ae3bd667cc93dd36e30ae57c74b536ad1474e527d8d29b5a33a242f1"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40804044.npz": {
+    "bytes": 2079,
+    "sha256": "0c83d636cc3e2f9166726ac1d0346383bde492663cdb5308f6d7948fea74ca3f"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40804046.npz": {
+    "bytes": 1972,
+    "sha256": "1586d5d596bbe29764dc7cc58fccbb950dbbadfc701d82457dee9531625eff69"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40805990.npz": {
+    "bytes": 1972,
+    "sha256": "00d784ca86d704feb937aa88a20738b0dca823e4dcdbc6a281279328f9b51fc0"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40805992.npz": {
+    "bytes": 1972,
+    "sha256": "103ecac3637efee740af9a9c3fd407bba7fe38437920ca5241b0e1707e07c848"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40807368.npz": {
+    "bytes": 1973,
+    "sha256": "92f44a7473e2e41ff75039dcb7973692dd39f6b0da1119cade733ab78fdb472c"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40808440.npz": {
+    "bytes": 1972,
+    "sha256": "b94dbdf92525067a527bd5c68fa56a478c9835c62033af0b6e616023b2c240e3"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40808697.npz": {
+    "bytes": 1972,
+    "sha256": "426108240fcf51a06e071e0722d640993cebd48e29b8429ee6cc34421544212f"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40810078.npz": {
+    "bytes": 1972,
+    "sha256": "731cc9d8359659865d9c83ab9064953428c8bca5a90f74295f36284816402762"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40810079.npz": {
+    "bytes": 1972,
+    "sha256": "0ec3b29d75904f2690c1fc529e481e3a2fedf3ab4aec921419cd3a6aaa305e76"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40810080.npz": {
+    "bytes": 1972,
+    "sha256": "54096c607decc6674198c881ba9b735d8819c6112d8832e25fdf4d41ea970deb"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40810081.npz": {
+    "bytes": 1972,
+    "sha256": "cfd2c32516cc1a1de3bb3c099b0b2e1018e8e6bcc6952d184a0d076b3bc3de71"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40811435.npz": {
+    "bytes": 1972,
+    "sha256": "41bb4f7c874358c2b4500a012aeb671df36541624ee289c7925833a02be84ddb"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40811436.npz": {
+    "bytes": 2081,
+    "sha256": "914f661de29916d4b38cbfe7a256256445a21db9af000d2269c5438afbf44d1f"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40812005.npz": {
+    "bytes": 1972,
+    "sha256": "36cdf6ac58ea190ed2da671c96eaa36eea803cec97e87a2e92ff824a64b42753"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40815863.npz": {
+    "bytes": 1971,
+    "sha256": "2faa086810dfee9d4cc972a9d1996995e6676a5a437a1349e09873cc9e0f3142"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40816915.npz": {
+    "bytes": 1973,
+    "sha256": "ffec53092a79bdd83d434d09b562df89346dac961f8b1abe6bc06fd271b77560"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40822626.npz": {
+    "bytes": 2647,
+    "sha256": "ee66f7b4fa4c6abcffc0ccc251c98f9a42c031d7c949b834014b625c5fb470f7"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40823145.npz": {
+    "bytes": 1971,
+    "sha256": "2cbe98cdbd3816dd276c529b178074d74bcad6da9b38d4074ddd7f622d603796"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40824247.npz": {
+    "bytes": 2738,
+    "sha256": "73418a8802ca492d585bd117f9dd722278506e7e0cf111c0d3bb8ab00814c39a"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40824248.npz": {
+    "bytes": 1973,
+    "sha256": "ad1476f78adb897b37209bb1e7e12d5b6a91c2d7c5521731a5be5bc425534f84"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40824836.npz": {
+    "bytes": 1972,
+    "sha256": "2af57936f73b7a4747f950a16796006bcabf7f59cca9106d71f49654d579fc5f"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40824837.npz": {
+    "bytes": 1973,
+    "sha256": "eaad4ff9914dfcc19dc30e949fde4e5cf7d6a92156aa1c99675e43b85c72d9e8"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40825402.npz": {
+    "bytes": 2742,
+    "sha256": "f963036afea82886380851d7e239e325401b1e816c3904fcdd0793fd7decc620"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40825404.npz": {
+    "bytes": 1973,
+    "sha256": "5136f7eeaea8d6c12bfa6589c1947af84b664436e6cbfad234c6da62efe11ea2"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40825405.npz": {
+    "bytes": 2077,
+    "sha256": "fae3e85c9d6fa951c4e2b52ad02fb51ff8565c5d84b84f5746766b0f5ec55a2f"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40825660.npz": {
+    "bytes": 1972,
+    "sha256": "417f633ad298373731694ae471c12040b3d0e8adaf16b726a5d8e37ab9de416e"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40825661.npz": {
+    "bytes": 1973,
+    "sha256": "01ef9ad956e7c88f8d31d65f0ac72fd7ee1cac638426f5a930a6e71f1512244e"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40825936.npz": {
+    "bytes": 1972,
+    "sha256": "aa08ae4c7bb17b3db231d03ddf3a4af531eba0e04bc467e09a6d2bab3fe97cca"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40825938.npz": {
+    "bytes": 2075,
+    "sha256": "31fa3a1103d96b274cb90eb63aba11f2dedd991528df0ab5a42d0f8d32e52f0e"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40825941.npz": {
+    "bytes": 2316,
+    "sha256": "d2a12fdca5ca03238d443194cc1db50caaad2bbc244466fddcf2456f716d30c2"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40826522.npz": {
+    "bytes": 2540,
+    "sha256": "d58776dec9c6acfc2a65d73d3e3461d1bc7d76531b7f3a17d2b985a7d123fc6a"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40826523.npz": {
+    "bytes": 1973,
+    "sha256": "87a3e57d32bf4558dc493ae8177171c66b5b70969737fb09285e85e5f9846e4c"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40827578.npz": {
+    "bytes": 2460,
+    "sha256": "15d02efd1a0a9cda332cb73310336654d364373b5238cfa7e0382952fd16eafb"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40827579.npz": {
+    "bytes": 2449,
+    "sha256": "d441cef2d8add8a6c742956cfadfb860a0a271bc8a1ab23fb824924b900217e7"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40828103.npz": {
+    "bytes": 1972,
+    "sha256": "90e0f0ff160be9570025a159f508cb49b5044ea43052ff648a576a16fc716290"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40828106.npz": {
+    "bytes": 3111,
+    "sha256": "1297be1301e79c6c025946fa0efa32eec69f808452daba86f19d0517a5e1f329"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40830869.npz": {
+    "bytes": 2924,
+    "sha256": "12c68619c180e9e1636dbf72f94d5ab6fec1dfbc51765a9372bb74d22c95bc7d"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40831135.npz": {
+    "bytes": 6112,
+    "sha256": "369c510432cf101cd0b42d2527c660a9a7c1b20c790585bbbc6c5118072188c0"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40831402.npz": {
+    "bytes": 3528,
+    "sha256": "1d30e59d5efec58a64e5da366c2c565ccb6a7abc3a4a1369b439edb0aee96955"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40831403.npz": {
+    "bytes": 3647,
+    "sha256": "97b4e6f56e7450c8c522a853b5040593a0f83c92306c1737356fe619eda36218"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40831973.npz": {
+    "bytes": 2079,
+    "sha256": "0757ea594f77b90592e011946c16709385cffc397dd657fa4d9e155962c18c15"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40833325.npz": {
+    "bytes": 6699,
+    "sha256": "8048aca4a5cbe3e191d3d9ae1abc7b6c1bad7d6714242fe31b6326084d5f2920"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40833847.npz": {
+    "bytes": 2617,
+    "sha256": "95628a0fb7b1eacbaba0d08bfeb6ce1d057bf791c56a14fa6a138ff24bff350d"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40835524.npz": {
+    "bytes": 2075,
+    "sha256": "d941dd64bcdea8ccbb3386f4be6b7948f98203c33ae562c1c18517cbd955ad3a"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40835525.npz": {
+    "bytes": 1972,
+    "sha256": "9401e3dea15bc01b6f112188a22089a58993c08763b41d68d5094d219d49d3f3"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40836324.npz": {
+    "bytes": 2251,
+    "sha256": "a520d5512ba704cd3d3b9a673ddd26f7ce61e813eba1f9401e153b6420eb4814"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40844215.npz": {
+    "bytes": 1972,
+    "sha256": "327f045fb74d00ad1eb9e7e6e4554460fafeaa8447f0ed40d973955b614360ca"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40853457.npz": {
+    "bytes": 3235,
+    "sha256": "a048df19edd43d4fbda70139e0d333d22f0512981299750a3cba4d4263b52075"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40853458.npz": {
+    "bytes": 1973,
+    "sha256": "e1b2309e929f496d4f60772509e650a31315746b122b9b063d9f8e3b339484f8"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40855583.npz": {
+    "bytes": 3861,
+    "sha256": "5d5a2c0d4c734636689de1fde6aec47e5a7eff63a50d4c468b026f4694695067"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40855584.npz": {
+    "bytes": 2262,
+    "sha256": "f3825df536778031ad9336ea848c7c0f83e6f8f9e03cb6ea2bd9059f7a791280"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40856575.npz": {
+    "bytes": 3445,
+    "sha256": "a18b573817e3d09bbe7f52828d3c4c4e5599b94d2e7ef3ca30acd1d445188246"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40856576.npz": {
+    "bytes": 1973,
+    "sha256": "fb4c1fd81334ce91a1b2eae937977858ddb51fe9bc4dd79ed96e69d87697f5d7"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40857353.npz": {
+    "bytes": 2557,
+    "sha256": "5af0e4d52de2e7c1abad90417a4914c16741f15ed1fe097c0239cfc5285ee818"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40857623.npz": {
+    "bytes": 2074,
+    "sha256": "7c9e196bb86abda48fbee35c6d300a6de2ab95556988c011ee43b8d5cee74aa2"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40859126.npz": {
+    "bytes": 1973,
+    "sha256": "943522defddf8a21587805df070b1123fca73414a06567953bd7c5d783663bee"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40859127.npz": {
+    "bytes": 2544,
+    "sha256": "e2480dfe68bbd8c171b6227489b8f47d8a9b213c60429116dd8c1a39fea1b94a"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40859905.npz": {
+    "bytes": 1972,
+    "sha256": "95ec17729adeba37c831a70120096da339019df378cf32f99a5f60cb5c18396c"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40861194.npz": {
+    "bytes": 1973,
+    "sha256": "a413817b8423f1dcd36d6f36706faa1401aeefb7a5df907f53352bd0bebad437"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40864230.npz": {
+    "bytes": 1973,
+    "sha256": "a7ccbdd143e65efed0c786d990a395886c7b01690f8bdc8c01040a48fd808e17"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40864231.npz": {
+    "bytes": 1972,
+    "sha256": "7f966daabb51519fbd34f6b23ca855cfa002159038287d738e6c81bb1f1e74d7"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40864493.npz": {
+    "bytes": 2710,
+    "sha256": "ce250c895eade4cb0f1a0ed6f96b6247692595245354e4b8583f3767daf5c6ca"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40864494.npz": {
+    "bytes": 1973,
+    "sha256": "17e4c5f2a89ad72c1481aa6ec39761f275199fceee0bc44d59bfe449b0683889"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40864736.npz": {
+    "bytes": 1972,
+    "sha256": "6e3d50d9ea48303b52d8cac7cd96c32112c98227f8299e1c5e656cc14dfd8ea6"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40864998.npz": {
+    "bytes": 2172,
+    "sha256": "f43358fd1388289398658a1e03efa4a70acbe2748c0cfd663848c0dca3ff45a4"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40865228.npz": {
+    "bytes": 2258,
+    "sha256": "3038041e1329309352f99c623b0acd594870e15dd4a047574cf8f270a954ce49"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40865229.npz": {
+    "bytes": 2076,
+    "sha256": "d9075d314e7fbc4cf69b46db17bb27c7a77c29552f7f2380415fadb8676d7bcc"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40866004.npz": {
+    "bytes": 1973,
+    "sha256": "6eda8797a6f688fdba6b988f455493958281e26798b606812688a9c8285fa3c4"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40866786.npz": {
+    "bytes": 2174,
+    "sha256": "d52eb2312d7f03b3e5bc86ead98d30b2a459c89356369f19d6d75dc84ad897df"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40867051.npz": {
+    "bytes": 2260,
+    "sha256": "9e8f8a70d3df1ed86df9a41200abfe90740e34aa19a041c0cb6d4f0f22ba7843"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40868187.npz": {
+    "bytes": 2824,
+    "sha256": "9b6937ff6b74e001cc774940bbbaeb3d8bc3734911130fadf4c05bf4cf855032"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40869224.npz": {
+    "bytes": 2078,
+    "sha256": "71acbdd5c138a044c8161437e0c8a7af7ae2d08732a1099751d9437cf54e7d9b"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40869492.npz": {
+    "bytes": 6113,
+    "sha256": "1e8103278615fbf6b1a740e51cebb33e79b931352621f10509cb8efd4f407626"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40869495.npz": {
+    "bytes": 1973,
+    "sha256": "c6901b0f8dd8088f96c8c743b99319222aec9a7779a9783b2c9c810ed7b5d74a"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40869728.npz": {
+    "bytes": 1973,
+    "sha256": "1d0dd41de6da684f5fc1519d610b13023e98e3299d64a6756b0aa361238510a2"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40870449.npz": {
+    "bytes": 1971,
+    "sha256": "5e603ecc6969fd0aa7a8df7982192dad5bbbb87572d2abcb38082e99652f129c"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40871240.npz": {
+    "bytes": 1973,
+    "sha256": "9a74239f73d56b52844e13178d769f87752313cc9a1914da8bbaa18b33c11868"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40871243.npz": {
+    "bytes": 3142,
+    "sha256": "07f8d676141dbd60170cf904e42fccf79f20cb4b3cea0d93122d4a28945d18e9"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40876091.npz": {
+    "bytes": 2079,
+    "sha256": "4ef6ab32d1f07d374c21cd6497d47a937b47a9d02b6d373a92a0759214f76bd5"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40876582.npz": {
+    "bytes": 3593,
+    "sha256": "5287f8feece6a88b940d2c2429e873e110bd1320c266b6ec6337419071143ed5"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40877299.npz": {
+    "bytes": 2361,
+    "sha256": "b0ae013dc49e0c00fa3ce312c3e1e15f2fe0a27ffbcafd5dd8610dbe452abb76"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40878074.npz": {
+    "bytes": 3518,
+    "sha256": "035a85cb974b46c8f136c54bc0de8db05ee207b64d33a21e728faca13d010e1f"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40879598.npz": {
+    "bytes": 1971,
+    "sha256": "913324e4cdfff9d562c973972ec170b8b853ff06132539282073f855ea280cc1"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40879600.npz": {
+    "bytes": 2167,
+    "sha256": "78ff3fcb33a63a599442b8e0d27cf5c569a765f3b943ae23346807a5f9e0c620"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40879601.npz": {
+    "bytes": 2728,
+    "sha256": "f7b2a38991974004d88b87be832a91082f48b4c12bdcf9df4a1ca2d9e921d82b"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40880091.npz": {
+    "bytes": 1973,
+    "sha256": "7af282aa0c4bb5d9c7860605cb1f14187e710c0d8cd217e88e0bc535d104a76b"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40880605.npz": {
+    "bytes": 2454,
+    "sha256": "3e5c91f763b1da23e0e7d3361678ace8401503dc29795308983ae493fb1d69e2"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40882454.npz": {
+    "bytes": 3691,
+    "sha256": "81edbb697d81f72b315371e4750072d62b8362cd795d61a37611bf89b8ba0d3a"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40882457.npz": {
+    "bytes": 2717,
+    "sha256": "6806bf5a1dff16f438e6763e2188a6957a209b15b1725747d3a6af66e551314c"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40882955.npz": {
+    "bytes": 1973,
+    "sha256": "73373922f9f25b7b898c6500a72dca4d921f1cfbbacfc74ee742231d230e378c"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40882956.npz": {
+    "bytes": 2081,
+    "sha256": "c5a0264c97f2e2591de89cf9b80d74a46c4756ebfc2f682ed42c52cdb9abe0df"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40883482.npz": {
+    "bytes": 1972,
+    "sha256": "4ac4ef2e8bf3482669881ae0958026583fd570ad95be97cd9414ddd40671c725"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40883720.npz": {
+    "bytes": 1972,
+    "sha256": "b3a0fe27963148bd697a3935840ccac152793dd9c7f61735a142ab6bc924e848"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40883721.npz": {
+    "bytes": 2461,
+    "sha256": "0a4bf7f87229187727d9225ecf6e3ec56967d8ac06e631e59871f5884e3c0af5"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40884651.npz": {
+    "bytes": 1973,
+    "sha256": "c7d3bd1ac03b0c86c172e4e318271f9025e17668ffce7a7cd56726928b2f8702"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40885114.npz": {
+    "bytes": 3350,
+    "sha256": "da944e67d9c4e3e0c40b8cb353b8432691128979b3cebf013549f8739131e064"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40885821.npz": {
+    "bytes": 2355,
+    "sha256": "4b7389515d6385e370161b810d38ff604926417c3d1daa6999368aa32774014a"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40885822.npz": {
+    "bytes": 1972,
+    "sha256": "6497ee24b29303b5edb72f3baca5ea63f60bcdceb9d37ec1b54545a06304e712"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40886583.npz": {
+    "bytes": 3508,
+    "sha256": "a619e737f57f5b0f421ac369279bbb9bbd128ad71a90030e5c178fd78ea5030a"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40887988.npz": {
+    "bytes": 1973,
+    "sha256": "b4f7feaaea80a2a157edf5306beae911148a433b51b2cb43bdf476bea8bf3c4b"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40889469.npz": {
+    "bytes": 1972,
+    "sha256": "a8e17a449598e11c5154521c6b9f9e3e48678908075b63627dffd6afa3800a92"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40889472.npz": {
+    "bytes": 1972,
+    "sha256": "777ebe573db73cd9d669ab8202f347f93c4291af7d31449726443155f38328c1"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40889473.npz": {
+    "bytes": 2076,
+    "sha256": "3834c9e3ad150a1cab2b70e3f423bd3a275a7475a61d0e6560855f10c27d9d13"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40889474.npz": {
+    "bytes": 1972,
+    "sha256": "2f8d391cd7bf21f3a1c36ffdf3d112f3ded7ede19283faee8c43c3026137646f"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40889696.npz": {
+    "bytes": 1972,
+    "sha256": "4c8791953152bab83787bbf2ecf959206b3b7eb0928c86fa25f74c60f6943cdd"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40889701.npz": {
+    "bytes": 3728,
+    "sha256": "ef7f7d42149508db17da0a8686a1950e514534809df8208ff89bec948bff38a1"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40889702.npz": {
+    "bytes": 2727,
+    "sha256": "114e1d65c74783f8843010b592da024fd92b1af0a3e61d8c682a069c5a707972"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40889964.npz": {
+    "bytes": 1971,
+    "sha256": "28ab20e61ee018e05cb48c0f4f9f1c7a0da921cc73c02140a5a8a18c4a7d2329"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40889966.npz": {
+    "bytes": 1973,
+    "sha256": "98379be70f98dec1f910b7d766c2862f80d3b0cebf73777876598d898ce125e0"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40889967.npz": {
+    "bytes": 3591,
+    "sha256": "b5d0f3d93dd12e9f2eb7ebedb978b6672ec617521b4a023ac82e3d36795efa87"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40889968.npz": {
+    "bytes": 1971,
+    "sha256": "c018e57951737814cec31837846b4f1f8991e3550907630e823c9e2ce757f2ab"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40889970.npz": {
+    "bytes": 2255,
+    "sha256": "5c94ef56928e64e78711d2928482df73da2e6d03caf4f3f1d8987acd1c95409f"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40889971.npz": {
+    "bytes": 2636,
+    "sha256": "17818b89273fdf08e7b86852c7803172cb672927deb90f502e39ca50c5fa9830"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40890469.npz": {
+    "bytes": 1973,
+    "sha256": "dfddd31ec43470bba5060e7dd25525846524001dfe5806e82abab3107d5b7d21"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40890471.npz": {
+    "bytes": 2173,
+    "sha256": "1aa99dd60b114928c4185057687974f56e1f7a02dac97c1048f5907a7080632c"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40890472.npz": {
+    "bytes": 2531,
+    "sha256": "d0d70b2d1258e2c6e2b0724a07d3726860af5086c7576114da8abce126ba06a7"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40891643.npz": {
+    "bytes": 3380,
+    "sha256": "bd1ba9a3736cbee989fc386b5161f588cc9c1f9392c7adab5f5d19ca807fece7"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40891644.npz": {
+    "bytes": 3232,
+    "sha256": "b2f23a42323fc511b30ef82e5b2447a5c8b5d432d10781b34be61c79ad43d4b1"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40892169.npz": {
+    "bytes": 4073,
+    "sha256": "7ed62b9dbb3d47ce4fc6a9f0e84fd24b7c9d931df6846a88bf3f7cda9e68271a"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40892427.npz": {
+    "bytes": 1971,
+    "sha256": "decdbdfb89feb595e083a624d7f2295d8021c6e13e8fc151e0597790156bb3ce"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40892428.npz": {
+    "bytes": 1973,
+    "sha256": "8ec1e228dea4f9cefc1a56210efc9ce0e6097d6660432cf5e20bbc112815c7cd"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40892429.npz": {
+    "bytes": 3423,
+    "sha256": "725eddba5eca4153210a841b166b8bfa91fc1840e258b6cfe44e0d0172616c99"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40892964.npz": {
+    "bytes": 6371,
+    "sha256": "c2724eb4067c8af1954800e690f0066e895afccac38539870acd8fde0f4c6090"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40893207.npz": {
+    "bytes": 2077,
+    "sha256": "a3baab489d8caff020089da9cb94b7ea5a3d2caab6a7e7063ef3b8fd29914d23"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40895733.npz": {
+    "bytes": 1972,
+    "sha256": "2c47c170e5f4a68adda11a57ab443ce4e92b112aa7cc6282b8fe45d55141c234"
+  },
+  "data\\nepal\\processed\\graphs\\HS-OTHER-40896941.npz": {
+    "bytes": 3627,
+    "sha256": "cc84f020fe3dd431a801153f2665aa89cfbea23531095d4e0508c290c09b3d39"
+  },
+  "data\\nepal\\processed\\graphs\\HS-WEST_RAPTI.npz": {
+    "bytes": 27477,
+    "sha256": "53c16fb5d837c3045bb16937f36e73ee0e7ece4319aebcba057fc45786725472"
+  },
+  "data\\nepal\\processed\\graphs\\schema.json": {
+    "bytes": 1062,
+    "sha256": "831f74cf3e1ff7cd1799efe6ff6d86be44f4521cfe81ae4610de6c8cd21028cf"
+  }
+}

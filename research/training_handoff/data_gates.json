@@ -1,0 +1,17 @@
+{
+  "plant_references": {
+    "candidate_records": 211,
+    "reviewed_records": 0,
+    "labels_created": 0,
+    "cross_source_duplicate_review_required": true
+  },
+  "spatial_features": {
+    "rows": 22450,
+    "worldcover_covered": 2706,
+    "sentinel_midpoints_inside": 913,
+    "sentinel_clear_midpoints": 593,
+    "sentinel_snow_midpoints": 296,
+    "limitations": "Reach midpoint proxies, not layout distances or corridor land-cover fractions. EPSG:32645 distances approximate across Nepal. OSM completeness unknown. Clear midpoint does not certify a clear patch."
+  },
+  "training_executed": false
+}

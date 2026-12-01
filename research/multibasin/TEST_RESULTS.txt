@@ -1,0 +1,15 @@
+test_acquisition_budget_and_checksums (nepal_data.test_pipeline.DataContract.test_acquisition_budget_and_checksums) ... ok
+test_catchment_ownership_and_hierarchy (nepal_data.test_pipeline.DataContract.test_catchment_ownership_and_hierarchy) ... ok
+test_coverage_and_no_fake_labels (nepal_data.test_pipeline.DataContract.test_coverage_and_no_fake_labels) ... ok
+test_daily_modeled_flow (nepal_data.test_pipeline.DataContract.test_daily_modeled_flow) ... ok
+test_directed_acyclic_source_graph (nepal_data.test_pipeline.DataContract.test_directed_acyclic_source_graph) ... ok
+test_doed_reference_semantics (nepal_data.test_pipeline.DataContract.test_doed_reference_semantics) ... ok
+test_gauge_snap (nepal_data.test_pipeline.DataContract.test_gauge_snap) ... ok
+test_model_mapping_and_guards (nepal_data.test_pipeline.DataContract.test_model_mapping_and_guards) ... ok
+test_preservation (nepal_data.test_pipeline.DataContract.test_preservation) ... ok
+test_unique_complete_identifiers (nepal_data.test_pipeline.DataContract.test_unique_complete_identifiers) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 4.323s
+
+OK

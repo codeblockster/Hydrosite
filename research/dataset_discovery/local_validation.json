@@ -1,0 +1,542 @@
+{
+  "scope": "first 10000 DBF records per layer, non-random; whole local headers and ZIP inventories",
+  "files": {
+    "evaluation_system_prompt.md": {
+      "bytes": 8580,
+      "sha256": "a8fd93db748d8ad7f07f8027d54601c2b4f3223522caf4e48e4448a13ce5549e"
+    },
+    "Dataset\\metadata-npl_watcrsl_hydro_25k_50k_sdn_wgs84-shp-zip.csv": {
+      "bytes": 884,
+      "sha256": "1b1a92a136e7ba4a62d0633bece5d8e9b3d0f67d2df174f30c56520139ce81d6"
+    },
+    "Dataset\\npl-watcrsa-hydro-25k-50k-sdn-wgs84-shp.zip": {
+      "bytes": 65282854,
+      "members": [
+        {
+          "name": "npl_watcrsa_hydro_25K_50K_sdn_wgs84.dbf",
+          "bytes": 7846694
+        },
+        {
+          "name": "npl_watcrsa_hydro_25K_50K_sdn_wgs84.prj",
+          "bytes": 145
+        },
+        {
+          "name": "npl_watcrsa_hydro_25K_50K_sdn_wgs84.sbn",
+          "bytes": 800484
+        },
+        {
+          "name": "npl_watcrsa_hydro_25K_50K_sdn_wgs84.sbx",
+          "bytes": 36020
+        },
+        {
+          "name": "npl_watcrsa_hydro_25K_50K_sdn_wgs84.shp",
+          "bytes": 95073712
+        },
+        {
+          "name": "npl_watcrsa_hydro_25K_50K_sdn_wgs84.shp.xml",
+          "bytes": 15796
+        },
+        {
+          "name": "npl_watcrsa_hydro_25K_50K_sdn_wgs84.shx",
+          "bytes": 640628
+        }
+      ]
+    },
+    "Dataset\\npl-watcrsl-hydro-25k-50k-sdn-wgs84-shp.zip": {
+      "bytes": 183985545,
+      "members": [
+        {
+          "name": "npl_watcrsl_hydro_25K_50K_sdn_wgs84.dbf",
+          "bytes": 141472954
+        },
+        {
+          "name": "npl_watcrsl_hydro_25K_50K_sdn_wgs84.prj",
+          "bytes": 145
+        },
+        {
+          "name": "npl_watcrsl_hydro_25K_50K_sdn_wgs84.sbn",
+          "bytes": 9606260
+        },
+        {
+          "name": "npl_watcrsl_hydro_25K_50K_sdn_wgs84.sbx",
+          "bytes": 156892
+        },
+        {
+          "name": "npl_watcrsl_hydro_25K_50K_sdn_wgs84.shp",
+          "bytes": 269655156
+        },
+        {
+          "name": "npl_watcrsl_hydro_25K_50K_sdn_wgs84.shp.xml",
+          "bytes": 16264
+        },
+        {
+          "name": "npl_watcrsl_hydro_25K_50K_sdn_wgs84.shx",
+          "bytes": 9201572
+        }
+      ]
+    },
+    "RiverGraph\\checkpoint.pt": {
+      "bytes": 82485
+    },
+    "RiverGraph\\hdx_gatv2_hydropower.py": {
+      "bytes": 56320,
+      "sha256": "7300b3b8cde787cdaf3a0f51f056c56a46437006252de5d50d197eea3978b5f4"
+    },
+    "RiverGraph\\HDX_SHP_GATv2_Hydropower_Implementation(1).md": {
+      "bytes": 13474,
+      "sha256": "a9032f3d4e1f1f5420422ac831c7f7474ead097cd849960a8d57e20a59fa847e"
+    },
+    "RiverGraph\\implement.md": {
+      "bytes": 67370,
+      "sha256": "0146de18d0612db04e7830747b94a689f07ba7e530abd4681b14234ea5e97e55"
+    },
+    "RiverGraph\\implementation-plan.md": {
+      "bytes": 2278,
+      "sha256": "f9736c7a747a42d0cf56d3abfbc2fa3710b1c19cca040db865c0c0431511b2bd"
+    },
+    "RiverGraph\\implementation_plan.md": {
+      "bytes": 2278,
+      "sha256": "f9736c7a747a42d0cf56d3abfbc2fa3710b1c19cca040db865c0c0431511b2bd"
+    },
+    "RiverGraph\\npl_watcrsl_hydro_25K_50K_sdn_wgs84.dbf": {
+      "bytes": 141472954,
+      "records_header": 1150184,
+      "fields": [
+        [
+          "FNODE_",
+          "N",
+          11,
+          0
+        ],
+        [
+          "TNODE_",
+          "N",
+          11,
+          0
+        ],
+        [
+          "LPOLY_",
+          "N",
+          11,
+          0
+        ],
+        [
+          "RPOLY_",
+          "N",
+          11,
+          0
+        ],
+        [
+          "LENGTH",
+          "N",
+          19,
+          6
+        ],
+        [
+          "HYDRO_LN_",
+          "N",
+          11,
+          0
+        ],
+        [
+          "HYDRO_LN_I",
+          "N",
+          11,
+          0
+        ],
+        [
+          "FCODE",
+          "N",
+          7,
+          0
+        ],
+        [
+          "FEATURES",
+          "C",
+          30,
+          0
+        ]
+      ],
+      "sample_n": 10000,
+      "missing_counts": {
+        "FNODE_": 0,
+        "TNODE_": 0,
+        "LPOLY_": 0,
+        "RPOLY_": 0,
+        "LENGTH": 0,
+        "HYDRO_LN_": 0,
+        "HYDRO_LN_I": 0,
+        "FCODE": 0,
+        "FEATURES": 1
+      },
+      "first_records": [
+        {
+          "FNODE_": 49,
+          "TNODE_": 2080,
+          "LPOLY_": 0,
+          "RPOLY_": 0,
+          "LENGTH": 127.277735,
+          "HYDRO_LN_": 1,
+          "HYDRO_LN_I": 1,
+          "FCODE": 30120,
+          "FEATURES": "River/Strem Flow Line"
+        },
+        {
+          "FNODE_": 57,
+          "TNODE_": 2082,
+          "LPOLY_": 0,
+          "RPOLY_": 0,
+          "LENGTH": 467.597909,
+          "HYDRO_LN_": 2,
+          "HYDRO_LN_I": 2,
+          "FCODE": 30120,
+          "FEATURES": "River/Strem Flow Line"
+        },
+        {
+          "FNODE_": 59,
+          "TNODE_": 2083,
+          "LPOLY_": 0,
+          "RPOLY_": 0,
+          "LENGTH": 780.318365,
+          "HYDRO_LN_": 3,
+          "HYDRO_LN_I": 3,
+          "FCODE": 30120,
+          "FEATURES": "River/Strem Flow Line"
+        }
+      ],
+      "feature_counts": {
+        "River/Strem Flow Line": 9999,
+        "null": 1
+      },
+      "zero_endpoints": 0,
+      "self_loops": 7
+    },
+    "RiverGraph\\npl_watcrsl_hydro_25K_50K_sdn_wgs84.prj": {
+      "bytes": 145,
+      "sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4"
+    },
+    "RiverGraph\\npl_watcrsl_hydro_25K_50K_sdn_wgs84.sbn": {
+      "bytes": 9606260
+    },
+    "RiverGraph\\npl_watcrsl_hydro_25K_50K_sdn_wgs84.sbx": {
+      "bytes": 156892
+    },
+    "RiverGraph\\npl_watcrsl_hydro_25K_50K_sdn_wgs84.shp": {
+      "bytes": 269655156,
+      "shape_type": 3,
+      "bbox": [
+        80.05077984915069,
+        26.364444921818723,
+        88.19394321523733,
+        30.43877018286788
+      ]
+    },
+    "RiverGraph\\npl_watcrsl_hydro_25K_50K_sdn_wgs84.shp.xml": {
+      "bytes": 16264,
+      "sha256": "2738398ffca71864b44e4330ab099c1968a29da76d9b300ce280925bb9c19b1c"
+    },
+    "RiverGraph\\npl_watcrsl_hydro_25K_50K_sdn_wgs84.shx": {
+      "bytes": 9201572
+    },
+    "RiverGraph\\update.md": {
+      "bytes": 6647,
+      "sha256": "ec50605430bdd0718bfea480c6412dea596d76b7591710b9300a2b3776d9921b"
+    },
+    "RiverGraph\\output\\hydropower_rankings.csv": {
+      "bytes": 82401367,
+      "sha256": "ca0f11bf8eb276353cf31b6e681c05d3baa38f56276100664704cf01684ddc82"
+    },
+    "RiverGraph\\output\\inspection_report.json": {
+      "bytes": 1342,
+      "sha256": "cd798f844c1f65635c9c57314be64074b42146a561c5c378f24ce6afc08f4478"
+    },
+    "RiverGraph\\output\\kaligandaki_predictions.gpkg": {
+      "bytes": 35885056
+    },
+    "RiverGraph\\output\\kaligandaki_rivers_clipped.cpg": {
+      "bytes": 5
+    },
+    "RiverGraph\\output\\kaligandaki_rivers_clipped.dbf": {
+      "bytes": 25631094,
+      "records_header": 84870,
+      "fields": [
+        [
+          "FNODE_",
+          "N",
+          18,
+          0
+        ],
+        [
+          "TNODE_",
+          "N",
+          18,
+          0
+        ],
+        [
+          "LPOLY_",
+          "N",
+          18,
+          0
+        ],
+        [
+          "RPOLY_",
+          "N",
+          18,
+          0
+        ],
+        [
+          "LENGTH",
+          "N",
+          24,
+          15
+        ],
+        [
+          "HYDRO_LN_",
+          "N",
+          18,
+          0
+        ],
+        [
+          "HYDRO_LN_I",
+          "N",
+          18,
+          0
+        ],
+        [
+          "FCODE",
+          "N",
+          9,
+          0
+        ],
+        [
+          "FEATURES",
+          "C",
+          80,
+          0
+        ],
+        [
+          "HYBAS_ID",
+          "C",
+          80,
+          0
+        ]
+      ],
+      "sample_n": 10000,
+      "missing_counts": {
+        "FNODE_": 0,
+        "TNODE_": 0,
+        "LPOLY_": 0,
+        "RPOLY_": 0,
+        "LENGTH": 0,
+        "HYDRO_LN_": 0,
+        "HYDRO_LN_I": 0,
+        "FCODE": 0,
+        "FEATURES": 0,
+        "HYBAS_ID": 0
+      },
+      "first_records": [
+        {
+          "FNODE_": 10444,
+          "TNODE_": 10541,
+          "LPOLY_": 0,
+          "RPOLY_": 0,
+          "LENGTH": 172.9127,
+          "HYDRO_LN_": 3592,
+          "HYDRO_LN_I": 9846,
+          "FCODE": 30130,
+          "FEATURES": "River/Strem body",
+          "HYBAS_ID": "KG_LOWER"
+        },
+        {
+          "FNODE_": 10444,
+          "TNODE_": 10440,
+          "LPOLY_": 0,
+          "RPOLY_": 0,
+          "LENGTH": 217.8396,
+          "HYDRO_LN_": 3542,
+          "HYDRO_LN_I": 9739,
+          "FCODE": 30120,
+          "FEATURES": "River/Strem Flow Line",
+          "HYBAS_ID": "KG_LOWER"
+        },
+        {
+          "FNODE_": 10658,
+          "TNODE_": 10628,
+          "LPOLY_": 0,
+          "RPOLY_": 0,
+          "LENGTH": 281.8985,
+          "HYDRO_LN_": 3671,
+          "HYDRO_LN_I": 9987,
+          "FCODE": 30120,
+          "FEATURES": "River/Strem Flow Line",
+          "HYBAS_ID": "KG_LOWER"
+        }
+      ],
+      "feature_counts": {
+        "River/Strem body": 111,
+        "River/Strem Flow Line": 9611,
+        "River/Strem Bank": 278
+      },
+      "zero_endpoints": 0,
+      "self_loops": 4
+    },
+    "RiverGraph\\output\\kaligandaki_rivers_clipped.prj": {
+      "bytes": 145,
+      "sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4"
+    },
+    "RiverGraph\\output\\kaligandaki_rivers_clipped.shp": {
+      "bytes": 20372488,
+      "shape_type": 3,
+      "bbox": [
+        82.8504823100508,
+        27.70057174129823,
+        84.14908761911497,
+        29.27378879700606
+      ]
+    },
+    "RiverGraph\\output\\kaligandaki_rivers_clipped.shx": {
+      "bytes": 679060
+    },
+    "RiverGraph\\output\\model.pt": {
+      "bytes": 62604973
+    },
+    "RiverGraph\\output\\pipeline_summary.json": {
+      "bytes": 330,
+      "sha256": "739a2d246a7d7b4f686e046f4fa7446f87e26eb8f6a6c9e3532bfa8a68442e8a"
+    }
+  },
+  "gpkg_contents": [
+    [
+      "kaligandaki_predictions",
+      "features",
+      4326
+    ]
+  ],
+  "gpkg_tables": {
+    "kaligandaki_predictions": {
+      "schema": [
+        [
+          0,
+          "fid",
+          "INTEGER",
+          1,
+          null,
+          1
+        ],
+        [
+          1,
+          "geom",
+          "MULTILINESTRING",
+          0,
+          null,
+          0
+        ],
+        [
+          2,
+          "FNODE_",
+          "INTEGER",
+          0,
+          null,
+          0
+        ],
+        [
+          3,
+          "TNODE_",
+          "INTEGER",
+          0,
+          null,
+          0
+        ],
+        [
+          4,
+          "LPOLY_",
+          "INTEGER",
+          0,
+          null,
+          0
+        ],
+        [
+          5,
+          "RPOLY_",
+          "INTEGER",
+          0,
+          null,
+          0
+        ],
+        [
+          6,
+          "LENGTH",
+          "REAL",
+          0,
+          null,
+          0
+        ],
+        [
+          7,
+          "HYDRO_LN_",
+          "INTEGER",
+          0,
+          null,
+          0
+        ],
+        [
+          8,
+          "HYDRO_LN_I",
+          "INTEGER",
+          0,
+          null,
+          0
+        ],
+        [
+          9,
+          "FCODE",
+          "MEDIUMINT",
+          0,
+          null,
+          0
+        ],
+        [
+          10,
+          "FEATURES",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          11,
+          "HYBAS_ID",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          12,
+          "pred_head_m",
+          "FLOAT",
+          0,
+          null,
+          0
+        ],
+        [
+          13,
+          "pred_power_kw",
+          "FLOAT",
+          0,
+          null,
+          0
+        ],
+        [
+          14,
+          "pred_feasibility",
+          "FLOAT",
+          0,
+          null,
+          0
+        ]
+      ],
+      "count": 84870
+    }
+  }
+}

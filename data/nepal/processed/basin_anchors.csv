@@ -1,0 +1,10 @@
+basin_id,basin_name,station_id,gauge_reach_id,outlet_reach_id,snap_distance_m,gauge_source_area_km2,matched_reach_area_km2,definition
+HS-MAHAKALI,Mahakali,178.0,40722735,40739280,48.7639605961204,14567.5,14562.7,Source-derived upstream network at last Nepal-intersecting mainstem reach; provisional name association
+HS-KARNALI,Karnali,280.0,40754016,40766103,190.6437187305602,45431.13,45720.5,Source-derived upstream network at last Nepal-intersecting mainstem reach; provisional name association
+HS-GANDAKI_NARAYANI,Gandaki/Narayani,450.0,40807937,40831972,52.94007097269705,31649.96,31650.4,Source-derived upstream network at last Nepal-intersecting mainstem reach; provisional name association
+HS-KOSHI,Koshi,695.0,40864237,40888943,242.22848268148516,53685.53,54412.2,Source-derived upstream network at last Nepal-intersecting mainstem reach; provisional name association
+HS-BAGMATI,Bagmati,589.0,40848028,40873057,24.11763973618612,2804.01,2822.2,Source-derived upstream network at last Nepal-intersecting mainstem reach; provisional name association
+HS-WEST_RAPTI,West Rapti,375.0,40789484,40795331,138.86050967918862,5301.8,5280.0,Source-derived upstream network at last Nepal-intersecting mainstem reach; provisional name association
+HS-BABAI,Babai,289.95,40767658,40786526,26.023143929185675,2603.08,2639.5,Source-derived upstream network at last Nepal-intersecting mainstem reach; provisional name association
+HS-KAMALA,Kamala,595.5,40860472,40880335,104.40301206567972,1407.75,1412.5,Source-derived upstream network at last Nepal-intersecting mainstem reach; provisional name association
+HS-KANKAI,Kankai,795.0,40874712,40887987,168.77887214959387,1167.19,1175.4,Source-derived upstream network at last Nepal-intersecting mainstem reach; provisional name association

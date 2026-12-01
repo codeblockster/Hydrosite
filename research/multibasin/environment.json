@@ -1,0 +1,17 @@
+{
+  "python": "3.12.1",
+  "packages": {
+    "geopandas": "1.1.4",
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "rasterio": "1.4.3",
+    "pyogrio": "0.13.0",
+    "pyarrow": "25.0.0",
+    "requests": "2.34.2",
+    "pypdf": "6.14.2",
+    "torch": "2.13.0+cu126",
+    "torch-geometric": "2.8.0.post1",
+    "matplotlib": "3.11.1",
+    "lxml": "6.1.1"
+  }
+}

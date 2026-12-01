@@ -1,0 +1,145 @@
+{
+  "hdx_metadata": {
+    "url": "https://data.humdata.org/api/3/action/package_show?id=248e54c6-f113-4bd3-8083-a5d4a9eb5f79",
+    "retrieved_utc": "2026-11-29T08:15:00.427585+00:00",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "bytes": 7691,
+    "final_url": "https://data.humdata.org/api/3/action/package_show?id=248e54c6-f113-4bd3-8083-a5d4a9eb5f79",
+    "sha256": "8be920123bb191132d861a7127abfcca61ae0f019444e41ca6e4829fe56a73f2",
+    "keys": [
+      "help",
+      "success",
+      "result"
+    ]
+  },
+  "hydroatlas_metadata": {
+    "url": "https://api.figshare.com/v2/articles/9890531",
+    "retrieved_utc": "2026-11-29T08:15:00.429086+00:00",
+    "status": 200,
+    "content_type": "application/json",
+    "bytes": 7212,
+    "final_url": "https://api.figshare.com/v2/articles/9890531",
+    "sha256": "87ed43e0dd02e6fba1228566878b17e1ad35d9a903f1ef4d26eb9dc2a9a45e38",
+    "keys": [
+      "files",
+      "folder_structure",
+      "authors",
+      "custom_fields",
+      "figshare_url",
+      "download_disabled",
+      "description",
+      "funding",
+      "funding_list",
+      "version",
+      "status",
+      "size",
+      "created_date",
+      "modified_date",
+      "is_public",
+      "is_confidential",
+      "is_metadata_record",
+      "confidential_reason",
+      "metadata_reason",
+      "license",
+      "tags",
+      "keywords",
+      "categories",
+      "references",
+      "has_linked_file",
+      "citation",
+      "related_materials",
+      "is_embargoed",
+      "embargo_date",
+      "embargo_type"
+    ]
+  },
+  "hma_granules": {
+    "url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=HMA_DEM8m_MOS&version=1&bounding_box=83,28,84,29&page_size=2",
+    "retrieved_utc": "2026-11-29T08:15:00.429751+00:00",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "bytes": 7838,
+    "final_url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=HMA_DEM8m_MOS&version=1&bounding_box=83,28,84,29&page_size=2",
+    "sha256": "9fbdef409e9ada5e142f54c8bc78c839da877de2335f36854fe8ccf9f42168ee",
+    "keys": [
+      "feed"
+    ],
+    "granules_returned": 2
+  },
+  "nasadem_granules": {
+    "url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=NASADEM_HGT&bounding_box=83,28,84,29&page_size=2",
+    "retrieved_utc": "2026-11-29T08:15:00.430547+00:00",
+    "status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "bytes": 8031,
+    "final_url": "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=NASADEM_HGT&bounding_box=83,28,84,29&page_size=2",
+    "sha256": "bc8a11ec2dd40f90a0d58c16c547caa0c0bf02123d7c8ef511e453ef15a9dfcb",
+    "keys": [
+      "feed"
+    ],
+    "granules_returned": 2
+  },
+  "cop_dem_catalog": {
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/?list-type=2&prefix=Copernicus_DSM_COG_10_N28_00_E083_00_DEM&max-keys=3",
+    "retrieved_utc": "2026-11-29T08:15:01.321358+00:00",
+    "status": 200,
+    "content_type": "application/xml",
+    "bytes": 1376,
+    "final_url": "https://copernicus-dem-30m.s3.amazonaws.com/?list-type=2&prefix=Copernicus_DSM_COG_10_N28_00_E083_00_DEM&max-keys=3",
+    "sha256": "521f05099e53dbbc74e712a8ee5b07631328a328aa8a3a8262f3a5aee40d4257"
+  },
+  "glofas_catalog": {
+    "url": "https://ewds.climate.copernicus.eu/api/catalogue/v1/collections/cems-glofas-historical",
+    "retrieved_utc": "2026-11-29T08:15:01.322802+00:00",
+    "status": 200,
+    "content_type": "application/json",
+    "bytes": 5611,
+    "final_url": "https://ewds.climate.copernicus.eu/api/catalogue/v1/collections/cems-glofas-historical",
+    "sha256": "711900a9621790de44615b50612c8270877befebc21c1ea28c35d44bae8c8bc9",
+    "keys": [
+      "type",
+      "id",
+      "stac_version",
+      "title",
+      "description",
+      "summaries",
+      "providers",
+      "keywords",
+      "license",
+      "extent",
+      "links",
+      "assets",
+      "published",
+      "updated",
+      "sci:doi",
+      "cads:disabled_reason",
+      "cads:sanity_check",
+      "cads:update_frequency",
+      "cads:fair"
+    ]
+  },
+  "glofas_sample_via_openmeteo": {
+    "url": "https://flood-api.open-meteo.com/v1/flood?latitude=27.74787&longitude=84.33601&start_date=2020-01-01&end_date=2020-01-07&daily=river_discharge&models=glofas_v4",
+    "retrieved_utc": "2026-11-29T08:15:01.403352+00:00",
+    "error": "HTTP Error 400: Bad Request"
+  },
+  "chirps3_readme": {
+    "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt",
+    "retrieved_utc": "2026-11-29T08:15:01.517056+00:00",
+    "status": 200,
+    "content_type": "text/plain; charset=utf-8",
+    "bytes": 7585,
+    "final_url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt",
+    "sha256": "8957c7b9136be9ad40595515d0444c63e39c55a3ad36ad9b9eebfdac8eb1d495"
+  },
+  "osm_nepal_extent": {
+    "url": "https://download.geofabrik.de/asia/nepal.poly",
+    "retrieved_utc": "2026-11-29T08:15:01.965981+00:00",
+    "status": 200,
+    "content_type": null,
+    "bytes": 7424,
+    "final_url": "https://download.geofabrik.de/asia/nepal/nepal.poly",
+    "sha256": "d29728943b701d54a01735b44a5203d430e24501d49c2cd1095d928076b0bda4"
+  }
+}

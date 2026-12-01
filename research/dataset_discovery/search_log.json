@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-29",
+  "batches": [
+    [
+      "Nepal Kaligandaki river network centerline topology HydroRIVERS MERIT peer reviewed",
+      "Nepal watercourses Survey Department HDX tributaries polygon license",
+      "site.hydrosheds.org HydroATLAS technical documentation dis_m3_pyr NEXT_DOWN"
+    ],
+    [
+      "Kaligandaki Nepal DEM accuracy Copernicus NASADEM HMA validation study",
+      "site.earthdata.nasa.gov NASADEM HGT 001 30m February 2000",
+      "site.data.bris.ac.uk FABDEM V1-2 license"
+    ],
+    [
+      "site.dhm.gov.np Kali Gandaki hydrological station 420 discharge daily",
+      "Kaligandaki discharge dataset GRDC Nepal daily streamflow observations",
+      "Kaligandaki hydropower GloFAS validation streamflow peer reviewed"
+    ],
+    [
+      "site.doed.gov.np \"Operating\" \"Hydro\"",
+      "site.nea.org.np \"Kaligandaki\" \"115\"",
+      "Kaligandaki storage 640 MW 183.4 feasibility study head"
+    ],
+    [
+      "site.protectedplanet.net terms commercial WDPA download Nepal",
+      "site.download.geofabrik.de asia nepal OpenStreetMap shapefile",
+      "site.isric.org SoilGrids 250m uncertainty license"
+    ]
+  ],
+  "additional": {
+    "network": [
+      "site.hydrosheds.org HydroRIVERS NEXT_DOWN topology Asia",
+      "site.hydrosheds.org HydroBASINS Pfafstetter Kaligandaki basin boundaries"
+    ],
+    "terrain": [
+      "site.dataspace.copernicus.eu Copernicus DEM product handbook accuracy void filling",
+      "site.eorc.jaxa.jp AW3D30 Nepal DSM license download"
+    ],
+    "flow": [
+      "site.grdc.bafg.de data policy Nepal discharge non commercial redistribution",
+      "site.ewds.climate.copernicus.eu cems glofas historical licence api"
+    ],
+    "labels": [
+      "Nepal hydropower plant head design discharge dataset Zenodo Figshare",
+      "site.doed.gov.np \"powerplant\" \"operation\""
+    ],
+    "climate": [
+      "Nepal Kaligandaki precipitation CHIRPS ERA5 validation hydrology study",
+      "site.power.larc.nasa.gov meteorology precipitation resolution hydrology",
+      "site.climatologylab.org TerraClimate monthly 4km runoff data"
+    ],
+    "constraints": [
+      "site.dnpwc.gov.np protected area GIS Nepal boundaries download",
+      "site.nea.org.np transmission system map substations GIS",
+      "site.mofe.gov.np hydropower environmental flow Kaligandaki EIA"
+    ],
+    "sr": [
+      "site.nsidc.org HMA DEM 8m user guide vertical accuracy datum",
+      "site.opentopography.org Nepal lidar high resolution DEM",
+      "Nepal DEM super resolution independent reference HMA PALSAR terrain validation",
+      "site.earthdata.nasa.gov ICESat-2 ATL08 terrain height accuracy Nepal"
+    ]
+  }
+}

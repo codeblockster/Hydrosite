@@ -1,0 +1,48 @@
+{
+  "local_reaches": 18315,
+  "upstream_context_reaches": 4135,
+  "total_reaches": 22450,
+  "named_systems": 9,
+  "other_outlet_groups": 160,
+  "source_l12_units": 1503,
+  "source_l12_shared_between_outlet_groups": 47,
+  "invalid_reach_geometries": 0,
+  "invalid_basin_geometries": 0,
+  "display_basin_overlap_km2": 7.01904296875e-10,
+  "local_dem_sample_coverage": 1.0,
+  "local_negative_endpoint_drops": 1288,
+  "local_orientation_unverified": 169,
+  "dem_tiles": 28,
+  "station_metadata": 190,
+  "verified_anchor_publication_periods": 7,
+  "observed_discharge_records": 0,
+  "modeled_daily_grid_values": 69039,
+  "model_grid_series": 9,
+  "suspected_wrong_grid_series": [
+    "HS-BABAI",
+    "HS-GANDAKI_NARAYANI",
+    "HS-KARNALI",
+    "HS-MAHAKALI"
+  ],
+  "usable_grid_series_for_prediction": 0,
+  "glohydrores_references": 12,
+  "doed_operating_references": 198,
+  "supervised_targets": 0,
+  "tier_counts": {
+    "B": 103,
+    "C": 66
+  },
+  "transfer_bytes_including_allowance": 1934755980,
+  "max_acquired_file_bytes": 1951967468,
+  "smoke": {
+    "rows": 22450,
+    "output_shape": [
+      22450,
+      3
+    ],
+    "finite": true,
+    "predictions_published": false
+  },
+  "test_command": "python -m unittest nepal_data.test_pipeline -v",
+  "limits": "Model shape validation does not establish prediction accuracy. Basin polygons are approximate L12 aggregations. DSM samples are not hydraulic head. Source vintages differ."
+}

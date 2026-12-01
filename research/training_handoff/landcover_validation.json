@@ -1,0 +1,16 @@
+{
+  "path": "data\\nepal\\raw\\landcover\\ESA_WorldCover_10m_2021_v200_N27E087_Map.tif",
+  "crs": "EPSG:4326",
+  "bounds": [
+    87.0,
+    27.0,
+    90.0,
+    30.0
+  ],
+  "shape": [
+    36000,
+    36000
+  ],
+  "sample_valid_fraction": 1.0,
+  "scope": "One 3-degree landcover tile; not nationwide; 2021 vintage"
+}

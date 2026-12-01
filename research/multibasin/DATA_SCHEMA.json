@@ -1,0 +1,1651 @@
+{
+  "version": "hydrosite-reach-v1",
+  "fields": {
+    "HYRIV_ID": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "NEXT_DOWN": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "MAIN_RIV": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "LENGTH_KM": {
+      "dtype": "float64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "DIST_DN_KM": {
+      "dtype": "float64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "DIST_UP_KM": {
+      "dtype": "float64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "CATCH_SKM": {
+      "dtype": "float64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "UPLAND_SKM": {
+      "dtype": "float64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "ENDORHEIC": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "DIS_AV_CMS": {
+      "dtype": "float64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "ORD_STRA": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "ORD_CLAS": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "ORD_FLOW": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "HYBAS_L12": {
+      "dtype": "int64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "geometry": {
+      "dtype": "geometry",
+      "null_count": 0,
+      "crs": "EPSG:4326",
+      "meaning": "full source reach, not country-clipped"
+    },
+    "in_nepal": {
+      "dtype": "bool",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "segment_id": {
+      "dtype": "str",
+      "null_count": 0,
+      "source": "internal prefix + HYRIV_ID"
+    },
+    "source_segment_id": {
+      "dtype": "int64",
+      "null_count": 0,
+      "source": "HydroRIVERS HYRIV_ID",
+      "role": "persistent join key"
+    },
+    "basin_id": {
+      "dtype": "str",
+      "null_count": 0,
+      "source": "internal routing-derived outlet association"
+    },
+    "sub_basin_id": {
+      "dtype": "int64",
+      "null_count": 0,
+      "source": "HydroBASINS L12 HYBAS_ID"
+    },
+    "river_name": {
+      "dtype": "object",
+      "null_count": 22450,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "length_m": {
+      "dtype": "float64",
+      "null_count": 0,
+      "unit": "m",
+      "source": "1000 * LENGTH_KM"
+    },
+    "drainage_area_km2": {
+      "dtype": "float64",
+      "null_count": 0,
+      "unit": "km2",
+      "source": "UPLAND_SKM"
+    },
+    "discharge_mean_m3s": {
+      "dtype": "float64",
+      "null_count": 0,
+      "unit": "m3/s",
+      "source": "HydroRIVERS modeled long-term mean"
+    },
+    "discharge_kind": {
+      "dtype": "str",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "observed_discharge_m3s": {
+      "dtype": "float64",
+      "null_count": 22450,
+      "unit": "m3/s",
+      "status": "not acquired; null"
+    },
+    "hydraulic_head_m": {
+      "dtype": "float64",
+      "null_count": 22450,
+      "unit": "m",
+      "status": "unknown; null"
+    },
+    "installed_capacity_mw": {
+      "dtype": "float64",
+      "null_count": 22450,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "supervised_target_valid": {
+      "dtype": "bool",
+      "null_count": 0,
+      "status": "false for every reach"
+    },
+    "dis_m3_pyr": {
+      "dtype": "float64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "dis_m3_pmn": {
+      "dtype": "float64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "dis_m3_pmx": {
+      "dtype": "float64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "run_mm_cyr": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "inu_pc_cmn": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "inu_pc_umn": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "inu_pc_cmx": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "inu_pc_umx": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "inu_pc_clt": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "inu_pc_ult": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "lka_pc_cse": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "lka_pc_use": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "lkv_mc_usu": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "rev_mc_usu": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "dor_pc_pva": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "ria_ha_csu": {
+      "dtype": "float64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "ria_ha_usu": {
+      "dtype": "float64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "riv_tc_csu": {
+      "dtype": "float64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "riv_tc_usu": {
+      "dtype": "float64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "gwt_cm_cav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "ele_mt_cav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "ele_mt_uav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "ele_mt_cmn": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "ele_mt_cmx": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "slp_dg_cav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "slp_dg_uav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "sgr_dk_rav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "clz_cl_cmj": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "cls_cl_cmj": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "tmp_dc_cyr": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "tmp_dc_uyr": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "tmp_dc_cmn": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "tmp_dc_cmx": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "tmp_dc_c01": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "tmp_dc_c02": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "tmp_dc_c03": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "tmp_dc_c04": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "tmp_dc_c05": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "tmp_dc_c06": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "tmp_dc_c07": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "tmp_dc_c08": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "tmp_dc_c09": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "tmp_dc_c10": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "tmp_dc_c11": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "tmp_dc_c12": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pre_mm_cyr": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pre_mm_uyr": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pre_mm_c01": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pre_mm_c02": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pre_mm_c03": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pre_mm_c04": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pre_mm_c05": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pre_mm_c06": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pre_mm_c07": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pre_mm_c08": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pre_mm_c09": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pre_mm_c10": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pre_mm_c11": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pre_mm_c12": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pet_mm_cyr": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pet_mm_uyr": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pet_mm_c01": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pet_mm_c02": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pet_mm_c03": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pet_mm_c04": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pet_mm_c05": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pet_mm_c06": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pet_mm_c07": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pet_mm_c08": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pet_mm_c09": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pet_mm_c10": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pet_mm_c11": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pet_mm_c12": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "aet_mm_cyr": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "aet_mm_uyr": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "aet_mm_c01": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "aet_mm_c02": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "aet_mm_c03": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "aet_mm_c04": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "aet_mm_c05": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "aet_mm_c06": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "aet_mm_c07": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "aet_mm_c08": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "aet_mm_c09": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "aet_mm_c10": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "aet_mm_c11": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "aet_mm_c12": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "ari_ix_cav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "ari_ix_uav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "cmi_ix_cyr": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "cmi_ix_uyr": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "cmi_ix_c01": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "cmi_ix_c02": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "cmi_ix_c03": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "cmi_ix_c04": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "cmi_ix_c05": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "cmi_ix_c06": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "cmi_ix_c07": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "cmi_ix_c08": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "cmi_ix_c09": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "cmi_ix_c10": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "cmi_ix_c11": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "cmi_ix_c12": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "snw_pc_cyr": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "snw_pc_uyr": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "snw_pc_cmx": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "snw_pc_c01": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "snw_pc_c02": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "snw_pc_c03": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "snw_pc_c04": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "snw_pc_c05": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "snw_pc_c06": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "snw_pc_c07": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "snw_pc_c08": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "snw_pc_c09": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "snw_pc_c10": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "snw_pc_c11": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "snw_pc_c12": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_cl_cmj": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c01": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c02": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c03": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c04": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c05": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c06": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c07": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c08": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c09": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c10": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c11": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c12": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c13": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c14": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c15": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c16": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c17": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c18": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c19": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c20": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c21": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_c22": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u01": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u02": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u03": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u04": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u05": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u06": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u07": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u08": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u09": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u10": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u11": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u12": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u13": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u14": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u15": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u16": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u17": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u18": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u19": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u20": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u21": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "glc_pc_u22": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_cl_cmj": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_c01": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_c02": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_c03": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_c04": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_c05": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_c06": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_c07": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_c08": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_c09": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_c10": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_c11": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_c12": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_c13": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_c14": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_c15": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_u01": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_u02": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_u03": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_u04": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_u05": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_u06": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_u07": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_u08": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_u09": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_u10": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_u11": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_u12": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_u13": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_u14": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pnv_pc_u15": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_cl_cmj": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_cg1": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_ug1": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_cg2": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_ug2": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_c01": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_c02": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_c03": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_c04": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_c05": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_c06": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_c07": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_c08": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_c09": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_u01": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_u02": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_u03": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_u04": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_u05": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_u06": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_u07": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_u08": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "wet_pc_u09": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "for_pc_cse": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "for_pc_use": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "crp_pc_cse": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "crp_pc_use": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pst_pc_cse": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pst_pc_use": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "ire_pc_cse": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "ire_pc_use": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "gla_pc_cse": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "gla_pc_use": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "prm_pc_cse": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "prm_pc_use": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pac_pc_cse": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pac_pc_use": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "tbi_cl_cmj": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "tec_cl_cmj": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "fmh_cl_cmj": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "fec_cl_cmj": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "cly_pc_cav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "cly_pc_uav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "slt_pc_cav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "slt_pc_uav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "snd_pc_cav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "snd_pc_uav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "soc_th_cav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "soc_th_uav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "swc_pc_cyr": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "swc_pc_uyr": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "swc_pc_c01": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "swc_pc_c02": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "swc_pc_c03": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "swc_pc_c04": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "swc_pc_c05": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "swc_pc_c06": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "swc_pc_c07": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "swc_pc_c08": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "swc_pc_c09": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "swc_pc_c10": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "swc_pc_c11": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "swc_pc_c12": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "lit_cl_cmj": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "kar_pc_cse": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "kar_pc_use": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "ero_kh_cav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "ero_kh_uav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pop_ct_csu": {
+      "dtype": "float64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "pop_ct_usu": {
+      "dtype": "float64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "ppd_pk_cav": {
+      "dtype": "float64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "ppd_pk_uav": {
+      "dtype": "float64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "urb_pc_cse": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "urb_pc_use": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "nli_ix_cav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "nli_ix_uav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "rdd_mk_cav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "rdd_mk_uav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "hft_ix_c93": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "hft_ix_u93": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "hft_ix_c09": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "hft_ix_u09": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "gad_id_cmj": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "gdp_ud_cav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "gdp_ud_csu": {
+      "dtype": "int64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "gdp_ud_usu": {
+      "dtype": "int64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "hdi_ix_cav": {
+      "dtype": "int32",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "geometry_reversed_for_sampling": {
+      "dtype": "bool",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "orientation_unverified": {
+      "dtype": "bool",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "upstream_elevation_m": {
+      "dtype": "float64",
+      "null_count": 1313,
+      "unit": "m EGM2008",
+      "source": "GLO-30 DSM sampled endpoint"
+    },
+    "downstream_elevation_m": {
+      "dtype": "float64",
+      "null_count": 1321,
+      "unit": "m EGM2008",
+      "source": "GLO-30 DSM sampled endpoint"
+    },
+    "elevation_drop_m": {
+      "dtype": "float64",
+      "null_count": 1351,
+      "unit": "m",
+      "meaning": "signed surface elevation difference, not hydraulic head"
+    },
+    "slope": {
+      "dtype": "float64",
+      "null_count": 1351,
+      "unit": "m/m",
+      "meaning": "signed endpoint drop / source length"
+    },
+    "dem_sample_fraction": {
+      "dtype": "float64",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "terrain_min_m": {
+      "dtype": "float64",
+      "null_count": 1281,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "terrain_max_m": {
+      "dtype": "float64",
+      "null_count": 1281,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "terrain_mean_m": {
+      "dtype": "float64",
+      "null_count": 1281,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "terrain_std_m": {
+      "dtype": "float64",
+      "null_count": 1281,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "terrain_evidence": {
+      "dtype": "str",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "negative_drop_flag": {
+      "dtype": "bool",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    },
+    "suitability_validated": {
+      "dtype": "bool",
+      "null_count": 0,
+      "definition": "Preserved source field or processing flag; consult README and RiverATLAS catalog"
+    }
+  },
+  "candidate_contract": {
+    "status": "No validated hydropower candidates generated",
+    "required_future_fields": [
+      "candidate_id",
+      "segment_id",
+      "intake_geometry",
+      "tailrace_geometry",
+      "verified_head_m",
+      "design_discharge_m3s",
+      "evidence_sources",
+      "constraint_review",
+      "uncertainty",
+      "review_status"
+    ]
+  }
+}

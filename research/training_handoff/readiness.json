@@ -1,0 +1,848 @@
+{
+  "counts": {
+    "graphs": 169,
+    "rows": 22450,
+    "labeled_graph_rows": 21169,
+    "finite_target_values": 59198,
+    "observed_discharge_rows": 0,
+    "verified_plant_rows": 0
+  },
+  "graph_errors": [],
+  "source_checks": [
+    {
+      "key": "boundary/metadata.json",
+      "checksum_matches": true
+    },
+    {
+      "key": "boundary/nepal.geojson",
+      "checksum_matches": true
+    },
+    {
+      "key": "hydrorivers/HydroRIVERS_v10_as_shp.zip",
+      "checksum_matches": true
+    },
+    {
+      "key": "hydrobasins/hybas_as_lev06_v1c.dbf",
+      "checksum_matches": true
+    },
+    {
+      "key": "hydrobasins/hybas_as_lev06_v1c.prj",
+      "checksum_matches": true
+    },
+    {
+      "key": "hydrobasins/hybas_as_lev06_v1c.shp",
+      "checksum_matches": true
+    },
+    {
+      "key": "hydrobasins/hybas_as_lev06_v1c.shx",
+      "checksum_matches": true
+    },
+    {
+      "key": "hydrobasins/hybas_as_lev08_v1c.dbf",
+      "checksum_matches": true
+    },
+    {
+      "key": "hydrobasins/hybas_as_lev08_v1c.prj",
+      "checksum_matches": true
+    },
+    {
+      "key": "hydrobasins/hybas_as_lev08_v1c.shp",
+      "checksum_matches": true
+    },
+    {
+      "key": "hydrobasins/hybas_as_lev08_v1c.shx",
+      "checksum_matches": true
+    },
+    {
+      "key": "hydrobasins/hybas_as_lev12_v1c.dbf",
+      "checksum_matches": true
+    },
+    {
+      "key": "hydrobasins/hybas_as_lev12_v1c.prj",
+      "checksum_matches": true
+    },
+    {
+      "key": "hydrobasins/hybas_as_lev12_v1c.shp",
+      "checksum_matches": true
+    },
+    {
+      "key": "hydrobasins/hybas_as_lev12_v1c.shx",
+      "checksum_matches": true
+    },
+    {
+      "key": "riveratlas/RiverATLAS_v10_as.dbf",
+      "checksum_matches": true
+    },
+    {
+      "key": "riveratlas/RiverATLAS_v10_as.prj",
+      "checksum_matches": true
+    },
+    {
+      "key": "riveratlas/RiverATLAS_v10_as.shp",
+      "checksum_matches": true
+    },
+    {
+      "key": "riveratlas/RiverATLAS_v10_as.shx",
+      "checksum_matches": true
+    },
+    {
+      "key": "dhm/updated_locations.pdf",
+      "checksum_matches": true
+    },
+    {
+      "key": "dhm/published_2023.pdf",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N26_00_E084_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N26_00_E085_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N26_00_E086_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N26_00_E087_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N26_00_E088_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N27_00_E081_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N27_00_E082_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N27_00_E083_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N27_00_E084_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N27_00_E085_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N27_00_E086_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N27_00_E087_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N27_00_E088_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N28_00_E080_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N28_00_E081_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N28_00_E082_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N28_00_E083_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N28_00_E084_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N28_00_E085_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N28_00_E086_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N29_00_E080_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N29_00_E081_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N29_00_E082_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N29_00_E083_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N29_00_E084_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N30_00_E080_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N30_00_E081_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dem/Copernicus_DSM_COG_10_N30_00_E082_00_DEM.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "dhm/water_quality.html",
+      "checksum_matches": true
+    },
+    {
+      "key": "dhm/sediment.html",
+      "checksum_matches": true
+    },
+    {
+      "key": "dhm/procurement.pdf",
+      "checksum_matches": true
+    },
+    {
+      "key": "copernicus_dem/license.html",
+      "checksum_matches": true
+    },
+    {
+      "key": "flow/api_documentation.html",
+      "checksum_matches": true
+    },
+    {
+      "key": "reused/glohydrores.csv",
+      "checksum_matches": true
+    },
+    {
+      "key": "flow/HS-MAHAKALI.json",
+      "checksum_matches": true
+    },
+    {
+      "key": "flow/HS-KARNALI.json",
+      "checksum_matches": true
+    },
+    {
+      "key": "flow/HS-GANDAKI_NARAYANI.json",
+      "checksum_matches": true
+    },
+    {
+      "key": "flow/HS-KOSHI.json",
+      "checksum_matches": true
+    },
+    {
+      "key": "flow/HS-BAGMATI.json",
+      "checksum_matches": true
+    },
+    {
+      "key": "flow/HS-WEST_RAPTI.json",
+      "checksum_matches": true
+    },
+    {
+      "key": "flow/HS-BABAI.json",
+      "checksum_matches": true
+    },
+    {
+      "key": "flow/HS-KAMALA.json",
+      "checksum_matches": true
+    },
+    {
+      "key": "flow/HS-KANKAI.json",
+      "checksum_matches": true
+    },
+    {
+      "key": "doed/operating_over_1mw.html",
+      "checksum_matches": true
+    },
+    {
+      "key": "doed/government_studied.html",
+      "checksum_matches": true
+    },
+    {
+      "key": "riveratlas/documentation.pdf",
+      "checksum_matches": true
+    },
+    {
+      "key": "doed/generation_license_applications.html",
+      "checksum_matches": true
+    },
+    {
+      "key": "riveratlas/attribute_catalog.pdf",
+      "checksum_matches": true
+    },
+    {
+      "key": "glofas_static/uparea_glofas_v4_0.nc",
+      "checksum_matches": true
+    },
+    {
+      "key": "glofas_static/ldd_glofas_v4_0.nc",
+      "checksum_matches": true
+    },
+    {
+      "key": "training_discovery/sentinel_catalog.json",
+      "checksum_matches": true
+    },
+    {
+      "key": "training_discovery/worldcover_collection.json",
+      "checksum_matches": true
+    },
+    {
+      "key": "training_discovery/geofabrik_nepal.html",
+      "checksum_matches": true
+    },
+    {
+      "key": "infrastructure/nepal-261101.osm.pbf",
+      "checksum_matches": true
+    },
+    {
+      "key": "sentinel2_pilot/S2C_MSIL2A_20251122T045131_R076_T45RVM_20251122T083010_B03.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "sentinel2_pilot/S2C_MSIL2A_20251122T045131_R076_T45RVM_20251122T083010_B04.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "sentinel2_pilot/S2C_MSIL2A_20251122T045131_R076_T45RVM_20251122T083010_B08.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "sentinel2_pilot/S2C_MSIL2A_20251122T045131_R076_T45RVM_20251122T083010_SCL.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "landcover/worldcover_item.json",
+      "checksum_matches": true
+    },
+    {
+      "key": "landcover/ESA_WorldCover_10m_2021_v200_N27E087_Map.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "reference_flow/263295.json",
+      "checksum_matches": true
+    },
+    {
+      "key": "reference_flow/Karnali_Data_NHESS.csv",
+      "checksum_matches": true
+    },
+    {
+      "key": "reference_flow/15258773.json",
+      "checksum_matches": true
+    },
+    {
+      "key": "reference_flow/ghsa_v2504.zip",
+      "checksum_matches": true
+    },
+    {
+      "key": "project_documents/kaligandaki_worldbank_2013.pdf",
+      "checksum_matches": true
+    },
+    {
+      "key": "fabdem/N27E085_FABDEM_V1-2.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "fabdem/N27E086_FABDEM_V1-2.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "fabdem/N27E087_FABDEM_V1-2.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "fabdem/N28E085_FABDEM_V1-2.tif",
+      "checksum_matches": true
+    },
+    {
+      "key": "fabdem/N28E086_FABDEM_V1-2.tif",
+      "checksum_matches": true
+    }
+  ],
+  "source_integrity_pass": true,
+  "split_status": {
+    "dataset_type": "exploratory_proxy",
+    "created": "2026-11-30T07:38:03.468482Z",
+    "split_strategy": "geographic_basin_stratified",
+    "seed": 42,
+    "val_fraction": 0.15,
+    "test_fraction": 0.15,
+    "train_basins": [
+      "HS-GANDAKI_NARAYANI",
+      "HS-MAHAKALI",
+      "HS-BABAI",
+      "HS-KANKAI",
+      "HS-OTHER-40869492",
+      "HS-OTHER-40892169",
+      "HS-OTHER-40889701",
+      "HS-OTHER-40831403",
+      "HS-OTHER-40831402",
+      "HS-OTHER-40744691",
+      "HS-OTHER-40891643",
+      "HS-OTHER-40891644",
+      "HS-OTHER-40830869",
+      "HS-OTHER-40825402",
+      "HS-OTHER-40879601",
+      "HS-OTHER-40822626",
+      "HS-OTHER-40739911",
+      "HS-OTHER-40779579",
+      "HS-OTHER-40883721",
+      "HS-OTHER-40827578",
+      "HS-OTHER-40877299",
+      "HS-OTHER-40865228",
+      "HS-OTHER-40855584",
+      "HS-OTHER-40879600",
+      "HS-OTHER-40864998",
+      "HS-OTHER-40876091",
+      "HS-OTHER-40869224",
+      "HS-OTHER-40825938",
+      "HS-OTHER-40811436",
+      "HS-OTHER-40889473",
+      "HS-OTHER-40748698",
+      "HS-OTHER-40798894",
+      "HS-OTHER-40795910",
+      "HS-OTHER-40792401",
+      "HS-OTHER-40754521",
+      "HS-OTHER-40803216",
+      "HS-OTHER-40801153",
+      "HS-OTHER-40864230",
+      "HS-OTHER-40828103",
+      "HS-OTHER-40805992",
+      "HS-OTHER-40805990",
+      "HS-OTHER-40811435",
+      "HS-OTHER-40810080",
+      "HS-OTHER-40824837",
+      "HS-OTHER-40823145",
+      "HS-OTHER-40825404",
+      "HS-OTHER-40804046",
+      "HS-OTHER-40859126",
+      "HS-OTHER-40882955",
+      "HS-OTHER-40866004",
+      "HS-OTHER-40880091",
+      "HS-OTHER-40884651",
+      "HS-OTHER-40889968",
+      "HS-OTHER-40889469",
+      "HS-OTHER-40889966",
+      "HS-OTHER-40890469",
+      "HS-OTHER-40895733"
+    ],
+    "val_basins": [
+      "HS-KARNALI",
+      "HS-WEST_RAPTI",
+      "HS-OTHER-40764494",
+      "HS-OTHER-40833325",
+      "HS-OTHER-40831135",
+      "HS-OTHER-40785185",
+      "HS-OTHER-40882454",
+      "HS-OTHER-40876582",
+      "HS-OTHER-40878074",
+      "HS-OTHER-40892429",
+      "HS-OTHER-40885114",
+      "HS-OTHER-40871243",
+      "HS-OTHER-40868187",
+      "HS-OTHER-40754522",
+      "HS-OTHER-40889702",
+      "HS-OTHER-40833847",
+      "HS-OTHER-40857353",
+      "HS-OTHER-40890472",
+      "HS-OTHER-40880605",
+      "HS-OTHER-40746991",
+      "HS-OTHER-40885821",
+      "HS-OTHER-40764495",
+      "HS-OTHER-40867051",
+      "HS-OTHER-40801151",
+      "HS-OTHER-40890471",
+      "HS-OTHER-40865229",
+      "HS-OTHER-40882956",
+      "HS-OTHER-40835524",
+      "HS-OTHER-40857623",
+      "HS-OTHER-40804044",
+      "HS-OTHER-40748699",
+      "HS-OTHER-40798396",
+      "HS-OTHER-40782311",
+      "HS-OTHER-40789741",
+      "HS-OTHER-40766102",
+      "HS-OTHER-40802133",
+      "HS-OTHER-40864494",
+      "HS-OTHER-40856576",
+      "HS-OTHER-40835525",
+      "HS-OTHER-40807368",
+      "HS-OTHER-40815863",
+      "HS-OTHER-40810081",
+      "HS-OTHER-40810078",
+      "HS-OTHER-40824836",
+      "HS-OTHER-40825661",
+      "HS-OTHER-40825936",
+      "HS-OTHER-40808697",
+      "HS-OTHER-40859905",
+      "HS-OTHER-40869728",
+      "HS-OTHER-40864736",
+      "HS-OTHER-40871240",
+      "HS-OTHER-40883720",
+      "HS-OTHER-40889696",
+      "HS-OTHER-40889472",
+      "HS-OTHER-40889964",
+      "HS-OTHER-40892428"
+    ],
+    "test_basins": [
+      "HS-KOSHI",
+      "HS-BAGMATI",
+      "HS-KAMALA",
+      "HS-OTHER-40892964",
+      "HS-OTHER-40749730",
+      "HS-OTHER-40855583",
+      "HS-OTHER-40896941",
+      "HS-OTHER-40889967",
+      "HS-OTHER-40886583",
+      "HS-OTHER-40856575",
+      "HS-OTHER-40853457",
+      "HS-OTHER-40828106",
+      "HS-OTHER-40864493",
+      "HS-OTHER-40882457",
+      "HS-OTHER-40824247",
+      "HS-OTHER-40889971",
+      "HS-OTHER-40826522",
+      "HS-OTHER-40859127",
+      "HS-OTHER-40827579",
+      "HS-OTHER-40781805",
+      "HS-OTHER-40825941",
+      "HS-OTHER-40836324",
+      "HS-OTHER-40889970",
+      "HS-OTHER-40789742",
+      "HS-OTHER-40866786",
+      "HS-OTHER-40798393",
+      "HS-OTHER-40825405",
+      "HS-OTHER-40831973",
+      "HS-OTHER-40893207",
+      "HS-OTHER-40744693",
+      "HS-OTHER-40752131",
+      "HS-OTHER-40795054",
+      "HS-OTHER-40785184",
+      "HS-OTHER-40740551",
+      "HS-OTHER-40780434",
+      "HS-OTHER-40801155",
+      "HS-OTHER-40864231",
+      "HS-OTHER-40826523",
+      "HS-OTHER-40844215",
+      "HS-OTHER-40808440",
+      "HS-OTHER-40812005",
+      "HS-OTHER-40810079",
+      "HS-OTHER-40816915",
+      "HS-OTHER-40824248",
+      "HS-OTHER-40825660",
+      "HS-OTHER-40803766",
+      "HS-OTHER-40861194",
+      "HS-OTHER-40853458",
+      "HS-OTHER-40869495",
+      "HS-OTHER-40879598",
+      "HS-OTHER-40870449",
+      "HS-OTHER-40883482",
+      "HS-OTHER-40887988",
+      "HS-OTHER-40885822",
+      "HS-OTHER-40889474",
+      "HS-OTHER-40892427"
+    ],
+    "split_stats": {
+      "train": {
+        "basins": 57,
+        "total_reaches": 8732,
+        "head_targets": 8482,
+        "power_targets": 8482,
+        "suitability_targets": 6449,
+        "any_target": 8482
+      },
+      "val": {
+        "basins": 56,
+        "total_reaches": 6543,
+        "head_targets": 6543,
+        "power_targets": 6543,
+        "suitability_targets": 5778,
+        "any_target": 6543
+      },
+      "test": {
+        "basins": 56,
+        "total_reaches": 7175,
+        "head_targets": 6144,
+        "power_targets": 6144,
+        "suitability_targets": 4633,
+        "any_target": 6144
+      }
+    },
+    "edge_violations": 0,
+    "graph_isolation": true,
+    "target_coverage": {
+      "head": {
+        "train": {
+          "basins": 57,
+          "total_reaches": 8732,
+          "head_targets": 8482,
+          "power_targets": 8482,
+          "suitability_targets": 6449,
+          "any_target": 8482
+        },
+        "val": {
+          "basins": 56,
+          "total_reaches": 6543,
+          "head_targets": 6543,
+          "power_targets": 6543,
+          "suitability_targets": 5778,
+          "any_target": 6543
+        },
+        "test": {
+          "basins": 56,
+          "total_reaches": 7175,
+          "head_targets": 6144,
+          "power_targets": 6144,
+          "suitability_targets": 4633,
+          "any_target": 6144
+        }
+      },
+      "power": {
+        "train": {
+          "basins": 57,
+          "total_reaches": 8732,
+          "head_targets": 8482,
+          "power_targets": 8482,
+          "suitability_targets": 6449,
+          "any_target": 8482
+        },
+        "val": {
+          "basins": 56,
+          "total_reaches": 6543,
+          "head_targets": 6543,
+          "power_targets": 6543,
+          "suitability_targets": 5778,
+          "any_target": 6543
+        },
+        "test": {
+          "basins": 56,
+          "total_reaches": 7175,
+          "head_targets": 6144,
+          "power_targets": 6144,
+          "suitability_targets": 4633,
+          "any_target": 6144
+        }
+      },
+      "suitability": {
+        "train": {
+          "basins": 57,
+          "total_reaches": 8732,
+          "head_targets": 8482,
+          "power_targets": 8482,
+          "suitability_targets": 6449,
+          "any_target": 8482
+        },
+        "val": {
+          "basins": 56,
+          "total_reaches": 6543,
+          "head_targets": 6543,
+          "power_targets": 6543,
+          "suitability_targets": 5778,
+          "any_target": 6543
+        },
+        "test": {
+          "basins": 56,
+          "total_reaches": 7175,
+          "head_targets": 6144,
+          "power_targets": 6144,
+          "suitability_targets": 4633,
+          "any_target": 6144
+        }
+      }
+    }
+  },
+  "training_executed": false,
+  "ready_for_training": false,
+  "decision": "Manual scientific review required; do not infer readiness from counts",
+  "blockers": [
+    "Independent target semantics and per-target geographic coverage require review",
+    "Validated head/design-flow references and measured discharge are required for physics validation",
+    "Imagery labels and independent width references are required for CV evaluation"
+  ],
+  "graph_hashes": {
+    "HS-BABAI.npz": "155686ba90c9f28746a8f7c095f020325ec585f0886168630b58239da60bdb38",
+    "HS-BAGMATI.npz": "1a7b5d689059bd66fba35ae7b0225aa4e8f851cfa6ce05035a2aa219d5134efc",
+    "HS-GANDAKI_NARAYANI.npz": "18fbe9d289b8b79d6ed84da57c4075c6e3c7fd775f1039cb8cf51477e0ad7a45",
+    "HS-KAMALA.npz": "322f18c327edc939b8f5df74faba258a1dc5a8ba7c8d2f739e4514e0f52bbc7c",
+    "HS-KANKAI.npz": "923a42ec24b36ab26e6ed9293eca395f8444942504b95c3ad55ed75f970f04e8",
+    "HS-KARNALI.npz": "9e2cc9bd5f890fa19b2744ec297ff1543110546924ee186f81b212e4ac2618db",
+    "HS-KOSHI.npz": "40e94a115ec9099afef9ef6d61b4ea6d3d2f77b75a317bcad71c41bba3b6b680",
+    "HS-MAHAKALI.npz": "556c3d5d9dd68cc8c0c8322d7f4e1ce58df000a94fe57325c57ccba7001e7e45",
+    "HS-OTHER-40739911.npz": "40ae3041ee2f169954b313c090cc12a41c1deffe0d55b631b612167a626b009e",
+    "HS-OTHER-40740551.npz": "a5df46cb183c2f60edbb4a8757746c1607d4f74d4798e44022cfdedd4d8f9c8f",
+    "HS-OTHER-40744691.npz": "7f823401da6bcf59e0efd8edd5dd6bc3c3a51e374bdb105e750bc9c9e5ddf884",
+    "HS-OTHER-40744693.npz": "1a96fe40b394cdb144fc921260d2283ddf46f167fa72b74444671d17ecf53d63",
+    "HS-OTHER-40746991.npz": "a6b0997807a2324dcf6c9ff37a58d8a2101126762ae2fd1a61968830aeef2e37",
+    "HS-OTHER-40748698.npz": "6e9751b78f3e6dab335b02d5677af5c6a18d09fbeb3a34dbc4b463e45d64ae7c",
+    "HS-OTHER-40748699.npz": "32c10afd4bb0824ebb0b7b8de6f4b6921f911ef110887036e5aaed65c5d7e00d",
+    "HS-OTHER-40749730.npz": "4e705cd4fba795d9db74c850f6971f4c84361e5c63e7e0d28530e52873c09775",
+    "HS-OTHER-40752131.npz": "b0906f4f99d51f193334f0860d2804e8cff25c37dacf527ed71be3345b23692c",
+    "HS-OTHER-40754521.npz": "1d6efe32ef3ef21ec084324644f7d828dac78cb3c0114cf64536b059a46d7023",
+    "HS-OTHER-40754522.npz": "95bc79e3c2c9da54971e58e4e20bcf58b690a85dc56b0eea51394ab2380e22cb",
+    "HS-OTHER-40764494.npz": "e8ce2e01bafe35dcbaa56456a9dc959c98207bdf646b9d9ed496d6aed8789375",
+    "HS-OTHER-40764495.npz": "53c321e0a82753ad09684cc90bc4a1d66b9453cb5161454963c9427beeea499f",
+    "HS-OTHER-40766102.npz": "634b4a5901b1a89b3c36f8841fbf8879b69337ffa95a4e54f56c8c7071b922bd",
+    "HS-OTHER-40779579.npz": "2ff9212ed304d74f8b9bddfd00cc121e6984178317dfd207c24727ffad90d2a4",
+    "HS-OTHER-40780434.npz": "6d009b2e0313e5e88d214123e70516bd66dd4383af7c29f13003afeca80e76c9",
+    "HS-OTHER-40781805.npz": "4b193d3df1b5b01ae1707d85ca7e177e3794fba7f6178882235f16c39ab55dbe",
+    "HS-OTHER-40782311.npz": "f12951f263bd1090672f31ac274f5410a92a6943c6e655c6cf059ab35760fc7b",
+    "HS-OTHER-40785184.npz": "d283d39c00e4a3e2dc74e80b96df0b1efee2bfc5beae4d0d4b81631f03117291",
+    "HS-OTHER-40785185.npz": "7c3ea4bdf07825cb6f39b9f183558326d71604546e1e71e66e57681512660bea",
+    "HS-OTHER-40789741.npz": "14908d02d0ed28af18bdd89d9910d51d42b752fe7bc8fe8a9713462c25d30cb0",
+    "HS-OTHER-40789742.npz": "b656f868cc3d6737a5aea385bc380a636e9b06f1eddd15adc76426e301ac22ce",
+    "HS-OTHER-40792401.npz": "bce4d58907425055b3eb07d3f1be50d671894508758479f15fa8be367438224a",
+    "HS-OTHER-40795054.npz": "fa157ca6f0d4d5712e279bd71621179950ef6299c76ac15608e43c53d99cb77f",
+    "HS-OTHER-40795910.npz": "857e78f3e58e8d3967438e79b682100052b03af23106ba0b7c919f54b0459ee3",
+    "HS-OTHER-40798393.npz": "887347bb041c8353d15dbae5004c088ca781875be607282cfa1069d25d05e203",
+    "HS-OTHER-40798396.npz": "b25c32e2a54970b0590f3eba3cb699ca3cb8ee33ae201fdba102f0fb0c8b2553",
+    "HS-OTHER-40798894.npz": "2ef1ed58b7be040d1d910b93e79b36acc5307800849ea255e13e4608144ede5c",
+    "HS-OTHER-40801151.npz": "6a14dbe32348e014a5391e98859ff5bd526d7baa2a4c489a564d717e05bbbe35",
+    "HS-OTHER-40801153.npz": "8c3e01ee2edd5496017c52cd038dacca90e01979942d0bd3790f608af5652ed4",
+    "HS-OTHER-40801155.npz": "9c7ea90d13a8fe8088c208e4fe610ebac846ee8865c6726a53b1d7f33cc35c4e",
+    "HS-OTHER-40802133.npz": "969e0698de60dedddc1bf5ae51cb9268c5467ac3e09f6287abcf1fef24b7997d",
+    "HS-OTHER-40803216.npz": "fb8e81fe4aa9a1fb5448f6284bd9a4a5c14db15ca81deb5f51ca3bfdd5067d3b",
+    "HS-OTHER-40803766.npz": "86a0720e6184f368926bc07f2c0921a96d4882ccec66b5a21404166c49fc5c91",
+    "HS-OTHER-40804044.npz": "b82a7b0b760daddf1c021d8a319dacab5ec15ad5a48b521f55479a349218be78",
+    "HS-OTHER-40804046.npz": "dd042a440d1a5c1be8123b49e8427a8aec7c5eed7c6a76ad43bbcd2ece84f690",
+    "HS-OTHER-40805990.npz": "f4df2e2af9b07feac4a285c91aaf5647d7ff7f5d27f7a1514d613628ffdd808c",
+    "HS-OTHER-40805992.npz": "ab1d6d2d11a9ed6876484c92465506cdac4f8818deb24ccbf823a13cf996fda1",
+    "HS-OTHER-40807368.npz": "104b1b74f2ac77299b1506ca7fa7f54e89a84f7882724f8c62ff521670ba5338",
+    "HS-OTHER-40808440.npz": "da627e8e5899c2e6ebc14027909c5f3b43599a18b8d2aa5bd4cebbf4829e98f6",
+    "HS-OTHER-40808697.npz": "41611838d11fdd3849034d985f8d272461fe659f1d736b328cdbdb8b491e64f3",
+    "HS-OTHER-40810078.npz": "b518c7e58cc8ccfaa09ec3285551ae0f748546cfd43f4ea1997d9f6d924de092",
+    "HS-OTHER-40810079.npz": "4f206615989b790cad5794dc1728c60348216862516662be4641c10db2aefe31",
+    "HS-OTHER-40810080.npz": "21ab93fd19e3e9c6e70a91269f96109ea2a93c82240307133492098d1e14733d",
+    "HS-OTHER-40810081.npz": "34746d5e5db3c806bcb3d9cace6cd8469755114fd762561b53110464aaf4571d",
+    "HS-OTHER-40811435.npz": "afa4a5b059271fccc0e1c7e0ea44143701c9f8b57d76eb8fdd4c22086f7e6317",
+    "HS-OTHER-40811436.npz": "f2be2733dbb5b93bca0e162074615d3bdfebb4feb7b1915c9ceb587167f1e07a",
+    "HS-OTHER-40812005.npz": "f707dea5ef34b0c9bfbdae1641ac381a10b1e5c59b4aa52fa92ec3cbaf1d14db",
+    "HS-OTHER-40815863.npz": "4a57e5fac7cd9ddda1be852ed9c0ab6ee97bd9936a2cc5e8feeea2a704f3d180",
+    "HS-OTHER-40816915.npz": "b510d98707d71eebba59a5fb3cb1ad1e2967d63e3eb0aeed3824f7202f4c100a",
+    "HS-OTHER-40822626.npz": "9d251054881a302f4d944637ae795137bee0d10981cb5fda8232745cea1875ce",
+    "HS-OTHER-40823145.npz": "2cb025d414645ed25ee2559413cd0f748b14233b5eb65740412d6bd9b6166b5e",
+    "HS-OTHER-40824247.npz": "c83ead47e7613350f650fa30c8c203a1591006b42ada3f2beb8b89ccd6722637",
+    "HS-OTHER-40824248.npz": "25d11f14c2ab5bc4af05b83106ebcdc42c06d4f3ed9224c6d3201655d672ec79",
+    "HS-OTHER-40824836.npz": "6115b04124bc39deff355bca53ededd25e64f77719d9e14dba4bb2811d90146f",
+    "HS-OTHER-40824837.npz": "c50258771f1223538e5310e70f6128b32222ce56f969899371c831ec6b6ed958",
+    "HS-OTHER-40825402.npz": "e32b04ab0d1c37a7093d4cd51177c28cae5740bcc8e2109b55d614a0354ecc19",
+    "HS-OTHER-40825404.npz": "bbe6aea2aacdaa7dd61d4ac9f97b1e59b989136f1f27bc9454bf6831ce6483d8",
+    "HS-OTHER-40825405.npz": "82615d3fb398ce7614be1ee42603980acddee1cfecfbf17e348eb61ef54c2e46",
+    "HS-OTHER-40825660.npz": "0ac769ba7154b95e019b969b8f015ec9a3ef1544651652d183b5a9cf7541e424",
+    "HS-OTHER-40825661.npz": "2a4dd53481a3a0627216162c93b5be2830051839beda8d78faef2fa26610cf71",
+    "HS-OTHER-40825936.npz": "5ae28a740ed2b3a753a03be56c4fabe7e31034862c7cc7acb05ddc1c5e67e919",
+    "HS-OTHER-40825938.npz": "0701a8e0afd669bc7155dce2a8c0f4b6870fc087e8110789fcbfae42517c811d",
+    "HS-OTHER-40825941.npz": "92b07ef8402ad84139f7922d18b788b8264e29f14af221ab97d32495a8832cd9",
+    "HS-OTHER-40826522.npz": "72c530abb6af3c6e62017346a4d29358728ac0f59b31b3a6ee9a20dd889b74e5",
+    "HS-OTHER-40826523.npz": "fa4bdde7984b38d6d98820ac423097e095f288bc284c12c31ad4cb437481e35e",
+    "HS-OTHER-40827578.npz": "1e94c500f2840994c490d9afdbb49a98e66dbcbc7dfbe738ea9dd8720cdea82d",
+    "HS-OTHER-40827579.npz": "0406423f8ed1e1708fd6eecd464b75eb4d3ec94496e3ee7eb7adeba5e7017313",
+    "HS-OTHER-40828103.npz": "52270d3db9a64e6a86733f5f76973a2f4fd56c974cdfb6570e8eeb1ab98b5348",
+    "HS-OTHER-40828106.npz": "beaed0ac1820b12b144976af6a0dda3367c242d1c64fba479390aa1aef85d18c",
+    "HS-OTHER-40830869.npz": "2cb334cb78fe2956cefb0798803d488a3fcb507a96a78a32a45171610ff6245a",
+    "HS-OTHER-40831135.npz": "80214f85d0a551af9bec5749a721dd8c9b45146a6795d65136fb934cdb449a00",
+    "HS-OTHER-40831402.npz": "f8d76cde660c56db1283882dc4dce46a9505caa121a8fefb9678273b61295168",
+    "HS-OTHER-40831403.npz": "e0fc905b491f18401d6a4ab27980d5f7acf16af6c02d771468cca00e080f6635",
+    "HS-OTHER-40831973.npz": "c42476a8e138cfcb6730a4ffe2491127a43f87a9169fd7f64c25d092f4cfc2fc",
+    "HS-OTHER-40833325.npz": "2ca9f0d68eb91b93fa35b5c3ca79afda37fa7ed97d62989ddd1de78e28beaef5",
+    "HS-OTHER-40833847.npz": "e7b34f81d51a3bc02eb627f2da60a053af14d0a3280ead8ac371d1ef974ba22b",
+    "HS-OTHER-40835524.npz": "1b8c785867c79742ca92c9b98205642f200c56c8e143795b84a21323c58321a1",
+    "HS-OTHER-40835525.npz": "d8897d0c6952ae60b8c71982a8d9ca8aab12d461629ffc9384278c97ca33d2d5",
+    "HS-OTHER-40836324.npz": "43798dd59306d478d1f71dfaeb29001188f5b9c3d86bd721d9ccbf3084ba23df",
+    "HS-OTHER-40844215.npz": "4c994f731337ad4aaaf2f89b371493e2abc8cd37dba5a753e8b43d95ab2d1b48",
+    "HS-OTHER-40853457.npz": "67ebd1cc6c01383be6dd8139c477cd7d14080509d05f45fde9c5c766de7c078c",
+    "HS-OTHER-40853458.npz": "65c9a90a90f1c25947429a9d8ec62c85f22b10a82c6bd20ba4b76578514f356b",
+    "HS-OTHER-40855583.npz": "17b9d2490aea759b94fa3a49fbd01d85c5d5d95c243cd3eb4ba398d96a79a86a",
+    "HS-OTHER-40855584.npz": "c23ec12bd42178656a96f8da706964a1aba96e79d50d9b635f71033d8b206bb7",
+    "HS-OTHER-40856575.npz": "546fb01fe82f99cc35eb0140392fbc4a7b0469dfeeade29354ad88683531a192",
+    "HS-OTHER-40856576.npz": "5074e872fcb0e8adc2edeb464d2234665879fc1308ca8935deeca533d6323e2f",
+    "HS-OTHER-40857353.npz": "a7933e4d06dc8570e3cad213c1e0c188b7339371d2db6d9a0362db28bfa516d2",
+    "HS-OTHER-40857623.npz": "9b7924716cc4cf5ebcb045152b2578e1d865d157f64dd671c8df1856abb52864",
+    "HS-OTHER-40859126.npz": "807b16185794516195bfa906e4344457ec0d5457d339470a854a2a8dbeb203e6",
+    "HS-OTHER-40859127.npz": "03e895972f4bcf001b34a721074a58e35e437a1d98067d8936e6a412b5d34c05",
+    "HS-OTHER-40859905.npz": "097c3de6d4399dd0c5db9f32e7612c03383ec4511128a614e2e9cd5b2b2b8673",
+    "HS-OTHER-40861194.npz": "e5435b59f28d91ff74cae86714a5bec2ceca91b2d59403b536d98f087b36bf16",
+    "HS-OTHER-40864230.npz": "b70c0fc803831393154515c6afafd63f75a7a7a3258d84e625d40f9700b3bbeb",
+    "HS-OTHER-40864231.npz": "43e86e429cce9136fedab8d62ba477df8b78aa6d99bea79b96cb000fc16ae5a9",
+    "HS-OTHER-40864493.npz": "be47deaea62f6091cd6c2cbc7381693e088b62003554a8582862f50a1b1c160d",
+    "HS-OTHER-40864494.npz": "65aeb4206745c70f2bc73df9fc562032f18e85eff96757dd3556c6cedab56c44",
+    "HS-OTHER-40864736.npz": "461bba97da31c0ce16d3593529e210e71deb8fac883a28bb4b769e65b24e536a",
+    "HS-OTHER-40864998.npz": "d8972881a92ce29890e21624bb8454d9ad60bc787742bdb1fb22860aab69386a",
+    "HS-OTHER-40865228.npz": "f46bbc07ba0ba38abfc12c453f0dfc8297c5d3fb5361839227e6a0f058d31f8e",
+    "HS-OTHER-40865229.npz": "13dbf08945c04eaed161e85b7e4ace40676a97c1e9d54afe9fe79f9f8337615b",
+    "HS-OTHER-40866004.npz": "703a0f70900dfe6bc027092267e6d694ce0a497b5f714e9eec89be496f86bd58",
+    "HS-OTHER-40866786.npz": "671cb2a874f74601479eac71d47f66fa8e89c58e379d64a642e85cbb56c934cb",
+    "HS-OTHER-40867051.npz": "a61bc5eab77bc637981bda9e5593d07678568591e4f97d5ba9fdfd32dd3900d5",
+    "HS-OTHER-40868187.npz": "2ede217a299ed5b5c38beb5aad51f0dce0d298c4183e556967564f2fc5071bd5",
+    "HS-OTHER-40869224.npz": "5339e4d5c45e622d3541e460aad4d70f7332125f2e7688c5024fdccbebdb7625",
+    "HS-OTHER-40869492.npz": "0efa18dd68de9111d32ee5a8ad9de505253032e2fa10fc1ed32d3bf0d7362129",
+    "HS-OTHER-40869495.npz": "f2b4e2795ee0c32311e4b7ce2746d2ead7350eae809dc3ad5681800128aea1a2",
+    "HS-OTHER-40869728.npz": "a1418596fe562f206fb15ebedd0098588ab801dcc649437a1d14db30038212f1",
+    "HS-OTHER-40870449.npz": "2df826d84907afe7aa9f303d738fa6ed96ae5273013e620a24a510e657d09ebc",
+    "HS-OTHER-40871240.npz": "9e6f4dc0a6864ba1c27a5fc5d04afdbcaeb53d62478633b0505ff1aa3d573188",
+    "HS-OTHER-40871243.npz": "b45b9eb67f068cfcc5274adb9ed2f713c04757cd892340df8694d7a4f9fd3716",
+    "HS-OTHER-40876091.npz": "e28aa6a3e6fcb770b87a8e06bfea2d848274ec8f0626ce642e83568bc1da7486",
+    "HS-OTHER-40876582.npz": "f3f9076915c0c6282e5184cf6e4a6ded404ed2fb0a842ca0be6485a5ee1bccc9",
+    "HS-OTHER-40877299.npz": "e3f66693a842e8ac0fffa5da8dd64eb4cd9f1ec55c2dd4a93f6e6002f0a04813",
+    "HS-OTHER-40878074.npz": "e5c9dfc9220961eca441285bd5842790b077ac8334265b97cbf3f96fed567a51",
+    "HS-OTHER-40879598.npz": "3b7e9004a158793a6c6fdf32e5611f0df0e14b616cdf7d731ae742cb54af5900",
+    "HS-OTHER-40879600.npz": "bfcac95410ae916a5d4620bcd03ca3ef11a8032161ff4cd3e010fc299fce7946",
+    "HS-OTHER-40879601.npz": "9c92e168cd59dd077ae79d4efeee1787d1a829fec00e93c423b54186cac901af",
+    "HS-OTHER-40880091.npz": "6c84b9b3f01bc7f13e85e103781416523e37954e3838d6f2875bd61892b7cefd",
+    "HS-OTHER-40880605.npz": "5ebe1dfaa9cac10c93b928aab69e033a25f31bedca9640ee10b9c8a2523d7623",
+    "HS-OTHER-40882454.npz": "d904c36091bbd93a8f54d84b91c9fd4b63e36e390b0bd01f4a2ab1b4177f40b2",
+    "HS-OTHER-40882457.npz": "e8ba3243d27529457d5f55666d0202d2196e9c427aca37a7a0193175e3b2ad4f",
+    "HS-OTHER-40882955.npz": "86842c6a60d0cfc87d87fb1ab098a7394866b7b370d5e3a3de45bca40545df34",
+    "HS-OTHER-40882956.npz": "3256f36be2fbb6dea725a4a19be6063020760e113754e81208f96c79d36bd616",
+    "HS-OTHER-40883482.npz": "d9e9b1845e35b258fa503b0d6e2cd71ebdb436cc14b0ff85d319b51f6c08b279",
+    "HS-OTHER-40883720.npz": "566076950cf29ce0b1a5ce53dfe93737cda5d15a69cc27339fb69e7ac7560148",
+    "HS-OTHER-40883721.npz": "1c5f9ea5ce894079523790cdcb0f94afc3f08f1abfc80ef5b9c52fdcf10b3dc6",
+    "HS-OTHER-40884651.npz": "088fed31d299190ee8556b3e677e105a50cef01f886ae5fef73475f2543cfbde",
+    "HS-OTHER-40885114.npz": "758fb2a8efe1d7831d25eebc51f684d8718c28b9a5185cb66205f69828920211",
+    "HS-OTHER-40885821.npz": "e84a24cc05548dadba61c3c92746ba8c56f30adbb6d1ac021b78ee87507f7e5e",
+    "HS-OTHER-40885822.npz": "32cceb00105ef74ce779b74ae84245f14b88d9c817a9cc4125e4197e17b302f9",
+    "HS-OTHER-40886583.npz": "d951f442da98eb4217897ce760af49815532e4bee613aef49e4a61435759565a",
+    "HS-OTHER-40887988.npz": "e25b1f54976df5312aba6f1b9672e18b6848ef3526f583181ca0710ba04ab017",
+    "HS-OTHER-40889469.npz": "7546c272d56b109bca17d59d0f27163f65320d97cf08f5fd49ee1f417ba8d086",
+    "HS-OTHER-40889472.npz": "de0bd09da930b3b524d2e1adc69f30fb745e91015a8736ecf791dfdd801d7fb5",
+    "HS-OTHER-40889473.npz": "b9ef0fb0bddf30a120bbe6c87a7084c4eb38d6c46a22622729086aff09d302ba",
+    "HS-OTHER-40889474.npz": "a00f082be3f7bf0dc44e9c8091e5a99741d12267361fd0d064c048431e11a97b",
+    "HS-OTHER-40889696.npz": "75c00dd05fa9282f00c645491c69277529831850400dec53e5da32ce71e5c52c",
+    "HS-OTHER-40889701.npz": "a980bbd36917fd61a07aa30fd920d008cce74cbec2478508cc158dbebc7aa14b",
+    "HS-OTHER-40889702.npz": "bc535c1bce1cfaad1d6b5789dbddf2bde60beedf8de7a96bf5dc9efa523c1833",
+    "HS-OTHER-40889964.npz": "5700cc54ce3fec20813d36c6b9cef85e90cdb494d0e3f550b40802e0485629ba",
+    "HS-OTHER-40889966.npz": "ed07c34e03d6bd79af58ef8570bfa08532ffe6de1c4f4bff0cc2100d5ebccfa0",
+    "HS-OTHER-40889967.npz": "30eb0e1341b72c672633cb8ca998ea812df45c23ce22f05fe67931bc039d941a",
+    "HS-OTHER-40889968.npz": "6f0a4b89ba8f07e0512f0b880c2c267925f93637b40eb6c36ec19187c72d9517",
+    "HS-OTHER-40889970.npz": "5875170f87ea9ef902dc8dc8189c0bc93817eade97d365034e663017e4586b1c",
+    "HS-OTHER-40889971.npz": "7bc44ed6abe2b7094652ad4dfc0834405607caf6072f9ff975f39dad5fcdec1c",
+    "HS-OTHER-40890469.npz": "980fef7a628f65b1c6c64459f7774c99751412c6075c4b427dcdd5bd062c4fa5",
+    "HS-OTHER-40890471.npz": "5b8d7d11c12ffc6253ddee4ec378a95e9c626da9918a88e5489254e3b5ed8f8b",
+    "HS-OTHER-40890472.npz": "7ff58df507322c5e0203b3fa1dab6859688f31e19f78e6820bfe5d7fa52c1b9b",
+    "HS-OTHER-40891643.npz": "ef299e26a0cab2de99f86095da487b84564fdf2fbdb062d5aea5bcb77d48d425",
+    "HS-OTHER-40891644.npz": "6a459b8ff6cbd2f47851d4782bb9c6cd302b40e1dd1258db3bdbc842af93c93c",
+    "HS-OTHER-40892169.npz": "dca524def80b2b472c72279a2a428ca2615cc508bf18c442720acacf8a319c36",
+    "HS-OTHER-40892427.npz": "b97b68c7f5036fe0c2630196d903d6a77339c56ae1e0ec02300b59908febf676",
+    "HS-OTHER-40892428.npz": "855a98324e0788fec9e9eece45a48687b7ac297bc4c7d8b4ae18a72c3e303ae4",
+    "HS-OTHER-40892429.npz": "1ef81133cf59a67904b465e2764175b8d47881d55ea32eec26d8d0ae973ec2c5",
+    "HS-OTHER-40892964.npz": "ce0c1fbe17205f987ffae768d766172ea0419a3b383624c29f33efd8715d9d33",
+    "HS-OTHER-40893207.npz": "646544cb47c7af30a4c0a20defd4cd08bdb5cddf301f6303c198c7308f845fd2",
+    "HS-OTHER-40895733.npz": "494280813f37836ec9a76ea7f4a13e2a9d9cfb481dff1fc9b5a9c55d48dbd3c0",
+    "HS-OTHER-40896941.npz": "6359a430b3c1207327f6dfb52d7434b33d0094f97aa84a96c95ab391a30b8b14",
+    "HS-WEST_RAPTI.npz": "ff7ab0ec5914a45b97132480048d7d53769cf5cb467b58219b95cf9b0e3c878a"
+  }
+}
