@@ -1,0 +1,328 @@
+{
+  "experiment": "reproduce_archived",
+  "split_record": {
+    "manifest_seed": 42,
+    "train_val_test_basins": [
+      57,
+      56,
+      56
+    ],
+    "dev_basins": 113,
+    "test_basins": 56,
+    "dev_reaches": 15275,
+    "test_reaches": 7175,
+    "dev_labeled": {
+      "head": 15025,
+      "suit": 12227
+    },
+    "test_labeled": {
+      "head": 6144,
+      "suit": 4633
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "basins": [
+          "HS-GANDAKI_NARAYANI"
+        ],
+        "n_basins": 1,
+        "n_reaches": 5886
+      },
+      {
+        "fold": 1,
+        "basins": [
+          "HS-KARNALI"
+        ],
+        "n_basins": 1,
+        "n_reaches": 4907
+      },
+      {
+        "fold": 2,
+        "basins": [
+          "HS-MAHAKALI"
+        ],
+        "n_basins": 1,
+        "n_reaches": 1797
+      },
+      {
+        "fold": 3,
+        "basins": [
+          "HS-OTHER-40746991",
+          "HS-OTHER-40754522",
+          "HS-OTHER-40748698",
+          "HS-OTHER-40754521",
+          "HS-WEST_RAPTI",
+          "HS-OTHER-40785185",
+          "HS-OTHER-40782311",
+          "HS-OTHER-40792401",
+          "HS-OTHER-40801151",
+          "HS-OTHER-40798396",
+          "HS-OTHER-40831135",
+          "HS-OTHER-40833325",
+          "HS-OTHER-40801153",
+          "HS-OTHER-40803216",
+          "HS-OTHER-40822626",
+          "HS-OTHER-40805990",
+          "HS-OTHER-40811436",
+          "HS-OTHER-40807368",
+          "HS-OTHER-40831402",
+          "HS-OTHER-40831403",
+          "HS-OTHER-40830869",
+          "HS-OTHER-40810078",
+          "HS-OTHER-40810081",
+          "HS-OTHER-40815863",
+          "HS-OTHER-40824836",
+          "HS-OTHER-40825404",
+          "HS-OTHER-40825936",
+          "HS-OTHER-40857353",
+          "HS-OTHER-40835524",
+          "HS-OTHER-40855584",
+          "HS-OTHER-40835525",
+          "HS-OTHER-40868187",
+          "HS-OTHER-40878074",
+          "HS-OTHER-40859126",
+          "HS-OTHER-40865229",
+          "HS-OTHER-40864230",
+          "HS-OTHER-40885114",
+          "HS-OTHER-40864736",
+          "HS-OTHER-40880605",
+          "HS-OTHER-40879601",
+          "HS-OTHER-40869728",
+          "HS-OTHER-40876091",
+          "HS-OTHER-40885821",
+          "HS-OTHER-40891643",
+          "HS-OTHER-40879600",
+          "HS-OTHER-40883721",
+          "HS-OTHER-40880091",
+          "HS-OTHER-40890471",
+          "HS-OTHER-40883720",
+          "HS-OTHER-40889469",
+          "HS-OTHER-40889696",
+          "HS-OTHER-40889966",
+          "HS-OTHER-40890469",
+          "HS-OTHER-40892428",
+          "HS-OTHER-40895733"
+        ],
+        "n_basins": 55,
+        "n_reaches": 1343
+      },
+      {
+        "fold": 4,
+        "basins": [
+          "HS-OTHER-40739911",
+          "HS-OTHER-40744691",
+          "HS-OTHER-40764494",
+          "HS-OTHER-40748699",
+          "HS-BABAI",
+          "HS-OTHER-40764495",
+          "HS-OTHER-40766102",
+          "HS-OTHER-40779579",
+          "HS-OTHER-40789741",
+          "HS-OTHER-40795910",
+          "HS-OTHER-40804044",
+          "HS-OTHER-40798894",
+          "HS-OTHER-40802133",
+          "HS-OTHER-40804046",
+          "HS-OTHER-40825402",
+          "HS-OTHER-40805992",
+          "HS-OTHER-40808697",
+          "HS-OTHER-40810080",
+          "HS-OTHER-40811435",
+          "HS-OTHER-40827578",
+          "HS-OTHER-40823145",
+          "HS-OTHER-40825938",
+          "HS-OTHER-40824837",
+          "HS-OTHER-40825661",
+          "HS-OTHER-40869492",
+          "HS-OTHER-40833847",
+          "HS-OTHER-40828103",
+          "HS-OTHER-40871243",
+          "HS-OTHER-40865228",
+          "HS-KANKAI",
+          "HS-OTHER-40864998",
+          "HS-OTHER-40857623",
+          "HS-OTHER-40876582",
+          "HS-OTHER-40867051",
+          "HS-OTHER-40856576",
+          "HS-OTHER-40882454",
+          "HS-OTHER-40859905",
+          "HS-OTHER-40892169",
+          "HS-OTHER-40889701",
+          "HS-OTHER-40891644",
+          "HS-OTHER-40864494",
+          "HS-OTHER-40869224",
+          "HS-OTHER-40866004",
+          "HS-OTHER-40892429",
+          "HS-OTHER-40871240",
+          "HS-OTHER-40877299",
+          "HS-OTHER-40890472",
+          "HS-OTHER-40889702",
+          "HS-OTHER-40882956",
+          "HS-OTHER-40882955",
+          "HS-OTHER-40884651",
+          "HS-OTHER-40889473",
+          "HS-OTHER-40889472",
+          "HS-OTHER-40889964",
+          "HS-OTHER-40889968"
+        ],
+        "n_basins": 55,
+        "n_reaches": 1342
+      }
+    ],
+    "folds_disjoint_dev_test": true,
+    "folds_within_cv": true,
+    "fold_seed": "GroupKFold(n_splits=5) on dev basin_id (seed 42)"
+  },
+  "recomputed_tabular": {
+    "copernicus_gross_head_proxy_m": {
+      "mean": {
+        "mae": 218.56477023234456,
+        "rmse": 287.0189477689362,
+        "bias": 26.73060437268569,
+        "n": 6144
+      },
+      "median": {
+        "mae": 198.55542102269828,
+        "rmse": 297.7245017745908,
+        "bias": -83.51363833931585,
+        "n": 6144
+      },
+      "linear": {
+        "mae": 197.03231598464436,
+        "rmse": 269.1548596687104,
+        "bias": 44.90075920106724,
+        "n": 6144
+      },
+      "ridge": {
+        "mae": 196.95118751785233,
+        "rmse": 269.05727844763254,
+        "bias": 44.8162865827351,
+        "n": 6144
+      },
+      "random_forest": {
+        "mae": 157.87069681446079,
+        "rmse": 228.01549345231552,
+        "bias": 19.744258798508117,
+        "n": 6144
+      }
+    },
+    "theoretical_power_proxy_kw": {
+      "mean": {
+        "mae": 34306.461655009865,
+        "rmse": 111802.94427772913,
+        "bias": -2374.356689773706,
+        "n": 6144
+      },
+      "median": {
+        "mae": 22530.101035482465,
+        "rmse": 113827.15968537699,
+        "bias": -21502.592926472407,
+        "n": 6144
+      },
+      "linear": {
+        "mae": 28159.697218678528,
+        "rmse": 100735.36577739795,
+        "bias": 9586.721717952256,
+        "n": 6144
+      },
+      "ridge": {
+        "mae": 28090.505220374125,
+        "rmse": 100202.01289903399,
+        "bias": 9450.00410476115,
+        "n": 6144
+      },
+      "random_forest": {
+        "mae": 15761.861457469548,
+        "rmse": 83842.28728439077,
+        "bias": 1744.5995743417188,
+        "n": 6144
+      }
+    },
+    "weak_suitability_label": {
+      "majority": {
+        "cm": [
+          [
+            0,
+            2147
+          ],
+          [
+            0,
+            2486
+          ]
+        ],
+        "n": 4633,
+        "balanced_accuracy": 0.5
+      },
+      "random_forest": {
+        "cm": [
+          [
+            1393,
+            754
+          ],
+          [
+            1006,
+            1480
+          ]
+        ],
+        "n": 4633,
+        "balanced_accuracy": 0.6220730829487233
+      }
+    }
+  },
+  "recomputed_gnn": {
+    "copernicus_gross_head_proxy_m": {
+      "n": 6144,
+      "mae": 364.56724445324056
+    },
+    "theoretical_power_proxy_kw": {
+      "n": 6144,
+      "mae": 220520.9792278301
+    },
+    "weak_suitability_label": {
+      "n": 4633,
+      "balanced_accuracy": 0.5,
+      "cm": [
+        [
+          2147,
+          0
+        ],
+        [
+          2486,
+          0
+        ]
+      ]
+    },
+    "_meta": {
+      "schema": "hydrosite-reach-v2",
+      "epoch": 50,
+      "val_loss": 0.09220357239246368,
+      "target_scales": [
+        3328.0673828125,
+        1.0,
+        1.0,
+        1789769.875,
+        1.0
+      ]
+    }
+  },
+  "archived_values": {
+    "tabular_rf_head_mae": 157.87069681446079,
+    "tabular_rf_power_mae": 15761.861457469548,
+    "gnn_head_mae": 364.5672444532406,
+    "gnn_power_mae": 220520.9792278301,
+    "gnn_suit_balacc": 0.5
+  },
+  "match_within_2pct": {
+    "tabular.copernicus_gross_head_proxy_m.random_forest.mae": true,
+    "gnn.copernicus_gross_head_proxy_m.mae": true,
+    "tabular.theoretical_power_proxy_kw.random_forest.mae": true,
+    "gnn.theoretical_power_proxy_kw.mae": true,
+    "gnn.weak_suitability_label.balanced_accuracy": true
+  },
+  "discrepancy_notes": [
+    "Labelled rows: the archived test set has 6144 head-labelled reaches and 4633 suitability-labelled reaches (screening_score missing for the rest); the GNN and tabular baselines are scored only on the finite-target rows, so their n differs per target.",
+    "Target scale: the frozen GNN predicts scaled units, then multiplies by the stored target_scales [3328.07, 1, 1, 1.79e6, 1] (head/power), so its power MAE is on the kW scale of the theoretical proxy, not observed capacity.",
+    "Metric aggregation: the tabular baseline reports pooled MAE/RMSE/bias over all labelled test reaches; the GNN by-basin table is a per-basin MAE, and its equal-basin value is the unweighted mean over the 56 test basins.",
+    "Split: the 5 development folds are GroupKFold over the 113 dev basins (train+val manifest basins); folds 0-2 are single large basins and folds 3-4 are 55 small basins each, which makes the pooled dev MAE dominated by the two big basins."
+  ]
+}
