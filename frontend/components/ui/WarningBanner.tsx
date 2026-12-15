@@ -1,1 +1,8 @@
-export default function WarningBanner(){return <div className="warning" role="status">Screening results are exploratory. No validated suitability predictions are available.</div>}
+import type { Status } from '../../lib/types';
+
+export default function WarningBanner({ status, failed }: { status?: Status; failed: boolean }) {
+  return <footer className="validation" role="status">
+    {status ? (status.independently_validated ? 'Model independently validated.' : <><strong>Exploratory screening</strong><span>Suitability predictions have no independent validation.</span></>)
+      : failed ? 'Validation status unknown. See Data status in the inventory.' : 'Checking validation status…'}
+  </footer>;
+}

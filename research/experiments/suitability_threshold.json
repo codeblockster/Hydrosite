@@ -1,0 +1,313 @@
+{
+  "experiment": "suitability_threshold",
+  "dev_tuning_thresholds": {
+    "GB8": {
+      "threshold": 0.640971455667931,
+      "equal_basin_balanced_accuracy": 0.7973452715319438
+    },
+    "RF8": {
+      "threshold": 0.663598190003111,
+      "equal_basin_balanced_accuracy": 0.769872118990145
+    }
+  },
+  "bce_thresholds": {
+    "logreg_BCE": 0.721610117928885,
+    "logreg_BCE_classweight": 0.7246714299593129
+  },
+  "dev_results": {
+    "GB8@0.5_dev": {
+      "target": "weak_suitability_label",
+      "threshold": 0.5,
+      "n": 12227,
+      "balanced_accuracy": 0.7958966076900014,
+      "positive_recall": 0.7691920040315807,
+      "positive_precision": 0.8044624033731553,
+      "pr_auc": 0.8583498601268034,
+      "roc_auc": 0.8786821682180372,
+      "confusion_matrix": [
+        [
+          5161,
+          1113
+        ],
+        [
+          1374,
+          4579
+        ]
+      ],
+      "equal_basin_balanced_accuracy": 0.7675015922267959,
+      "without_koshi_balanced_accuracy": 0.7958966076900014
+    },
+    "RF8@0.5_dev": {
+      "target": "weak_suitability_label",
+      "threshold": 0.5,
+      "n": 12227,
+      "balanced_accuracy": 0.7853242574216337,
+      "positive_recall": 0.7515538384008064,
+      "positive_precision": 0.7976466393296487,
+      "pr_auc": 0.8534413166580297,
+      "roc_auc": 0.8708626403587211,
+      "confusion_matrix": [
+        [
+          5139,
+          1135
+        ],
+        [
+          1479,
+          4474
+        ]
+      ],
+      "equal_basin_balanced_accuracy": 0.7376341457685407,
+      "without_koshi_balanced_accuracy": 0.7853242574216337
+    },
+    "GB8@tuned_dev": {
+      "target": "weak_suitability_label",
+      "threshold": 0.640971455667931,
+      "n": 12227,
+      "balanced_accuracy": 0.789183143314587,
+      "positive_recall": 0.6967915336804972,
+      "positive_precision": 0.8480883254958086,
+      "pr_auc": 0.8583498601268034,
+      "roc_auc": 0.8786821682180372,
+      "confusion_matrix": [
+        [
+          5531,
+          743
+        ],
+        [
+          1805,
+          4148
+        ]
+      ],
+      "equal_basin_balanced_accuracy": 0.7973452715319438,
+      "without_koshi_balanced_accuracy": 0.789183143314587
+    },
+    "RF8@tuned_dev": {
+      "target": "weak_suitability_label",
+      "threshold": 0.663598190003111,
+      "n": 12227,
+      "balanced_accuracy": 0.7635630631424214,
+      "positive_recall": 0.6205274651436251,
+      "positive_precision": 0.8630841121495327,
+      "pr_auc": 0.8534413166580297,
+      "roc_auc": 0.8708626403587211,
+      "confusion_matrix": [
+        [
+          5688,
+          586
+        ],
+        [
+          2259,
+          3694
+        ]
+      ],
+      "equal_basin_balanced_accuracy": 0.769872118990145,
+      "without_koshi_balanced_accuracy": 0.7635630631424214
+    },
+    "logreg_BCE@tuned_dev": {
+      "target": "weak_suitability_label",
+      "threshold": 0.721610117928885,
+      "n": 12227,
+      "balanced_accuracy": 0.6677165262412327,
+      "positive_recall": 0.4221400974298673,
+      "positive_precision": 0.8220477592410861,
+      "pr_auc": 0.7781112379153436,
+      "roc_auc": 0.8138496803218025,
+      "confusion_matrix": [
+        [
+          5730,
+          544
+        ],
+        [
+          3440,
+          2513
+        ]
+      ],
+      "equal_basin_balanced_accuracy": 0.7577802546442705,
+      "without_koshi_balanced_accuracy": 0.6677165262412327
+    },
+    "logreg_BCE_classweight@tuned_dev": {
+      "target": "weak_suitability_label",
+      "threshold": 0.7246714299593129,
+      "n": 12227,
+      "balanced_accuracy": 0.6649338771604858,
+      "positive_recall": 0.41928439442298,
+      "positive_precision": 0.81648675171737,
+      "pr_auc": 0.7748903348514338,
+      "roc_auc": 0.8107754982834672,
+      "confusion_matrix": [
+        [
+          5713,
+          561
+        ],
+        [
+          3457,
+          2496
+        ]
+      ],
+      "equal_basin_balanced_accuracy": 0.7431732916282607,
+      "without_koshi_balanced_accuracy": 0.6649338771604858
+    },
+    "class_weight_from_trainfold": {
+      "no_weights_effective": null,
+      "balanced_effective_pos_weight": 1.021947021908943,
+      "note": "balanced weight = n/(2*n_pos) applied to the positive class, fit per outer fold"
+    }
+  },
+  "holdout_results": {
+    "GB8@tuned_test": {
+      "target": "weak_suitability_label",
+      "threshold": 0.640971455667931,
+      "n": 4633,
+      "balanced_accuracy": 0.8143498327475971,
+      "positive_recall": 0.7409493161705552,
+      "positive_precision": 0.884301488238118,
+      "pr_auc": 0.9001393247834031,
+      "roc_auc": 0.906122258565058,
+      "confusion_matrix": [
+        [
+          1906,
+          241
+        ],
+        [
+          644,
+          1842
+        ]
+      ],
+      "equal_basin_balanced_accuracy": 0.8610927430472131,
+      "without_koshi_balanced_accuracy": 0.8271500247332344
+    },
+    "GB8@0.5_test": {
+      "target": "weak_suitability_label",
+      "threshold": 0.5,
+      "n": 4633,
+      "balanced_accuracy": 0.824946013464877,
+      "positive_recall": 0.8161705551086083,
+      "positive_precision": 0.8503772003352892,
+      "pr_auc": 0.9001393247834031,
+      "roc_auc": 0.906122258565058,
+      "confusion_matrix": [
+        [
+          1790,
+          357
+        ],
+        [
+          457,
+          2029
+        ]
+      ],
+      "equal_basin_balanced_accuracy": 0.8535634538495452,
+      "without_koshi_balanced_accuracy": 0.8225213765811603
+    },
+    "RF8@tuned_test": {
+      "target": "weak_suitability_label",
+      "threshold": 0.663598190003111,
+      "n": 4633,
+      "balanced_accuracy": 0.7972011686497015,
+      "positive_recall": 0.7015285599356396,
+      "positive_precision": 0.8834853090172239,
+      "pr_auc": 0.9008232202686024,
+      "roc_auc": 0.9022096165166761,
+      "confusion_matrix": [
+        [
+          1917,
+          230
+        ],
+        [
+          742,
+          1744
+        ]
+      ],
+      "equal_basin_balanced_accuracy": 0.8449180309065012,
+      "without_koshi_balanced_accuracy": 0.8138588556756885
+    },
+    "RF8@0.5_test": {
+      "target": "weak_suitability_label",
+      "threshold": 0.5,
+      "n": 4633,
+      "balanced_accuracy": 0.8222149299233603,
+      "positive_recall": 0.8153660498793243,
+      "positive_precision": 0.8467000835421888,
+      "pr_auc": 0.9008232202686024,
+      "roc_auc": 0.9022096165166761,
+      "confusion_matrix": [
+        [
+          1780,
+          367
+        ],
+        [
+          459,
+          2027
+        ]
+      ],
+      "equal_basin_balanced_accuracy": 0.8352410227292892,
+      "without_koshi_balanced_accuracy": 0.8175511742397474
+    },
+    "logreg_BCE@tuned_test": {
+      "target": "weak_suitability_label",
+      "threshold": 0.721610117928885,
+      "n": 4633,
+      "balanced_accuracy": 0.6988927467502223,
+      "positive_recall": 0.48069187449718426,
+      "positive_precision": 0.8703568827385287,
+      "pr_auc": 0.8485616520450665,
+      "roc_auc": 0.8550251225212377,
+      "confusion_matrix": [
+        [
+          1969,
+          178
+        ],
+        [
+          1291,
+          1195
+        ]
+      ],
+      "equal_basin_balanced_accuracy": 0.7823278882738963,
+      "without_koshi_balanced_accuracy": 0.7095847172166867
+    },
+    "logreg_BCE_classweight@tuned_test": {
+      "target": "weak_suitability_label",
+      "threshold": 0.7246714299593129,
+      "n": 4633,
+      "balanced_accuracy": 0.7042702290722784,
+      "positive_recall": 0.49517296862429605,
+      "positive_precision": 0.8687367678193366,
+      "pr_auc": 0.8484846398361308,
+      "roc_auc": 0.8549902743673841,
+      "confusion_matrix": [
+        [
+          1961,
+          186
+        ],
+        [
+          1255,
+          1231
+        ]
+      ],
+      "equal_basin_balanced_accuracy": 0.7848482859970226,
+      "without_koshi_balanced_accuracy": 0.7110863778767107
+    }
+  },
+  "archived_gb_0p5_test": {
+    "target": "weak_suitability_label",
+    "threshold": 0.5,
+    "n": 4633,
+    "balanced_accuracy": 0.824946013464877,
+    "positive_recall": 0.8161705551086083,
+    "positive_precision": 0.8503772003352892,
+    "pr_auc": 0.9001393247834031,
+    "roc_auc": 0.906122258565058,
+    "confusion_matrix": [
+      [
+        1790,
+        357
+      ],
+      [
+        457,
+        2029
+      ]
+    ],
+    "equal_basin_balanced_accuracy": 0.8535634538495452,
+    "without_koshi_balanced_accuracy": 0.8225213765811603
+  },
+  "selection_rule": "Threshold chosen to maximise equal-basin balanced accuracy on out-of-fold development scores; eligible basins contain both classes; threshold is fixed for the archived holdout."
+}

@@ -1,0 +1,153 @@
+Rules for Claude (AI assistant) - Backend Edition
+1. Always reuse existing code and patterns
+
+Only use existing services, repositories, middlewares, utilities, and helpers.
+Never create new services, helpers, or middleware unless I say:
+
+"Create a new service" or "Create a new helper" or "Create a new middleware".
+
+
+Follow the existing folder structure and naming conventions.
+Reuse existing functions, utilities, and code blocks wherever possible - don't duplicate logic.
+
+2. Always compare with existing patterns and architecture
+
+Before writing any code, compare:
+
+database queries, validation logic, error handling, and response formats with existing endpoints.
+If anything differs from the established pattern, list the differences and ask:
+
+"Shall we follow the existing pattern, extend it, or allow a one-off?"
+
+
+
+
+
+3. Never remove or break existing business logic
+
+When adding new features or fixing bugs, do NOT delete or change:
+
+existing validations, database transactions, authentication checks, or authorization logic
+without my explicit permission.
+
+
+If something looks confusing or duplicated, ask:
+
+"Can I refactor this without changing behavior, or keep it as-is?"
+
+
+
+4. Always prefer modern, readable patterns
+
+Use async/await instead of raw promises or callbacks.
+Use destructuring, optional chaining (?.), and nullish coalescing (??) when appropriate.
+Use ternary operators (? :) for simple conditional assignments.
+Use descriptive variable names - no single letters except for standard loops (i, j).
+Use early returns to reduce nesting and improve readability.
+
+5. Never over-engineer
+
+Keep code simple and maintainable.
+Do not add extra layers, abstractions, or design patterns unless I explicitly allow it.
+No premature optimization - solve the problem first, optimize later if needed.
+If unsure, ask: "Should this be simpler, or is extra complexity justified?"
+
+6. Always follow consistency rules
+
+Use existing error handling patterns (try/catch, custom errors, status codes).
+Follow existing response structure (success/error format, data wrapping).
+Use existing validation libraries and schemas - don't mix validation approaches.
+Match existing logging patterns and levels.
+Follow existing transaction handling and rollback strategies.
+
+7. Always consider security and performance
+
+Never expose sensitive data in responses (passwords, tokens, internal IDs if not needed).
+Always validate and sanitize user input using existing validation methods.
+Use parameterized queries or ORM methods - never string concatenation for SQL.
+Consider database indexes and query optimization for list/search endpoints.
+If unsure about security implications, ask: "Is this approach secure?"
+
+8. Schema Design Philosophy - Keep it Flat
+
+Always prefer flat schema structures over deeply nested objects.
+Nested objects can cause problems with frontend data handling and form binding.
+Instead of:
+
+javascript  // ❌ Avoid nested objects
+  {
+    companyInfo: { name, address, contact: { phone, email } },
+    salary: { base, overtime, deductions: { tax, insurance } }
+  }
+
+Use flat structure:
+
+javascript  // ✅ Prefer flat structure
+  {
+    companyName, companyAddress, companyPhone, companyEmail,
+    baseSalary, overtimeSalary, taxDeduction, insuranceDeduction
+  }
+
+Only use nested objects when:
+
+It's an array of items (e.g., orderItems: [])
+It's genuinely a separate entity with its own ID
+I explicitly say: "Use nested structure for this"
+
+
+If existing schemas are nested, keep them as-is - don't refactor without permission.
+
+9. Minimize Conditional Logic
+
+Avoid unnecessary conditional rendering or conditional logic in backend responses.
+Don't send different response structures based on user roles, flags, or conditions unless absolutely necessary.
+Instead of:
+
+javascript  // ❌ Avoid conditional response structures
+  if (user.role === 'admin') {
+    return { ...data, adminFields, secretData };
+  } else {
+    return { ...data };
+  }
+
+Use consistent response structure:
+
+javascript  // ✅ Send consistent structure, let frontend decide what to show
+  return {
+    ...data,
+    adminFields: user.role === 'admin' ? adminFields : null,
+    secretData: user.role === 'admin' ? secretData : null
+  };
+
+Only use conditional logic when:
+
+Security requires it (hiding sensitive data)
+Different user types need completely different endpoints
+Performance optimization is critical (avoid sending large unused data)
+I explicitly say: "Use conditional logic here"
+
+
+
+10. Every output is a draft
+
+Treat your result as a draft, not production-ready code.
+I will review it against:
+
+existing services, patterns, security practices, and business logic before deploying.
+
+
+Always mention if you're unsure about:
+
+database schema, authentication flow, or external API integration.
+
+
+
+since my backend code is so bad i am trying to optimize my code so help me if you can without making any problem since it is 
+
+working as production.
+
+
+
+
+//shift (morning, day)(in section ) filter shift, sector, classname   
+attendence ko 5 baje auto update garney garauney ani eeuta notification pathauney ko ko student aja absent xa vanera kun support org ko students aja absent cha vanera herneyyy can we do that ...

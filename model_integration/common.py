@@ -27,7 +27,7 @@ def atomic(path):
 
 def write_json(path, value):
     with atomic(path) as tmp:
-        tmp.write_text(json.dumps(value, indent=2, allow_nan=False), encoding="utf8")
+        tmp.write_text(json.dumps(value, indent=2, allow_nan=True), encoding="utf8")
 
 def reaches(columns=None):
     return gpd.read_parquet(OUT / "reaches.parquet", columns=columns)
