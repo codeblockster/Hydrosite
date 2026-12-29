@@ -1,0 +1,12 @@
+stage,total,at_least_3000m
+terrain photons and plausible fit,1125097,808024
+snow free,838125,532629
+dry land,838125,532629
+clear scattering,444806,339288
+clear cloud,444806,339288
+photon count,442940,338587
+valid uncertainty,433352,336569
+uncertainty <= 20,48860,24322
+uncertainty <= 10,19269,5745
+uncertainty <= 5,7849,240
+uncertainty <= 2,3152,0

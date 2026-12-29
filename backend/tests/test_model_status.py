@@ -29,3 +29,6 @@ def test_status_refreshes_when_inputs_change(tmp_path, monkeypatch):
     assert data_loader.status()["observed_discharge_records"] == 1
     observed.unlink()
     assert data_loader.status()["observed_discharge_records"] == 0
+    (tmp_path / "gauge_audit").mkdir()
+    pd.DataFrame({"days": [10, 12]}).to_csv(tmp_path / "gauge_audit/stations.csv", index=False)
+    assert data_loader.status()["observed_discharge_records"] == 22

@@ -18,7 +18,7 @@ import pandas as pd
 from pathlib import Path
 
 from nepal_data.acquire import DATA
-from nepal_data import compare_dem
+from nepal_data import compare_dem, compare_dem_reaches
 
 
 def test_fabdem_tiles_exist():
@@ -133,14 +133,15 @@ def test_disagreement_thresholds():
         'source_segment_id': [1, 2, 3, 4, 5],
         'fabdem_coverage': [True, True, True, True, True],
         'fabdem_elevation_drop_m': [10.0, -5.0, 50.0, 2.0, 15.0],
-        'terrain_max_m': [110.0, 95.0, 155.0, 102.0, 115.0],
+        'terrain_max_m': [110.0, 105.0, 156.0, 102.0, 115.0],
+        'elevation_drop_m': [10., 5., 56., 2., 15.],
         'terrain_min_m': [100.0, 100.0, 100.0, 100.0, 100.0],
-        'copernicus_fabdem_drop_difference_m': [0.0, 10.0, 5.0, 0.0, 0.0],
+        'copernicus_fabdem_drop_difference_m': [0.0, -10.0, -6.0, 0.0, 0.0],
         'copernicus_fabdem_drop_difference_fraction': [0.0, 2.0, 0.1, 0.0, 0.0]
     })
     
     # Identify disagreements
-    disagreements = compare_dem.identify_disagreements(
+    disagreements = compare_dem_reaches.identify_disagreements(
         test_data,
         abs_threshold_m=5.0,
         rel_threshold=0.20,
@@ -148,7 +149,7 @@ def test_disagreement_thresholds():
     )
     
     # Should flag rows 2 (abs > 5), 2 (sign mismatch), 3 (abs > 5)
-    assert len(disagreements) >= 2
+    assert set(disagreements.source_segment_id) == {2, 3}
 
 
 def test_reach_id_preservation():
@@ -177,7 +178,7 @@ def test_no_copernicus_field_overwrite():
     comparison = pd.read_parquet(output_path)
     
     # Original Copernicus fields should still exist
-    copernicus_fields = ['terrain_min_m', 'terrain_max_m', 'terrain_mean_m', 'terrain_std_m']
+    copernicus_fields = ['terrain_min_m', 'terrain_max_m', 'terrain_mean_m', 'terrain_std_m', 'terrain_evidence']
     
     for field in copernicus_fields:
         if field in comparison.columns:

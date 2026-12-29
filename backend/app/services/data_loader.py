@@ -45,9 +45,11 @@ def status():
     schema_path = OUT / "graphs/schema.json"
     quality_path = ROOT / "research/multibasin/QUALITY_REPORT.json"
     observed = OUT / "observed_daily_discharge.parquet"
+    audit = OUT / "gauge_audit/stations.csv"
+    comparison = audit.with_name("glofas_metrics.csv")
     graphs = sorted((OUT / "graphs").glob("*.npz"))
     files = [schema_path, quality_path, *graphs]
-    files.extend(path for path in (CHECKPOINT, observed) if path.exists())
+    files.extend(path for path in (CHECKPOINT, observed, audit, comparison) if path.exists())
     version = [(path, _file_version(path.stat())) for path in files]
     cached = artifact_cache.get("status")
     if cached is not None and cached[0] == version:
@@ -74,6 +76,15 @@ def status():
         records = pd.read_parquet(observed, columns=["qc_flag"])
         count = int(records.qc_flag.eq("accepted").sum())
 
+    summaries = pd.read_csv(audit).to_dict("records") if audit in files else []
+    if comparison in files and audit in files and comparison.stat().st_mtime_ns >= audit.stat().st_mtime_ns:
+        results = pd.read_csv(comparison).set_index("station_id").to_dict("index")
+        for summary in summaries:
+            result = results.get(summary["station_id"])
+            if result and result["days"] == summary["days"]:
+                summary["glofas"] = result
+    if observed not in files:
+        count = sum(s["days"] for s in summaries)
     result = dict(
         trained=trained,
         independently_validated=valid,
@@ -81,6 +92,7 @@ def status():
         supervised_targets=labels,
         schema=schema,
         observed_discharge_records=count,
+        gauge_audit=summaries,
         tier_counts=quality["tier_counts"],
     )
     artifact_cache["status"] = (version, result)
@@ -132,4 +144,44 @@ def predictions():
         return None
 
     artifact_cache["predictions"] = (version, scores)
+    return scores
+
+EXPERIMENT_NOTE = "Experimental proxy estimates include training rows. Scores are not feasibility probabilities. Power assumes mean modeled flow without losses."
+
+
+def experimental_scores():
+    path = OUT / "phase3/phase3a/experimental.parquet"
+    if not path.is_file():
+        return None
+    terrain = OUT / "phase4/reach_comparison.csv"
+    samples = OUT / "phase4/samples.npz"
+    version = (path, _file_version(path.stat()), *(_file_version(p.stat()) if p.exists() else None for p in (terrain,samples)))
+    cached = artifact_cache.get("experimental")
+    if cached and cached[0] == version:
+        return cached[1]
+    columns = ["source_segment_id", "proxy_score", "proxy_head_m", "proxy_power_kw",
+               "model_spread", "nepal_rank", "split", "experimental", "proxy_positive"]
+    frame = pd.read_parquet(path, columns=columns).dropna(subset=["nepal_rank"])
+    if (not frame.experimental.eq(True).all() or not frame.source_segment_id.is_unique
+            or not frame.proxy_score.between(0,1).all() or not frame.nepal_rank.is_unique):
+        return None
+    scores = frame.set_index("source_segment_id").sort_values("nepal_rank")
+    profile_table = None
+    if terrain.is_file() and samples.is_file():
+        table = pd.read_csv(terrain,index_col="source_segment_id").reindex(scores.index)
+        fields = ["edsr_head_m","edsr_power_kw","edsr_rank","edsr_score","tile_edge",
+                  "original_drop_m","edsr_drop_m"]
+        if (table.edsr_rank.is_unique and table.edsr_score.between(0,1).all()
+                and np.isfinite(table[fields].to_numpy(dtype=float)).all()
+                and all(np.allclose(scores["proxy_"+k],table["original_"+k]) for k in ("score","head_m","power_kw"))
+                and np.array_equal(scores.nepal_rank,table.nepal_rank)):
+            with np.load(samples,allow_pickle=False) as bundle:
+                ids = pd.Index(bundle["ids"])
+                z = bundle["z"][:,:,[0,2]]
+            if ids.is_unique and scores.index.difference(ids).empty and np.isfinite(z).all():
+                profiles = z[ids.get_indexer(scores.index)]
+                if np.allclose(profiles[:,0]-profiles[:,-1],table[["original_drop_m","edsr_drop_m"]]):
+                    scores = scores.join(table[fields])
+                    profile_table = profiles
+    artifact_cache["experimental"] = (version, scores, profile_table)
     return scores

@@ -14,6 +14,7 @@ type Query = { point: LngLat; state: 'loading' | 'failed' | 'ready'; row?: Inspe
 
 export default function Viewer({ basins, selected, revision }: { basins?: Basins; selected: string; revision: number }) {
   const container = useRef<HTMLDivElement>(null);
+  const [layout,setLayout] = useState(0);
   const [map, setMap] = useState<Map | null>(null);
   const [mapFailed, setMapFailed] = useState(false);
   const [tilesFailed, setTilesFailed] = useState(false);
@@ -22,6 +23,7 @@ export default function Viewer({ basins, selected, revision }: { basins?: Basins
   const returnFocus = useRef<HTMLElement | null>(null);
   const [query, setQuery] = useState<Query | null>(null);
   const [riverMessage, setRiverMessage] = useState('Loading rivers…');
+  const [edsr,setEdsr] = useState(false);
   const [retry, setRetry] = useState(0);
   const [legendOpen, setLegendOpen] = useState(false);
 
@@ -57,7 +59,7 @@ export default function Viewer({ basins, selected, revision }: { basins?: Basins
     let viewer: Map;
     try {
       viewer = new Map({
-        container: node, attributionControl: false, bounds: nationalBounds, fitBoundsOptions: { padding: 46 },
+        container: node, attributionControl: false, bounds: nationalBounds, fitBoundsOptions: { padding: 25 },
         minZoom: 3, maxZoom: 15, renderWorldCopies: false,
         dragRotate: false, pitchWithRotate: false, maxPitch: 0,
         style: {
@@ -78,7 +80,14 @@ export default function Viewer({ basins, selected, revision }: { basins?: Basins
     if (cartoKey) viewer.addControl(new AttributionControl({ compact: false, customAttribution: [] }));
     viewer.addControl(new NavigationControl({ showCompass: false }), 'top-right');
     viewer.addControl(new ScaleControl({ unit: 'metric' }), 'bottom-left');
-    viewer.on('style.load', () => setMap(viewer));
+    viewer.on('style.load', () => {
+      viewer.addSource('relief', {type:'image',url:'/nepal-relief.webp',
+        coordinates:[[80,31],[89,31],[89,26],[80,26]]});
+      viewer.addLayer({id:'relief',type:'raster',source:'relief',paint:{
+        'raster-opacity':['interpolate',['linear'],['zoom'],6,document.documentElement.dataset.theme === 'dark' ? .26 : .8,11,0]
+      }});
+      setMap(viewer);
+    });
     viewer.on('click', e => inspect(e.lngLat, viewer.getCanvas()));
     viewer.on('error', e => {
       if ('sourceId' in e && e.sourceId === 'carto') setTilesFailed(true);
@@ -86,9 +95,20 @@ export default function Viewer({ basins, selected, revision }: { basins?: Basins
     viewer.on('sourcedata', e => {
       if (e.sourceId === 'carto' && e.sourceDataType === 'content') setTilesFailed(false);
     });
-    const theme = new MutationObserver(() => viewer.getSource<RasterTileSource>('carto')?.setTiles(tiles()));
-    if (cartoKey) theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    const observer = new ResizeObserver(() => viewer.resize());
+    const theme = new MutationObserver(() => {
+      if(cartoKey) viewer.getSource<RasterTileSource>('carto')?.setTiles(tiles());
+      if(viewer.getLayer('relief')) viewer.setPaintProperty('relief','raster-opacity',
+        ['interpolate',['linear'],['zoom'],6,document.documentElement.dataset.theme === 'dark' ? .26 : .8,11,0]);
+    });
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    let width = node.clientWidth;
+    const observer = new ResizeObserver(() => {
+      viewer.resize();
+      if (Math.abs(node.clientWidth-width)>80) {
+        width=node.clientWidth;
+        setLayout(n=>n+1);
+      }
+    });
     observer.observe(node);
     return () => {
       theme.disconnect();
@@ -106,12 +126,12 @@ export default function Viewer({ basins, selected, revision }: { basins?: Basins
   useEffect(() => {
     pending.current?.abort();
     setQuery(null);
-    map?.fitBounds(basinBounds(geometry), { padding: 46, animate: false, maxZoom: 15 });
-  }, [map, selected, geometry, revision]);
+    map?.fitBounds(basinBounds(geometry), { padding: 25, animate: false, maxZoom: 15 });
+  }, [map, selected, geometry, revision, layout]);
 
   useEffect(() => {
-    if (map) return riverLayer(map, selected, setRiverMessage);
-  }, [map, selected, retry]);
+    if (map) return riverLayer(map, selected, setRiverMessage, edsr);
+  }, [map, selected, retry, edsr]);
 
   const point = query?.point;
   useEffect(() => {
@@ -128,12 +148,16 @@ export default function Viewer({ basins, selected, revision }: { basins?: Basins
   return <>
     <div className="map-frame">
       <div className="map" ref={container} aria-label="Nepal river map. Use arrow keys to pan."/>
-      {!cartoKey && <span className="tile-error" title="Set NEXT_PUBLIC_MAP_API_KEY to enable CARTO tiles">Local layers · CARTO key required</span>}
+      {!cartoKey && <span className="tile-error" title="Set NEXT_PUBLIC_MAP_API_KEY to enable CARTO tiles">Local terrain</span>}
       {tilesFailed && <span className="tile-error" role="status">CARTO basemap unavailable</span>}
       {!query && <div className="key-control">
         <button className="key-toggle" aria-expanded={legendOpen} onClick={() => setLegendOpen(!legendOpen)}>Map key {legendOpen ? '−' : '+'}</button>
-        {legendOpen && <div className="map-key"><strong>River order</strong>
+        {legendOpen && <div className="map-key"><strong>Experimental score</strong>
+          {['Below 0.20','0.20 to <0.80','0.80 to <0.98','0.98 and above'].map((label,i) =>
+            <div key={label}><i style={{background:['#8796ab','#1689bd','#00b58c','#e79024'][i],height:3}}/>{label}</div>)}
+          <strong>River order · width</strong>
           {[2, 5, 8].map(order => <div key={order}><i style={{ background: riverColor, height: riverWeight(order) }}/>Strahler {order}</div>)}
+          <p>Relief · Copernicus DEM GLO-30</p>
           {tiers.length > 0 && <><strong>Basin boundaries</strong>{tiers.map(t => <TierBadge key={t} tier={t}/>)}</>}
         </div>}
       </div>}
@@ -143,7 +167,8 @@ export default function Viewer({ basins, selected, revision }: { basins?: Basins
         {query.row && <ReachDetails row={query.row}/>}
       </section>}
     </div>
-    <div className="map-tools"><span role="status">{riverMessage === 'Loading rivers…' ? '' : riverMessage || (selected && !geometry ? 'No boundary available for this group.' : 'Select a point to inspect a reach.')}</span>
+    <div className="map-tools"><select className="terrain-choice" aria-label="Map suitability layer" value={edsr?'edsr':'original'} onChange={e=>setEdsr(e.target.value==='edsr')}>
+      <option value="original">Original · 30 m</option><option value="edsr">EDSR · ~15 m</option></select><span role="status">{riverMessage === 'Loading rivers…' ? '' : riverMessage || (selected && !geometry ? 'No boundary available for this group.' : 'Select a point to inspect a reach.')}</span>
       {riverMessage === 'Loading rivers…' && <span aria-hidden="true">Loading rivers…</span>}
       {riverMessage === 'River network unavailable.' && <button className="link" onClick={() => setRetry(i => i + 1)}>Retry</button>}
       <button className="inspect-center" disabled={!map} onClick={e => { if (map) inspect(map.getCenter(), e.currentTarget); }}>Inspect map center</button>

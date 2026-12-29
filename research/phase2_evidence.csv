@@ -1,0 +1,12 @@
+project,capacity_mw,gross_head_m,net_head_m,design_discharge_m3s,pdf_prefix,pdf_pages,notes
+Super Budhigandaki,33.9,,,11.1,DOED_EOI_02,23-24,Conflicting gross head 350 m narrative vs 372 m tables. Q44.
+Kawadi Khola,30,395,384.14,9.23,RE_EOI 11,30 and 34-35,Scanned draft feasibility tables. Q40 and rated net head. Annual design energy 185.30 GWh.
+Beni Kaligandaki,50.5,59.178,52.329,108,RE_EOI_1_,6-7,EOI design Q40. Separate from Kali Gandaki A.
+Humla Karnali-1,235,232,219.2,121.9,Main_report_HK_1,16-18,Proposed Q35 design
+Humla Karnali-2,335,337,320.76,118.7,Main_report_HK_2,16-18,Proposed Q35 design
+Upper Trishuli-1,216,342.6,327.12,76,UT1_216,19-20,Revised design. Earlier values 350 m gross and 333.93 m net and 74 m3/s.
+Kali Gandaki A,144,,,,E41310EA,10 and 60,Rehabilitation assessment. Existing 141 versus 142 m3/s discrepancy remains open.
+Kali Gandaki A,144,,,,89899842,21,NEA operating station with three 48 MW units.
+Thuligad,17,173.50,163.31,,Final-Thuligad,9 and 13 and 29,Conflicting design flow 11.90 vs 11.662 m3/s.
+Hewa Khola A,9.9,206.9,178.96,6,Hewa Khola,4 and 8-9,Rated net head. Hewa 5.15 plus Niwa 0.85. Do not join to 14.9 MW record.
+Nyadi Khola,30,328,316,11.08,Salient Features,1,Nyadi project. Coordinate ranges are project boundaries.

@@ -5,7 +5,7 @@ import geopandas as gpd
 import pandas as pd
 import networkx as nx
 from nepal_data.acquire import ROOT,DATA,digest
-from nepal_data.model_adapter import make_graph,require_training_labels,export_physical_predictions,SCHEMA
+from nepal_data.model_adapter import make_graph,require_training_labels,export_physical_predictions,SCHEMA_V1
 
 class DataContract(unittest.TestCase):
     @classmethod
@@ -44,7 +44,7 @@ class DataContract(unittest.TestCase):
         self.assertEqual(tuple(t.shape),(len(r),8));self.assertTrue(np.isfinite(d.x.numpy()).all())
         with self.assertRaises(ValueError):require_training_labels(d)
         with self.assertRaises(ValueError):export_physical_predictions(r,np.zeros((len(r),3)),{})
-        result=export_physical_predictions(r,np.ones((len(r),3)),{'schema':SCHEMA,'independently_validated':True,'target_scales':[200,1e6,1]})
+        result=export_physical_predictions(r,np.ones((len(r),3)),{'schema':SCHEMA_V1,'independently_validated':True,'target_scales':[200,1e6,1]})
         self.assertTrue((result.head_m==200).all());self.assertTrue((result.power_kw==1e6).all())
     def test_daily_modeled_flow(self):
         f=pd.read_parquet(DATA/'processed/modeled_daily_flow.parquet')

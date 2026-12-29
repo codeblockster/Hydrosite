@@ -157,7 +157,7 @@ def compare_reach_terrain(reaches_path: Path = OUTPUT_DIR / "reaches.parquet") -
         # Find DEM tiles
         reach_bounds = geom.bounds
         fabdem_tile = find_dem_tile_for_reach(reach_bounds, FABDEM_DIR, prefix="N")
-        copernicus_tile = find_dem_tile_for_reach(reach_bounds, COPERNICUS_DIR, prefix="Copernicus")
+
         
         if fabdem_tile is None:
             continue
@@ -180,22 +180,22 @@ def compare_reach_terrain(reaches_path: Path = OUTPUT_DIR / "reaches.parquet") -
         reaches_in_coverage.at[idx, 'fabdem_terrain_mean_m'] = float(np.mean(valid_fabdem))
         reaches_in_coverage.at[idx, 'fabdem_terrain_std_m'] = float(np.std(valid_fabdem))
         
-        # Elevation drop (first to last valid sample)
-        fabdem_drop = valid_fabdem[0] - valid_fabdem[-1]
+        # Only compare complete endpoints in the same routing direction.
+        if reach.orientation_unverified or not np.isfinite(fabdem_elevs[[0, -1]]).all():
+            continue
+        if reach.geometry_reversed_for_sampling:
+            fabdem_elevs = fabdem_elevs[::-1]
+        fabdem_drop = float(fabdem_elevs[0] - fabdem_elevs[-1])
         reaches_in_coverage.at[idx, 'fabdem_elevation_drop_m'] = fabdem_drop
         reaches_in_coverage.at[idx, 'fabdem_head_valid'] = fabdem_drop > 0
-        
-        # Compare with Copernicus if available
-        if copernicus_tile is not None and 'terrain_max_m' in reach.index and 'terrain_min_m' in reach.index:
-            if pd.notna(reach.terrain_max_m) and pd.notna(reach.terrain_min_m):
-                copernicus_drop = reach.terrain_max_m - reach.terrain_min_m
-                
-                drop_diff = fabdem_drop - copernicus_drop
-                reaches_in_coverage.at[idx, 'copernicus_fabdem_drop_difference_m'] = drop_diff
-                
-                if abs(copernicus_drop) > 1:  # Avoid division by near-zero
-                    drop_frac = drop_diff / abs(copernicus_drop)
-                    reaches_in_coverage.at[idx, 'copernicus_fabdem_drop_difference_fraction'] = drop_frac
+        copernicus_drop = reach.elevation_drop_m
+        if pd.notna(copernicus_drop):
+            drop_diff = fabdem_drop - copernicus_drop
+            reaches_in_coverage.at[idx, 'copernicus_fabdem_drop_difference_m'] = drop_diff
+
+            if abs(copernicus_drop) > 1:  # Avoid division by near-zero
+                drop_frac = drop_diff / abs(copernicus_drop)
+                reaches_in_coverage.at[idx, 'copernicus_fabdem_drop_difference_fraction'] = drop_frac
     
     return reaches_in_coverage
 
@@ -245,7 +245,7 @@ def identify_disagreements(reaches_df: pd.DataFrame,
     
     if sign_mismatch:
         # Check for sign mismatch (one DEM positive drop, other negative)
-        copernicus_drop = candidates['terrain_max_m'] - candidates['terrain_min_m']
+        copernicus_drop = candidates['elevation_drop_m']
         fabdem_drop = candidates['fabdem_elevation_drop_m']
         
         candidates['disagreement_sign_mismatch'] = (
@@ -283,7 +283,7 @@ def identify_disagreements(reaches_df: pd.DataFrame,
         'source_segment_id', 'basin_id', 'geometry',
         'terrain_min_m', 'terrain_max_m', 'terrain_mean_m',
         'fabdem_terrain_min_m', 'fabdem_terrain_max_m', 'fabdem_terrain_mean_m',
-        'fabdem_elevation_drop_m', 'copernicus_fabdem_drop_difference_m',
+        'elevation_drop_m', 'fabdem_elevation_drop_m', 'copernicus_fabdem_drop_difference_m',
         'copernicus_fabdem_drop_difference_fraction',
         'slope', 'ORD_STRA',
         'fabdem_coverage', 'fabdem_head_valid',
@@ -353,6 +353,11 @@ def main():
     # Task 4: Reach-level terrain comparison
     print("Task 4: Comparing terrain derivatives at reach level...")
     reaches_comparison = compare_reach_terrain()
+    endpoint_columns = ['source_segment_id', 'elevation_drop_m', 'fabdem_elevation_drop_m',
+                        'copernicus_fabdem_drop_difference_m']
+    (OUTPUT_DIR / 'gauge_audit').mkdir(exist_ok=True)
+    reaches_comparison[endpoint_columns].dropna().to_csv(
+        OUTPUT_DIR / 'gauge_audit' / 'terrain_endpoints.csv', index=False)
     
     # Save full comparison
     comparison_output = OUTPUT_DIR / "fabdem_reach_terrain_comparison.parquet"

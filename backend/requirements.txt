@@ -7,3 +7,5 @@ pydantic>=2
 httpx
 pytest
 openpyxl
+
+reportlab>=4

@@ -4,12 +4,13 @@ import { api } from '../../lib/api';
 export const riverColor = '#269fcb';
 export const riverWeight = (order: number) => Math.max(0.65, (order - 1) * 0.44);
 
-export function riverLayer(map: Map, basin: string, feedback: (state: string) => void) {
+export function riverLayer(map: Map, basin: string, feedback: (state: string) => void, edsr=false) {
+  const field = edsr ? 'edsr_score' : 'proxy_score';
   map.addSource('rivers', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
   map.addLayer({
     id: 'rivers', type: 'line', source: 'rivers',
     paint: {
-      'line-color': riverColor, 'line-opacity': 0.92,
+      'line-color': ['case',['has',field],['step',['get',field],'#8796ab',0.2,'#1689bd',0.8,'#00b58c',0.98,'#e79024'],riverColor], 'line-opacity': 0.92,
       'line-width': ['max', 0.65, ['*', 0.44, ['-', ['to-number', ['get', 'ORD_STRA'], 1], 1]]]
     }
   });

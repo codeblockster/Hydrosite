@@ -128,19 +128,26 @@ def create_supervised_labels(verified_plants_path, min_positive=20, min_negative
     Args:
         verified_plants_path: Path to verified_plants.parquet
         min_positive: Minimum positive examples required (default 20)
-        min_negative: Minimum negative/reference examples required (default 10)
+        min_negative: Minimum negative examples required (default 10)
     """
     p = pd.read_parquet(verified_plants_path)
     
     # Validate records
-    for row in p.to_dict("records"):
+    if p.plant_id.duplicated().any():
+        raise ValueError("Duplicate plant ID")
+    for row in p.astype(object).where(p.notna(), None).to_dict("records"):
         plant = VerifiedPlant.model_validate(row)
         if plant.snap_reach_id is not None:
             if plant.snap_distance_m is None or not 0 <= plant.snap_distance_m < 2000:
                 raise ValueError(f"Invalid intake snap for {plant.plant_id}")
     
     # Filter to labeled records with reach matches
-    p = p[p.label_role != "excluded"].copy()
+    p = p[(p.review_status == "reviewed") & (p.label_role != "excluded")].copy()
+    if p[["intake_lat", "intake_lon", "tailrace_lat", "tailrace_lon"]].isna().any(axis=1).where(p.snap_reach_id.notna(), False).any():
+        raise ValueError("Matched records require documented coordinates")
+    expected = p.label_role.map({"positive": "suitable", "negative": "unsuitable"})
+    if (expected.notna() & p.suitability_label.notna() & p.suitability_label.ne(expected)).any():
+        raise ValueError("Suitability conflicts with reviewed role")
     p = p[p.snap_reach_id.notna()].set_index("snap_reach_id")
     
     if not p.index.is_unique:
@@ -148,12 +155,12 @@ def create_supervised_labels(verified_plants_path, min_positive=20, min_negative
     
     # Count adequate examples by review status
     positive_count = ((p.label_role == "positive") & (p.review_status == "reviewed")).sum()
-    negative_count = (p.label_role.isin(["negative", "reference"]) & (p.review_status == "reviewed")).sum()
+    negative_count = (p.label_role.eq("negative") & (p.review_status == "reviewed")).sum()
     
     if positive_count < min_positive:
         raise ValueError(f"Need {min_positive} reviewed positive records, have {positive_count}")
     if negative_count < min_negative:
-        raise ValueError(f"Need {min_negative} reviewed negative/reference records, have {negative_count}")
+        raise ValueError(f"Need {min_negative} reviewed negative records, have {negative_count}")
     
     # Validate reach/basin consistency
     network = reaches(["source_segment_id", "basin_id", "geometry"]).set_index("source_segment_id")
@@ -188,25 +195,14 @@ def create_supervised_labels(verified_plants_path, min_positive=20, min_negative
         targets[:, 3] = (1000 * aligned.theoretical_power_mw).fillna(np.nan).values
         
         # Column 4: suitability (1=suitable, 0=unsuitable, nan=unknown/reference)
-        suitability_map = {"suitable": 1.0, "unsuitable": 0.0, "unknown": np.nan}
-        suitability_values = aligned.suitability_label.map(suitability_map).fillna(np.nan).values
-        
-        # Positive label_role implies suitable if suitability_label not set
-        positive_mask = (aligned.label_role == "positive") & aligned.suitability_label.isna()
-        suitability_values[positive_mask] = 1.0
-        
-        # Negative label_role implies unsuitable if suitability_label not set
-        negative_mask = (aligned.label_role == "negative") & aligned.suitability_label.isna()
-        suitability_values[negative_mask] = 0.0
-        
-        targets[:, 4] = suitability_values
-        
+        targets[:, 4] = aligned.label_role.map({"positive": 1., "negative": 0.}).to_numpy(dtype=float)
+
         graph["y"] = targets
         graph["label_mask"] = np.isfinite(targets).any(axis=1)
         
         # Store provenance metadata
         graph["target_names"] = np.array(["gross_head_m", "net_head_m", "installed_capacity_kw", 
-                                          "theoretical_power_kw", "suitability"], dtype=object)
+                                          "theoretical_power_kw", "suitability"], dtype=str)
         
         # Clear split masks - they must be assigned separately with geographic independence
         for key in ("train_mask", "val_mask", "test_mask"):
@@ -215,8 +211,8 @@ def create_supervised_labels(verified_plants_path, min_positive=20, min_negative
         with atomic(WORK / "labeled" / path.name) as tmp:
             np.savez_compressed(tmp, **graph)
     
-    (OUT / "split_manifest.json").unlink(missing_ok=True)
-    print(f"Generated labels: {positive_count} positive, {negative_count} negative/reference")
+    (WORK / "split_manifest.json").unlink(missing_ok=True)
+    print(f"Generated labels: {positive_count} positive, {negative_count} negative")
     print(f"Targets: gross_head_m, net_head_m, installed_capacity_kw, theoretical_power_kw, suitability")
 
 if __name__ == "__main__":

@@ -6,14 +6,17 @@ from torch_geometric.data import Data, Batch
 from nepal_data.model_adapter import SCHEMA, architecture, require_training_labels
 from .common import OUT, GRAPHS, WORK, CHECKPOINT, atomic
 
-def load_graphs():
-    manifest_path=OUT/"split_manifest.json"
+def load_graphs(reviewed=False):
+    directory = WORK/"split" if reviewed else GRAPHS
+    manifest_path=(WORK if reviewed else OUT)/"split_manifest.json"
     manifest=json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
     assigned={b:k for k in ("train","val","test") for b in manifest.get(k+"_basins",[])}
     if len(assigned)!=sum(len(manifest.get(k+"_basins",[])) for k in ("train","val","test")):
         raise ValueError("Basin assigned more than once")
     graphs=[]
-    for path in sorted(GRAPHS.glob("*.npz")):
+    if reviewed and not assigned:
+        raise ValueError("Reviewed basin splits required")
+    for path in sorted(directory.glob("*.npz")):
         with np.load(path,allow_pickle=False) as f:
             # Skip string arrays that can't be converted to tensors
             data_dict = {k: torch.from_numpy(f[k]) for k in f.files 
@@ -60,7 +63,7 @@ def target_scales(y, schema_version):
     
     return np.maximum(values, 1).tolist()
 
-def train(dry_run=False, epochs=100, schema_version=None):
+def train(dry_run=False, epochs=100, schema_version=None, reviewed=False):
     """
     Train the model on labeled graph data.
     
@@ -74,7 +77,7 @@ def train(dry_run=False, epochs=100, schema_version=None):
     """
     torch.set_num_threads(4)
     torch.manual_seed(42)
-    data, manifest = load_graphs()
+    data, manifest = load_graphs(reviewed=reviewed)
     
     # Infer schema from data shape if not specified
     if schema_version is None:
@@ -140,7 +143,7 @@ def train(dry_run=False, epochs=100, schema_version=None):
         if val < best:
             best = val
             meta.update(epoch=epoch, val_loss=val)
-            with atomic(CHECKPOINT) as p:
+            with atomic(WORK/"reviewed.pt" if reviewed else CHECKPOINT) as p:
                 torch.save(dict(metadata=meta, weights=model.state_dict()), p)
     
     if not np.isfinite(best):
@@ -196,5 +199,6 @@ if __name__=="__main__":
     parser.add_argument("--epochs", type=int, default=100, help="Number of training epochs")
     parser.add_argument("--schema", choices=['hydrosite-reach-v1', 'hydrosite-reach-v2'],
                        help="Force specific schema version")
+    parser.add_argument("--reviewed", action="store_true", help="Use separately reviewed plant graphs")
     args=parser.parse_args()
-    print(json.dumps(train(args.dry_run, args.epochs, args.schema), indent=2))
+    print(json.dumps(train(args.dry_run, args.epochs, args.schema, args.reviewed), indent=2))

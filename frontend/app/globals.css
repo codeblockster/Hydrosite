@@ -75,3 +75,30 @@ summary { cursor:pointer; }
 .map .maplibregl-ctrl-attrib { color:#20252a; background-color:#ffffffdd; }
 .map .maplibregl-ctrl-scale { background-color:var(--paper); color:var(--fg); border-color:var(--muted); }
 html[data-theme="dark"] .map .maplibregl-ctrl-attrib, html[data-theme="dark"] .map .maplibregl-ctrl-attrib a { color:#f1f5f9; }
+
+/* Paired elevation profiles and experimental rankings */
+.terrain-choice { background:var(--paper); color:var(--ink); border:1px solid var(--rule); padding:7px 10px; border-radius:7px; font:inherit; }
+.map-tools,.pager { flex-wrap:wrap; }
+.terrain-compare { font-size:13px; padding:12px 0; min-width:0; }
+.terrain-compare table { width:100%; border-collapse:collapse; font-size:12px; font-variant-numeric:tabular-nums; }
+.terrain-compare th,.terrain-compare td { padding:7px 3px; white-space:nowrap; border-bottom:1px solid var(--rule); text-align:right; }
+.terrain-compare th:first-child { text-align:left; font-weight:500; }
+.terrain-scroll,.table-wrap { overflow-x:auto; }
+.terrain-scroll { margin:8px 0 16px; }
+.terrain-compare p { font-size:12px; line-height:1.55; color:var(--muted); margin:12px 0; }
+.terrain-compare .button { font-size:12px; text-decoration:none; }
+.elevation { margin:12px 0; }
+.elevation svg { width:100%; display:block; margin-top:8px; }
+.elevation text { font:10px system-ui; fill:currentColor; }
+.elevation input { width:82%; margin-left:14%; accent-color:var(--river); }
+.profile-readout { display:flex; flex-wrap:wrap; gap:5px 12px; font-size:12px; font-variant-numeric:tabular-nums; }
+.elevation .original { color:#057568; }
+.elevation .edsr { color:#ab4814; }
+[data-theme="dark"] .elevation .original { color:#50d6c3; }
+[data-theme="dark"] .elevation .edsr { color:#ffab75; }
+.site-panel { scroll-margin-top:88px; margin:14px auto; padding:18px; border:1px solid var(--rule); border-radius:12px; max-width:610px; }
+.inspector { width:min(420px,calc(100% - 70px)); }
+@media(max-width:540px){ .inspector { left:5px; width:calc(100% - 10px); } .site-panel { padding:9px; } }
+html[data-theme="dark"] .map .maplibregl-ctrl-attrib {background:#142328e6}
+.dashboard-side .network-row span:nth-child(3){font-weight:600;color:var(--brand-text)}
+@media(max-width:540px){.dashboard-grid .map-frame{min-height:310px}.map .basin-label{font-size:9px}.map-card .map-tools select{min-height:40px}.map-card .inspect-center{min-height:40px}}

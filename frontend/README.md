@@ -1,7 +1,9 @@
 # HydroSite river atlas
 The dashboard uses the existing FastAPI data and model artifacts. The reference UI comes from Hydrosite (see Hydrosite-LICENSE.txt). Starting the app requires no training or regeneration. If another app uses port 3000, run `npm.cmd run dev --prefix frontend -- --port 3002` and open http://localhost:3002.
 
-From the repository root, use the existing Python 3.12 data environment:
+On Windows, run `.\start-api.cmd` from the `backend` directory or `.\backend\start-api.cmd` from the repository root. The launcher uses the project environment and reloads the API on code changes. It reads the port from `HYDROSITE_API_ORIGIN` in the shell or `frontend/.env.development.local`, defaulting to 8000. To specify a port directly, run `.\start-api.cmd 8001` from `backend`.
+
+For manual setup from the repository root, use the existing Python 3.12 data environment:
 ```powershell
 .\.venv-data\Scripts\python.exe -m pip install -r backend/requirements.txt
 .\.venv-data\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
