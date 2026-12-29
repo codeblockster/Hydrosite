@@ -39,3 +39,17 @@ tmp/
 .playwright-cli/
 .env
 .env.local
+.env.*
+!.env.example
+
+# Node / Next.js / Build & test artifacts
+node_modules/
+.next/
+out/
+build/
+coverage/
+playwright-report/
+test-results/
+.runtime/
+*.tsbuildinfo
+.DS_Store
